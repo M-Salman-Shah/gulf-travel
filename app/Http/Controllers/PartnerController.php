@@ -1,0 +1,77 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Partner;
+use Illuminate\Http\Request;
+
+class PartnerController extends Controller
+{
+    public function index()
+    {
+        return view('Partner.index');
+    }
+
+    public function create()
+    {
+        return view('Partner.create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required',
+            'address' => 'required',
+            'contact' => 'required',
+        ]);
+        $p = new Partner;
+        $p->name = $request->get("name");
+        $p->email = $request->email;
+        $p->address = $request->address;
+        $p->contact = $request->contact;
+        $p->save();
+        return json_encode(['status'=>true,'message' => 'New Partner Created successfully!']);
+    }
+
+    public function listing()
+    {
+        $partner = Partner::all();
+        return view('Partner.listing', ['partners' => $partner]);
+    }
+
+    public function edit($id)
+    {
+        $partner = Partner::where('id', $id)->first();
+        return view('Partner.edit', ['partner' => $partner]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required',
+            'address' => 'required',
+            'contact' => 'required',
+        ]);
+        $p = Partner::where('id', $id)->first();
+        $p->name = $request->name;
+        $p->email = $request->email;
+        $p->address = $request->address;
+        $p->contact = $request->contact;
+        $p->save();
+
+        return json_encode(['status'=>true,'message' => 'Partner updated successfully!']);
+        //return redirect("/partner/show");
+        //return redirect()->route('partner-listing');
+        //redirect("/partner/show")->withsuccess('Partner Information Updated !!!!');
+        // return back()->withsuccess('Partner Information Updated !!!!');
+    }
+
+    public function destroy($id): string
+    {
+        Partner::destroy($id);
+        return json_encode(['status'=>true,'message' => 'Partner deleted successfully!']);
+    }
+
+}

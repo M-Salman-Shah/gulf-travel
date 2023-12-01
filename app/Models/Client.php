@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Client extends Model
+{
+    use HasFactory;
+    protected $fillable = ["name","gender", "dob", "email", "phone", "father_name", "company_id", "passport"];
+
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
+}
