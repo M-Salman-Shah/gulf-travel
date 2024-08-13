@@ -23,7 +23,9 @@ return new class extends Migration
             $table->string('passport')->nullable();
             $table->string('passport_number')->nullable();
             $table->string('passport_type')->nullable();
-            $table->integer('company_id')->nullable();
+            $table->unsignedBigInteger('company_id')->nullable();
+            $table->foreign("company_id")->references("id")
+                ->on("companies")->onDelete("cascade");
             $table->string('nationality')->nullable();
             $table->string('id_card')->nullable();
             $table->string('id_card_file')->nullable();

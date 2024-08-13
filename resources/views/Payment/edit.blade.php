@@ -1,14 +1,26 @@
-<form action="javascript:void(0)" onsubmit="updateRoll({{$roll->id??0}})" id="updateRollsForm" method="POST">
+<form action="javascript:void(0)" onsubmit="updatePayment({{$payment->id??0}})" id="updatePaymentsForm" method="POST">
     <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLongTitle">{{$id?'Update':'add'}} Roll</h5>
+        <h5 class="modal-title" id="exampleModalLongTitle">{{$id?'Update':'add'}} Payment</h5>
     </div>
     <div class="modal-body">
         @csrf
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label for="roll" >Roll Name</label>
-                    <input id="roll" type="text" name="roll" class="form-control" value="{{$roll->roll?? ''}}" required>
+                    <input id="id" type="hidden" name="id" class="form-control" value="{{$payment->id?? ''}}" >
+                    <label for="amount" >Amount</label>
+                    <input id="amount" type="number" name="amount" class="form-control" value="{{$payment->amount?? ''}}" required>
+                    <label for="payment_mode" >Payment Mode</label>
+                    <select class="form-control" name="payment_mode" required>
+                        <option value="{{$payment->payment_mode?? ''}}">{{$payment->payment_mode?? ''}}</option>
+                        <option value="JazzCash">JazzCash</option>
+                        <option value="EasyPaisa">EasyPaisa</option>
+                        <option value="Bank">Bank</option>
+                        <option value="cash">Cash</option>
+                    </select>
+{{--                    <input id="payment_mode" type="text" name="payment_mode" class="form-control" value="{{$payment->payment_mode?? ''}}" required>--}}
+                    <label for="transaction_id" >Transaction Id</label>
+                    <input id="transaction_id" type="text" name="transaction_id" class="form-control" value="{{$payment->transaction_id?? ''}}" required>
                 </div>
             </div>
         </div>

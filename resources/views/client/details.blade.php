@@ -55,7 +55,7 @@
                                 <label>Tour Visa:</label>
                             </div>
                             <div class="col-md-8 col-sm-12 form-group my-1">
-                                    <input type="file" name="tour_visa" class="form-control" >
+                                     <input type="file" name="tour_visa" class="form-control" >
                             </div>
                             <div class="col-md-4 col-sm-12 form-group my-1 text-end">
                                 <label>Resident Visa:</label>
@@ -117,8 +117,6 @@
                                     <input type="file" name="emirates_id" class="form-control" >
                                 </div>
                             </div>
-
-
                             <div class="col-md-4 col-sm-12 form-group my-1 text-end">
                                 <label>Degree:</label>
                             </div>
@@ -127,7 +125,6 @@
                                     <input type="file" name="degree" class="form-control" >
                                 </div>
                             </div>
-
                             <div class="col-md-4 col-sm-12 form-group my-1 text-end">
                                 <label>Visa Stamping Date:</label>
                             </div>
@@ -136,7 +133,6 @@
                                     <input type="file" name="visa_stamping_date" class="form-control" >
                                 </div>
                             </div>
-
                         </div>
                         <div class="col-12 m-5 text-center">
                             <button type="submit" class="btn btn-lg btn-primary">Save</button>

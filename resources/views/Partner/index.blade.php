@@ -46,25 +46,26 @@
                         @csrf
                         <div class="form-group">
                             <label>Name</label>
-                            <input type="text" name="name" class="form-control" value="">
+                            <input type="text" name="name" class="form-control" value="" required autofocus>
                         </div>
                         <div class="form-group">
-                            <label>Email</label>
-                            <input type="text" name="email" class="form-control" value="">
+                            <label for="email">Email</label>
+                            <input id="email" type="email" name="email" class="form-control" value="" required>
+                            <span id="email-error" style="color:red;display:none;">Email already exists</span>
                         </div>
                         <div class="form-group">
                             <label>Address</label>
-                            <input type="text" name="address" class="form-control" value="">
+                            <input type="text" name="address" class="form-control" value=""  required>
                         </div>
                         <div class="form-group">
                             <label>Contact Number</label>
-                            <input type="text" name="contact" class="form-control" value="">
+                            <input type="number" name="contact" class="form-control" value="" required>
                         </div>
 
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary">Add Partner</button>
+                        <button type="submit" class="btn btn-primary" id="submit-btn" disabled>Add Partner</button>
                     </div>
                 </form>
             </div>
@@ -194,6 +195,31 @@
         $(document).ready(function () {
             getListing();
         });
+
+        $(document).ready(function() {
+            $('#email').focusout(function() {
+                let email = $(this).val();
+
+                $.ajax({
+                    url: '/check-email',
+                    method: 'POST',
+                    data: {
+                        email: email,
+                        _token: $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        if(response.exists) {
+                            $('#email-error').show();  // Show error message
+                            $('#submit-btn').prop('disabled', true);  // Disable submit button
+                        } else {
+                            $('#email-error').hide();  // Hide error message
+                            $('#submit-btn').prop('disabled', false); // Enable submit button
+                        }
+                    }
+                });
+            });
+        });
+
 
     </script>
 @endsection

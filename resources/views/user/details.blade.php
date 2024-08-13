@@ -1,0 +1,128 @@
+@extends('layouts.web-master')
+@section('title','User Details')
+@section('content')
+    <div class="content">
+        <div class="card">
+            <div class="card-header">
+                <h5>User Details</h5>
+            </div>
+            <div class=" card-body">
+                <table class="table table-striped table-bordered">
+                    <tr>
+                        <th>Name</th>
+                        <td>{{$user->name}}</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>{{$user->email}}</td>
+                    </tr>
+                    <tr>
+                        <th>Password</th>
+                        <td>{{$user->password}}</td>
+                    </tr>
+                </table>
+
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="updateUserModal" tabindex="-1" role="dialog"
+         aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content"></div>
+        </div>
+    </div>
+    <!-- Confirm Delete Modal -->
+    <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Confirm Delete</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to delete?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" onclick="confirmDeleteUser(this.value)" value=""
+                            id="confirmDeleteBtn">Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@endsection
+
+@section('scripts')
+    <script>
+
+        const getListing = () => {
+            $.ajax({
+                type: "GET",
+                url: "{{ route('userListing') }}",
+                data: {},
+                success: function (resp) {
+                    $("#listing").html(resp);
+                },
+            });
+        }
+
+        const editUser = (id) => {
+            console.log(id);
+            $.ajax({
+                type: "GET",
+                url: "{{ url('/')}}/user/" + id + "/edit",
+                success: function (resp) {
+                    $("#updateUserModal .modal-content").html(resp);
+                    $("#updateUserModal").modal("show");
+                },
+            });
+        }
+
+        const updateUser = (id) => {
+            let form = $("#updateUserForm");
+            let formData = new FormData(form[0]);
+            $.ajax({
+                type: "post",
+                url: "{{ url('/')}}/user/" + id + "/update",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (resp) {
+                    resp = JSON.parse(resp);
+                    displayMessages(resp.message);
+                    $("#updateUserModal").modal("hide");
+                    getListing();
+                },
+            });
+        }
+
+        const deleteUser = (id) => {
+            $("#confirmDeleteModal #confirmDeleteBtn").val(id);
+            $("#confirmDeleteModal").modal("show");
+        }
+        const confirmDeleteUser = (id) => {
+            $.ajax({
+                type: "DELETE",
+                url: "{{ url('/') }}/user/" + id + "/delete",
+                data: {
+                    _token: "{{ csrf_token() }}"
+                },
+                dataType: 'json',
+                success: function (resp) {
+                    $("#confirmDeleteModal").modal("hide");
+                    displayMessages(resp.message)
+                    getListing();
+                },
+            });
+        }
+
+
+        $(document).ready(function () {
+            getListing();
+        })
+    </script>
+@endsection

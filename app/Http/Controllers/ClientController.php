@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use App\Models\Company;
+use App\Models\travel_agency;
 use Illuminate\Http\Request;
 
 class ClientController extends Controller
@@ -14,7 +15,6 @@ class ClientController extends Controller
     }
     public function clientListing()
     {
-        //Here--[$clients]-- is a object of //laravel//eloquent//Collection::class
         $clients = Client::with("company")->get();
         return view('client.listing', ['clients' => $clients]);
     }
@@ -25,6 +25,7 @@ class ClientController extends Controller
         $companies = Company::all();
         return view('client.edit', ["id"=>$id,'client' => $client,"companies"=>$companies]);
     }
+
     public function details($id)
     {
         $client = Client::find($id);

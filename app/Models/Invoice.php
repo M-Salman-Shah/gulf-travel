@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Invoice extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        "client_id",
+        "travel_agency_id",
+        "total_amount",
+        "invoice_date"
+    ];
+
+    public function client()
+    {
+        return $this->belongsTo(Client::class);
+    }
+    public function travelAgency()
+    {
+        return $this->belongsTo(travel_agency::class);
+    }
+    public function payments()
+    {
+        return $this->hasMany( Payment::class);
+    }
+}

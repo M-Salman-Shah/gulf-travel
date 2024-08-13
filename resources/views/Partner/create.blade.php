@@ -28,28 +28,28 @@
                     @csrf
                     <div class="form-group">
                         <label>Name</label>
-                        <input type="text" name="name" class="form-control" value="{{ old('name') }}">
+                        <input type="text" name="name" class="form-control" value="{{ old('name') }}" required autofocus >
                         @if($errors->has('name'))
                             <span class="text-danger">{{$errors->first('name')}}</span>
                         @endif
                     </div>
                     <div class="form-group">
                         <label>Email</label>
-                        <input type="text" name="email" class="form-control" value="{{ old('email') }}">
+                        <input type="email" name="email" class="form-control" value="{{ old('email') }}" required>
                          @if($errors->has('email'))
                             <span class="text-danger">{{$errors->first('email')}}</span>
                         @endif
                     </div>
                     <div class="form-group">
                         <label>Address</label>
-                        <input type="text" name="address" class="form-control" value="{{ old('address') }}">
+                        <input type="text" name="address" class="form-control" value="{{ old('address') }}" required>
                         @if($errors->has('address'))
                             <span class="text-danger">{{$errors->first('address')}}</span>
                         @endif
                     </div>
                     <div class="form-group">
                         <label>Contact Number</label>
-                        <input type="text" name="contact" class="form-control" value="{{ old('contact') }}">
+                        <input type="number" name="contact" class="form-control" value="{{ old('contact') }}"  required>
                         @if($errors->has('contact'))
                             <span class="text-danger">{{$errors->first('contact')}}</span>
                         @endif

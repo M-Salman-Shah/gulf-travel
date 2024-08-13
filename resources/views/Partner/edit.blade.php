@@ -7,19 +7,19 @@
         @csrf
         <div class="form-group">
             <label>Name</label>
-            <input type="text" name="name" class="form-control" value="{{ $partner->name }}">
+            <input type="text" name="name" class="form-control" value="{{ $partner->name }}" required autofocus >
         </div>
         <div class="form-group">
             <label>Email</label>
-            <input type="text" name="email" class="form-control" value="{{$partner->email}}">
+            <input type="email" name="email" class="form-control" value="{{$partner->email}}" required>
         </div>
         <div class="form-group">
             <label>Address</label>
-            <input type="text" name="address" class="form-control" value="{{$partner->address}}">
+            <input type="text" name="address" class="form-control" value="{{$partner->address}}" required>
         </div>
         <div class="form-group">
             <label>Contact Number</label>
-            <input type="text" name="contact" class="form-control" value="{{$partner->contact}}">
+            <input type="number" name="contact" class="form-control" value="{{$partner->contact}}" required>
         </div>
 
     </div>

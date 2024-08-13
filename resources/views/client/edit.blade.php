@@ -59,13 +59,13 @@
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
                     <label>Id Card</label>
-                    <input type="text" name="id_card" class="form-control" value="{{$client->id_card??''}}">
+                    <input type="text" name="id_card" class="form-control" value="{{$client->id_card??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
                     <label>Passport</label>
-                    <input type="text" name="passport" class="form-control" value="{{$client->passport??''}}">
+                    <input type="text" name="passport" class="form-control" value="{{$client->passport??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
@@ -81,26 +81,24 @@
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
                     <label>Nationality</label>
-                    <input type="text" name="nationality" class="form-control" value="{{$client->nationality??''}}">
+                    <input type="text" name="nationality" class="form-control" value="{{$client->nationality??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
                     <label>Total Payment</label>
-                    <input type="number" step="0.01" name="total_payment" class="form-control" value="{{$client->total_payment??''}}">
+                    <input type="number" step="0.01" name="total_payment" class="form-control" value="{{$client->total_payment??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
                     <label>Paid</label>
-                    <input type="number" step="0.01" name="paid" class="form-control" value="{{$client->paid??''}}">
+                    <input type="number" step="0.01" name="paid" class="form-control" value="{{$client->paid??''}}" required>
                 </div>
             </div>
         </div>
-
     </div>
     <div class="modal-footer">
         <button type="submit" class="btn btn-primary">Save</button>
     </div>
 </form>
-

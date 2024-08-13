@@ -14,13 +14,13 @@ return new class extends Migration
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger("invoice_id");
-            $table->foreign("invoice_id")->references("id")->on("invoices");
-            $table->unsignedBigInteger("user_id");
-            $table->foreign("user_id")->references("id")->on("users");
+            $table->foreign("invoice_id")->references("id")->on("invoices")->onDelete("cascade");
             $table->float("amount");
-            $table->unsignedBigInteger("payment_id");
-            $table->foreign("payment_id")->references("id")->on("payments");
+            $table->unsignedBigInteger("payment_mode_id");
+            $table->foreign("payment_mode_id")->references("id")->on("payments")->onDelete("cascade");
             $table->string("transaction_id")->nullable();
+            $table->unsignedBigInteger("created_by");
+            $table->foreign("created_by")->references("id")->on("users")->onDelete("cascade");
             $table->timestamps();
         });
     }

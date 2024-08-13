@@ -14,11 +14,31 @@ class PartnerController extends Controller
 
     public function create()
     {
+
         return view('Partner.create');
+    }
+
+    public function checkEmail(Request $request)
+    {
+        $exists = Partner::where('email', $request->email)->exists();
+
+        return response()->json(['exists' => $exists]);
     }
 
     public function store(Request $request)
     {
+        $exists = Partner::where('email', $request->email)->exists();
+        if ($exists) {
+            return response()->json(['exists' => $exists]);
+        }
+
+        $email = Partner::where("email" ,$request->email)
+            ->first();
+        if ($email) {
+            $message = "This email already exist!";
+            return json_encode(['status' => true, 'message' => $message]);
+        }
+
         $request->validate([
             'name' => 'required',
             'email' => 'required',
@@ -48,6 +68,13 @@ class PartnerController extends Controller
 
     public function update(Request $request, $id)
     {
+        $email = Partner::where("email" ,$request->email)
+            ->where("id" ,"!=", $id)
+            ->first();
+        if ($email) {
+            $message = "This email already exist!";
+            return json_encode(['status' => true, 'message' => $message]);
+        }
         $request->validate([
             'name' => 'required',
             'email' => 'required',
