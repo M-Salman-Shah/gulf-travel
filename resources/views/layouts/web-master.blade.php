@@ -27,7 +27,7 @@
                     <img src="{{url('/theme/logo-mega.png')}}" alt="logo-mega">
                 </div>
                 <div class="main-logo">
-                    {{'Current User: '. auth()->user()->name }}
+                    {{'Current User: '. auth()->user()?->name }}
                 </div>
                 @include('layouts.partials.side-menu')
             </div>

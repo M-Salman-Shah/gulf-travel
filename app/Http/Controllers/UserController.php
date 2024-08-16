@@ -52,7 +52,9 @@ class UserController extends Controller
         if (!$user) $user = new  User();
         $user->name = $request->name;
         $user->email = $request->email;
-        $user->password = hash::make($request->password);
+        if ($request->password){
+            $user->password = hash::make($request->password);
+        }
         $user->save();
 
         $user->syncRoles($request->get('role'));

@@ -21,6 +21,13 @@
 
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" class="form-control" value="" placeholder="Type new passwors if you want to change it">
+                </div>
+            </div>
+
+            <div class="col-md-6 col-sm-12">
+                <div class="form-group">
                     <label>Role</label>
                     <select name="role" class="form-control">
                         <option value="" >Select Role</option>
