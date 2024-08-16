@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Client;
 use App\Models\Company;
 use App\Models\Payment;
+use App\Models\PaymentMode;
 use App\Models\travel_agency;
 use App\Models\invoice;
 
@@ -15,7 +16,8 @@ class InvoiceController extends Controller
 {
     public function index()
     {
-        $invoices = Invoice::with(["client", "travelAgency", "payments"])->get();
+        $invoices = Invoice::with(["client", "travelAgency", "payments.paymentMode"])->get();
+//        dd($invoices);
         return view("invoice.index", compact('invoices'));
     }
 
@@ -23,7 +25,14 @@ class InvoiceController extends Controller
     {
         $travel_agencies = travel_agency::all();
         $client = Client::find($clint_id);
-        return view("invoice.create", compact('travel_agencies', 'client'));
+        $paymentModes = PaymentMode::all();
+        return view("invoice.create", compact('travel_agencies', 'client','paymentModes'));
+    }
+    public function edit($invoice_id)
+    {
+        $travel_agencies = travel_agency::all();
+        $paymentModes = PaymentMode::all();
+        return view("invoice.create", compact('travel_agencies','paymentModes'));
     }
 
     public function store($clint_id, Request $request)
@@ -35,17 +44,20 @@ class InvoiceController extends Controller
             'paid_amount' => 'required',
             'payment_method' => 'required',
         ]);
+        $userId = auth()->user()->id;
         $invoice = Invoice::create([
             "client_id" => $clint_id,
             "travel_agency_id" => $request->get("travel_agency_id"),
             "total_amount" => $request->get("total_amount"),
             "invoice_date" => $request->get("invoice_date"),
+            "created_by" =>$userId,
         ]);
         Payment::create([
             "invoice_id" => $invoice->id,
             "amount" => $request->get("paid_amount"),
-            "payment_mode" => $request->get("payment_method"),
+            "payment_mode_id" => $request->get("payment_method"),
             "transaction_id" => $request->get("transaction_id"),
+            "created_by" =>$userId,
         ]);
         return redirect(url("/invoice"));
     }
@@ -61,6 +73,11 @@ class InvoiceController extends Controller
         $invoice = Invoice::with(["client", "travelAgency", "payments"])->find($invoice_id);
         $pdf = PDF::loadView('invoice.download', ["invoice" => $invoice]);
         return $pdf->download("invoice-$invoice_id.pdf");
+    }
+    public function delete ($invoice_id)
+    {
+        Invoice::destroy($invoice_id);
+        return json_encode(['status'=>true,'message' => 'Invoice deleted successfully!']);
     }
 
 }

@@ -18,13 +18,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
 </head>
-<bod>
+<body>
 <div class="container-fluid">
     <div class="row">
         <div class="sidebar-menu pl-0" id="sidebar_column">
             <div class="side-bar">
                 <div class="main-logo">
                     <img src="{{url('/theme/logo-mega.png')}}" alt="logo-mega">
+                </div>
+                <div class="main-logo">
+                    {{'Current User: '. auth()->user()->name }}
                 </div>
                 @include('layouts.partials.side-menu')
             </div>
@@ -71,5 +74,5 @@
 </script>
 @section("scripts")
 @show
-</bod>
+</body>
 </html>

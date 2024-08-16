@@ -70,17 +70,20 @@
                 <td></td>
                 <td></td>
             </tr>
-            <tr>
-                <?php $totalAmount = 0 ?>
+
+                <?php $totalAmount = 0 ;       $p=0 ?>
                 @foreach($invoice->payments as $payment)
-                        <?php $totalAmount += $payment->amount ?>
-                    <td></td>
-                    <td>  {{ $payment->payment_mode }}</td>
-                    <td>P-1</td>
-                    <td>{{$invoice->invoice_date}}</td>
-                    <td>   {{ $payment->amount }} </td>
+
+                    <tr>
+                            <?php $totalAmount += $payment->amount ;         $p++ ?>
+                        <td></td>
+                        <td>  {{ $payment->payment_mode_id }}</td>
+                        <td>P-{{ $p }}</td>
+                        <td>{{$invoice->invoice_date}}</td>
+                        <td>   {{ $payment->amount }} </td>
+                    <tr>
                 @endforeach
-            </tr>
+
             <tr>
                 <td class="opacity-0">1</td>
                 <td></td>

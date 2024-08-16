@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Payment;
+use App\Models\PaymentMode;
 use Illuminate\Http\Request;
 
 class PaymentController extends Controller
@@ -15,13 +16,16 @@ class PaymentController extends Controller
     {
         $invoiceId = $request->get("invoiceId");
         $payments =  Payment::where("invoice_id",$invoiceId)->get();
-        return view('payment.listing', ['payments' => $payments]);
+
+        $paymentModes = PaymentMode::all();
+        return view('payment.listing', ['payments' => $payments , 'paymentModes' => $paymentModes]);
     }
 
     public function edit($id)
     {
         $payment = Payment::where('id', $id)->first();
-        return view('payment.edit', ["id"=>$id,'payment' => $payment]);
+        $paymentModes = PaymentMode::all();
+        return view('payment.edit', ["id"=>$id,'payment' => $payment,'paymentModes' => $paymentModes]);
     }
 
     public function update(Request $request, $id)
@@ -31,8 +35,9 @@ class PaymentController extends Controller
 
         $payment->amount = $request->amount;
         $payment->invoice_id = $request->invoiceId;
-        $payment->payment_mode = $request->payment_mode;
+        $payment->payment_mode_id = $request->payment_mode_id;
         $payment->transaction_id = $request->transaction_id;
+        $payment->created_by = auth()->user()->id;
         $payment->save();
 
         $message = $id?'Payment updated successfully!':'Payment added successfully!';

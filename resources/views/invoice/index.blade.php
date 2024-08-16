@@ -51,14 +51,20 @@
                                 <table class="table table-hover table-bordered  ">
 
                                     <tbody>
+                                        <?php $totalAmount = 0 ?>
                                         @foreach($invoice->payments as $payment)
+                                                <?php $totalAmount += $payment->amount ?>
                                             <tr>
-                                                <td> {{ $payment->payment_mode }}</td>
+                                                <td> {{ $payment->paymentMode->mode }}</td>
                                                 <td>{{ $payment->amount }}</td>
                                                 <td>{{ $payment->transaction_id }}</td>
                                             </tr>
                                         @endforeach
-
+                                        <tr>
+                                            <th>Total</th>
+                                            <td>{{ $totalAmount }}</td>
+                                            <td></td>
+                                        </tr>
                                     </tbody>
                                 </table>
 
@@ -160,7 +166,7 @@
                 dataType: 'json',
                 success: function (resp) {
                     $("#confirmDeleteModal").modal("hide");
-                    displayMessages(resp.message)
+                    displayMessages(resp.message);
                     getListing();
                 },
             });

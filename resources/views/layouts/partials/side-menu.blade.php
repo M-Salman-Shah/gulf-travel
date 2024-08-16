@@ -45,28 +45,27 @@
         </li>
 
         <li>
-            <div class="menu-link">
-                <div class="test">
+
+            <li>
+                <div class="menu-link">
                     <div class="s-logo">
                         <img src="/theme/5.svg" alt="">
+                        <div class="s-title">
+                            <a href="/permissions">Permissions</a>
+                        </div>
                     </div>
+                </div>
+            </li>
+        <li>
+            <div class="menu-link">
+                <div class="s-logo">
+                    <img src="/theme/6.svg" alt="">
                     <div class="s-title">
-                        <a href="#">Role & Permissions</a>
+                        <a href="/roles">Roles</a>
                     </div>
                 </div>
-
-                <div class="icon">
-                    <i class="fa fa-angle-right" style="font-size: 20px; color: #8890b5;"
-                       aria-hidden="true"></i>
-                </div>
-            </div>
-
-            <div class="submenu">
-                <div class="sub"><a href="/permission">Permission Setting</a></div>
-                <div class="sub"><a href="/roll">Role Setting</a></div>
             </div>
         </li>
-        <li>
 
         <li>
             <div class="menu-link">
@@ -129,16 +128,19 @@
                 </div>
             </div>
         </li>
-        <li>
-            <div class="menu-link">
-                <div class="s-logo">
-                    <img src="/theme/8.svg" alt="">
-                    <div class="s-title">
-                        <a href="{{route("login")}}">Login</a>
+        @if(!auth()->user())
+            <li>
+                <div class="menu-link">
+                    <div class="s-logo">
+                        <img src="/theme/8.svg" alt="">
+                        <div class="s-title">
+                            <a href="{{route("login")}}">Login</a>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </li>
+            </li>
+        @endif
+
         <li>
             <div class="menu-link">
                 <div class="s-logo">
@@ -149,6 +151,5 @@
                 </div>
             </div>
         </li>
-
     </ul>
 </div>

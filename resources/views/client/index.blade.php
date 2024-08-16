@@ -17,7 +17,7 @@
                     <tr>
                         <th>Sr#</th>
                         <th>Name</th>
-                        <th>FName</th>
+                        <th>Father Name</th>
                         <th>Email</th>
                         <th>Passport</th>
                         <th>Contact</th>

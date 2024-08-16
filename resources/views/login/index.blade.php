@@ -35,7 +35,7 @@
 </head>
 <body>
 <div class="main shadow-sm rounded " style="margin: 5% 30%">
-    <form method="post" action="{{ route('login') }}">
+    <form method="post" action="/login">
 
         <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
         <img class="mb-4" src="{{url("theme/20.svg")}}" alt="" width="72" height="57">

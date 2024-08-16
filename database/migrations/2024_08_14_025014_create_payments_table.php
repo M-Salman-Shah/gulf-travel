@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreign("invoice_id")->references("id")->on("invoices")->onDelete("cascade");
             $table->float("amount");
             $table->unsignedBigInteger("payment_mode_id");
-            $table->foreign("payment_mode_id")->references("id")->on("payments")->onDelete("cascade");
+            $table->foreign("payment_mode_id")->references("id")->on("payment_modes")->onDelete("cascade");
             $table->string("transaction_id")->nullable();
             $table->unsignedBigInteger("created_by");
             $table->foreign("created_by")->references("id")->on("users")->onDelete("cascade");

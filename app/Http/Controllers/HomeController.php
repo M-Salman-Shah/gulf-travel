@@ -17,7 +17,7 @@ class HomeController extends Controller
     public function abcd(){
         echo "hello ABCD ";
     }
-    public function java(){ 
+    public function java(){
         $partners = Partner::all() ;
         return view('java',['partners'=> $partners]);
     }

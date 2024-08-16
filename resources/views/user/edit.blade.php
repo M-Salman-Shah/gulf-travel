@@ -19,11 +19,19 @@
                 </div>
             </div>
 
-
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" name="password" class="form-control" value="{{$user->passwod??''}}">
+                    <label>Role</label>
+                    <select name="role" class="form-control">
+                        <option value="" >Select Role</option>
+                        @foreach($roles as $role)
+                            <option value="{{ $role->name }}"
+                                    @if(in_array($role->name,$userRoles))
+                                        selected
+                                @endif
+                            >{{ $role->name }}</option>
+                        @endforeach
+                    </select>
                 </div>
             </div>
         </div>

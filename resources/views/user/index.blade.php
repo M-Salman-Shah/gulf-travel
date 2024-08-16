@@ -18,7 +18,7 @@
                         <th>Sr#</th>
                         <th>Name</th>
                         <th>Email</th>
-                        <th>Password</th>
+                        <th>Role</th>
                         <th>Action</th>
                     </tr>
                     </thead>

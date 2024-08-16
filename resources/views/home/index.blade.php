@@ -7,11 +7,8 @@
                 <h5>Home</h5>
             </div>
             <div  class=" card-body">
-
+{{--                {{ auth()->user()?->name }}--}}
             </div>
         </div>
     </div>
 @endsection
-
-
-

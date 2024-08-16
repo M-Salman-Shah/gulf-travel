@@ -13,7 +13,8 @@ class Invoice extends Model
         "client_id",
         "travel_agency_id",
         "total_amount",
-        "invoice_date"
+        "invoice_date",
+        "created_by"
     ];
 
     public function client()

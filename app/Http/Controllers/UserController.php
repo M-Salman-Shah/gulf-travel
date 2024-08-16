@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
@@ -21,10 +22,15 @@ class UserController extends Controller
 
     public function edit($id)
     {
+        $roles = Role::all();
         $user = User::where('id', $id)->first();
-        return view('user.edit', ["id" => $id, 'user' => $user]);
+        $userRoles = [];
+        foreach ($user->roles as $role) {
+            $userRoles[] = $role->name;
+        }
+//        dd($userRoles);
+        return view('user.edit', ["id" => $id, "userRoles" => $userRoles, 'user' => $user, 'roles' => $roles]);
     }
-
 
 
     public function details($id)
@@ -35,8 +41,8 @@ class UserController extends Controller
 
     public function update(Request $request, $id)
     {
-        $email = User::where("email" ,$request->email)
-            ->where("id" ,"!=", $id)
+        $email = User::where("email", $request->email)
+            ->where("id", "!=", $id)
             ->first();
         if ($email) {
             $message = "this email already exist";
@@ -46,8 +52,10 @@ class UserController extends Controller
         if (!$user) $user = new  User();
         $user->name = $request->name;
         $user->email = $request->email;
-        $user->password = hash::make( $request->password );
+        $user->password = hash::make($request->password);
         $user->save();
+
+        $user->syncRoles($request->get('role'));
 
         $message = $id ? 'User updated successfully!' : 'User added successfully!';
         return json_encode(['status' => true, 'message' => $message]);

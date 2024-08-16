@@ -1,9 +1,8 @@
 @foreach ($payments as $payment)
     <tr>
-
         <td>{{$loop->index+1}}</td>
         <td>{{$payment->amount}}</td>
-        <td>{{$payment->payment_mode}}</td>
+        <td>{{$payment->payment_mode_id}}</td>
         <td>{{$payment->transaction_id}}</td>
         <td>
             <button onclick="editPayment({{$payment->id}})" class="btn btn-primary btn-sm m-1 rounded-pill">Edit</button>

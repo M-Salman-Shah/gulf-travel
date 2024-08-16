@@ -1,23 +1,24 @@
 @extends('layouts.web-master')
-@section('title','Rolls')
+@section('title','Roles')
 @section('content')
 
     <div class="content">
         <div class="card">
             <div class="card-header">
-                <h5>Roll</h5>
+                <h5>Role</h5>
             </div>
             <div class=" card-body">
                 <div class="text-end">
-                    <button onclick="editRoll(0)" class="btn btn-primary my-3" style="margin: 5px">
-                        Add New Rolls
+                    <button onclick="editRole(0)" class="btn btn-primary my-3" style="margin: 5px">
+                        Add New Roles
                     </button>
                 </div>
                 <table class="table table-hover table-bordered  ">
                     <thead>
                     <tr>
                         <th>Sr#</th>
-                        <th>Roll Name</th>
+                        <th>Role Name</th>
+                        <th>Guard Name</th>
                         <th>Action</th>
                     </tr>
                     </thead>
@@ -31,7 +32,7 @@
 
 
     <!-- Modal -->
-    <div class="modal fade" id="updateRollsModal" tabindex="-1" role="dialog"
+    <div class="modal fade" id="updateRolesModal" tabindex="-1" role="dialog"
          aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
             <div class="modal-content"></div>
@@ -51,7 +52,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger" onclick="confirmDeleteRoll(this.value)" value=""
+                    <button type="button" class="btn btn-danger" onclick="confirmDeleteRole(this.value)" value=""
                             id="confirmDeleteBtn">Delete
                     </button>
                 </div>
@@ -69,7 +70,7 @@
         const getListing = () => {
             $.ajax({
                 type: "GET",
-                url: "{{ route('rollListing') }}",
+                url: "{{ route('roleListing') }}",
                 data: {},
                 success: function (resp) {
                     $("#listing").html(resp);
@@ -77,44 +78,44 @@
             });
         }
 
-        const editRoll = (id) => {
+        const editRole = (id) => {
             console.log(id);
             $.ajax({
                 type: "GET",
-                url: "{{ url('/')}}/roll/" + id + "/edit",
+                url: "{{ url('/')}}/role/" + id + "/edit",
                 success: function (resp) {
-                    $("#updateRollsModal .modal-content").html(resp);
-                    $("#updateRollsModal").modal("show");
+                    $("#updateRolesModal .modal-content").html(resp);
+                    $("#updateRolesModal").modal("show");
                 },
             });
         }
 
-        const updateRoll = (id) => {
-            let form = $("#updateRollsForm");
+        const updateRole = (id) => {
+            let form = $("#updateRolesForm");
             let formData = new FormData(form[0]);
             $.ajax({
                 type: "post",
-                url: "{{ url('/')}}/roll/" + id + "/update",
+                url: "{{ url('/')}}/role/" + id + "/update",
                 data: formData,
                 processData: false,
                 contentType: false,
                 success: function (resp) {
                     resp = JSON.parse(resp);
                     displayMessages(resp.message);
-                    $("#updateRollsModal").modal("hide");
+                    $("#updateRolesModal").modal("hide");
                     getListing();
                 },
             });
         }
 
-        const deleteRoll = (id) => {
+        const deleteRole = (id) => {
             $("#confirmDeleteModal #confirmDeleteBtn").val(id);
             $("#confirmDeleteModal").modal("show");
         }
-        const confirmDeleteRoll = (id) => {
+        const confirmDeleteRole = (id) => {
             $.ajax({
                 type: "DELETE",
-                url: "{{ url('/') }}/roll/" + id + "/delete",
+                url: "{{ url('/') }}/role/" + id + "/delete",
                 data: {
                     _token: "{{ csrf_token() }}"
                 },

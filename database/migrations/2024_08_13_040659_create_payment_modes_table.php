@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('payment_modes', function (Blueprint $table) {
             $table->id();
-            $table->string("payment_mode");
+            $table->string("mode");
             $table->timestamps();
         });
     }

@@ -12,7 +12,13 @@ class Payment extends Model
     protected $fillable = [
         "invoice_id",
         "amount",
-        "payment_mode",
-        "transaction_id"
+        "payment_mode_id",
+        "transaction_id",
+        "created_by"
     ];
+
+    public function paymentMode()
+    {
+        return $this->belongsTo( PaymentMode::class);
+    }
 }

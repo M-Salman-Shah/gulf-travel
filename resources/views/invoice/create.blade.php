@@ -25,6 +25,7 @@
                     <div class="form-group">
                         <label>Travel Agency</label>
                         <select class="form-control" name="travel_agency_id" required>
+                            <option>Select Travel Agency</option>
                             @foreach($travel_agencies as $travel_agency)
                                 <option value="{{$travel_agency->id}}">{{$travel_agency->name}}</option>
                             @endforeach
@@ -35,11 +36,10 @@
                     <div class="form-group">
                         <label>Payment Method</label>
                         <select class="form-control" name="payment_method" required>
-                            <option value="">select</option>
-                            <option value="JazzCash">JazzCash</option>
-                            <option value="EasyPaisa">EasyPaisa</option>
-                            <option value="Bank">Bank</option>
-                            <option value="cash">Cash</option>
+                            <option value="">Select Payment Method</option>
+                            @foreach($paymentModes as $paymentMode)
+                                <option value="{{ $paymentMode->id }}">{{ $paymentMode->mode }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
