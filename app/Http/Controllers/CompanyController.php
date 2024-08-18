@@ -41,8 +41,8 @@ class CompanyController extends Controller
             $licenseExtension = $request->file('license')->getClientOriginalExtension();
             $randomNumber = str_pad(rand(0, 99999), 5, '0', STR_PAD_LEFT);
             $license = time().$randomNumber.'.' . $licenseExtension;
-            $request->file('license')->move(public_path('uploads'), $license);
-            $company->license = $license;
+            $request->file('license')->move(public_path('uploads/cnic/'), $license);
+            $company->license = 'cnic/'.$license;
         }
         if ($request->hasFile('establishment_card')) {
             $establishmentCardExtension = $request->file('establishment_card')->getClientOriginalExtension();

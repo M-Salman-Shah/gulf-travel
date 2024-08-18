@@ -22,6 +22,7 @@ use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\RolesController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\XyzController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\TravelAgencyController;
@@ -31,6 +32,7 @@ Route::post('/check-email', [PartnerController::class, 'checkEmail']);
 Route::middleware('guest')->group(function () {
     Route::get("/login" , [LoginController::class,'index'])->name('login');
     Route::post("/login" , [LoginController::class,'check'])->name('login');
+
 //    Route::get('register', [RegisteredUserController::class, 'create'])
 //        ->name('register');
 //
@@ -80,13 +82,13 @@ Route::middleware('auth')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');
 
-
-    Route::resource('roles', RolesController::class)->middleware('role:admin');
-    Route::resource('permissions', PermissionsController::class)->middleware('role:admin');
+    Route::resource('xyz',XyzController::class);
+    Route::resource('roles', RolesController::class);
+    Route::resource('permissions', PermissionsController::class);
 
     Route::get('/',[HomeController::class,'index'])->name("home");
 
-    Route::middleware('role:cashier')->group(function (){
+//    Route::middleware('role:cashier')->group(function (){
         Route::get('/payment',[PaymentController::class,'index'])->name("payments");
         Route::get('/payment/listing',[PaymentController::class,'listing'])->name("paymentListing");
         Route::get('/payment/{id}/edit',[PaymentController::class,'edit']);
@@ -101,7 +103,7 @@ Route::middleware('auth')->group(function () {
         Route::get("/invoice/{invoice_id}/preview",[InvoiceController::class, 'preview'])->name("previewInvoice");
         Route::get("/invoice/{invoice_id}/download",[InvoiceController::class, 'download'])->name("downloadInvoice");
 
-    });
+//    });
 
 
     Route::get('/partner',[PartnerController::class,'index'])->name("partner");
@@ -135,6 +137,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/client/{id}/details',[ClientController::class,'details'])->name("clientDetails");
     Route::get('/client/{id}/edit',[ClientController::class,'edit']);
     Route::post('/client/{id}/update',[ClientController::class,'update']);
+    Route::post('/client/{id}/file-upload',[ClientController::class,'fileUpload']);
     Route::delete('/client/{id}/delete', [ClientController::class,'destroy']);
 
 

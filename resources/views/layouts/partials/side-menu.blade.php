@@ -22,7 +22,7 @@
             <div class="menu-link">
                 <div class="test">
                     <div class="s-logo">
-                        <img src="/theme/3.svg" alt="">
+                        <img src="/theme/2.svg" alt="">
                     </div>
                     <div class="s-title">
                         <a href="#">Pages</a>
@@ -49,7 +49,7 @@
             <li>
                 <div class="menu-link">
                     <div class="s-logo">
-                        <img src="/theme/5.svg" alt="">
+                        <img src="/theme/3.svg" alt="">
                         <div class="s-title">
                             <a href="/permissions">Permissions</a>
                         </div>
@@ -59,7 +59,7 @@
         <li>
             <div class="menu-link">
                 <div class="s-logo">
-                    <img src="/theme/6.svg" alt="">
+                    <img src="/theme/4.svg" alt="">
                     <div class="s-title">
                         <a href="/roles">Roles</a>
                     </div>
@@ -70,7 +70,7 @@
         <li>
             <div class="menu-link">
                 <div class="s-logo">
-                    <img src="/theme/7.svg" alt="">
+                    <img src="/theme/5.svg" alt="">
                     <div class="s-title">
                         <a href="{{route("clients")}}">Clients</a>
                     </div>
@@ -80,7 +80,7 @@
         <li>
             <div class="menu-link">
                 <div class="s-logo">
-                    <img src="/theme/7.svg" alt="">
+                    <img src="/theme/6.svg" alt="">
                     <div class="s-title">
                         <a href="{{route("invoices")}}">Invoices</a>
                     </div>
@@ -111,7 +111,7 @@
         <li>
             <div class="menu-link">
                 <div class="s-logo">
-                    <img src="/theme/8.svg" alt="">
+                    <img src="/theme/9.svg" alt="">
                     <div class="s-title">
                         <a href="{{route("partner")}}">Partner</a>
                     </div>
@@ -121,30 +121,27 @@
         <li>
             <div class="menu-link">
                 <div class="s-logo">
-                    <img src="/theme/8.svg" alt="">
+                    <img src="/theme/10.svg" alt="">
                     <div class="s-title">
                         <a href="{{route("travel-agency")}}">Travel Agencies</a>
                     </div>
                 </div>
             </div>
         </li>
-        @if(!auth()->user())
-            <li>
-                <div class="menu-link">
-                    <div class="s-logo">
-                        <img src="/theme/8.svg" alt="">
-                        <div class="s-title">
-                            <a href="{{route("login")}}">Login</a>
-                        </div>
-                    </div>
-                </div>
-            </li>
-        @endif
-
         <li>
             <div class="menu-link">
                 <div class="s-logo">
-                    <img src="/theme/8.svg" alt="">
+                    <img src="/theme/11.svg" alt="">
+                    <div class="s-title">
+                        <a href="/xyz">XYZ</a>
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <div class="menu-link">
+                <div class="s-logo">
+                    <img src="/theme/12.svg" alt="">
                     <div class="s-title">
                         <a href="{{route("logout")}}">Logout</a>
                     </div>

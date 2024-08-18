@@ -57,6 +57,25 @@ class ClientController extends Controller
         return json_encode(['status'=>true,'message' => $message]);
     }
 
+    public function fileUpload(Request $request, $id)
+    {
+        $client = Client::find($id);
+        if ($request->hasFile('id_card')) {
+            $fileExtension = $request->file('id_card')->getClientOriginalExtension();
+            $randomNumber = str_pad(rand(0, 99999), 5, '0', STR_PAD_LEFT);
+            $fileName = time().$randomNumber.'.' . $fileExtension;
+            $request->file('id_card')->move(public_path('uploads/id-card/'), $fileName);
+            $client->id_card_file = 'id-card/'.$fileName ;
+            $client->save();
+            $message = $id?'File updated successfully!':'File added successfully!';
+        } else {
+            $message = "File is not Uploaded";
+        }
+        return view('client.details', ['client'=>$client ,'status'=>true,'message' => $message]);
+    }
+
+
+
     public function updateFiles(Request $request, $id)
     {
         $client = Client::find($id);

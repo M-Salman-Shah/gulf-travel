@@ -7,35 +7,34 @@
                 <h5>Invoices</h5>
             </div>
             <div class=" card-body">
-{{--                <div class="text-end">--}}
-{{--                    <button onclick=""  class="btn btn-primary my-3"  style="margin: 5px">--}}
-{{--                        Add New Invoice--}}
-{{--                    </button>--}}
-{{--                </div>--}}
                 <table class="table table-hover table-bordered  ">
                     <thead>
                     <tr>
-                        <th>Sr#</th>
-                        <th>Clint Name</th>
-                        <th>Passport</th>
-                        <th>Travel Agency</th>
-
-                        <th>
-                            <table >
-                                <thead>
-                                    <tr>
-                                        <th>Payment Method</th>
-                                        <th>Paid Payments</th>
-                                        <th>Transaction ID</th>
-                                    </tr>
-                                </thead>
-                            </table>
+                        <th rowspan="2" class="align-content-center">
+                            Sr#</th>
+                        <th rowspan="2" class="align-content-center">
+                            Clint Name</th>
+                        <th rowspan="2" class="align-content-center">
+                            Passport</th>
+                        <th rowspan="2" class="align-content-center">
+                            Travel Agency</th>
+                        <th colspan="3" style="text-align: center">
+                            Payments
                         </th>
-
-                        <th>Total Payment</th>
-                        <th>Invoice Date</th>
-
-                        <th>Action</th>
+                        <th rowspan="2" class="align-content-center">
+                            Total Payment</th>
+                        <th rowspan="2" class="align-content-center">
+                            Invoice Date</th>
+                        <th rowspan="2" class="align-content-center">
+                            Action</th>
+                    </tr>
+                    <tr>
+                        <th class="align-content-center">
+                            Method</th>
+                        <th class="align-content-center">
+                            Paid</th>
+                        <th class="align-content-center">
+                            Transaction ID</th>
                     </tr>
                     </thead>
                     <tbody id="listing">
@@ -47,17 +46,16 @@
                             <td>{{$invoice->client?->passport}}</td>
                             <td>{{$invoice->travelAgency?->name}}</td>
 
-                            <td>
+                            <td colspan="3">
                                 <table class="table table-hover table-bordered  ">
-
                                     <tbody>
                                         <?php $totalAmount = 0 ?>
                                         @foreach($invoice->payments as $payment)
                                                 <?php $totalAmount += $payment->amount ?>
                                             <tr>
-                                                <td> {{ $payment->paymentMode->mode }}</td>
-                                                <td>{{ $payment->amount }}</td>
-                                                <td>{{ $payment->transaction_id }}</td>
+                                                <td style="width: 33%">{{ $payment->paymentMode->mode }}</td>
+                                                <td style="width: 33%">{{ $payment->amount }}</td>
+                                                <td style="width: 34%">{{ $payment->transaction_id }}</td>
                                             </tr>
                                         @endforeach
                                         <tr>
@@ -67,16 +65,9 @@
                                         </tr>
                                     </tbody>
                                 </table>
-
                             </td>
                             <td>{{$invoice->total_amount}}</td>
                             <td>{{$invoice->invoice_date}}</td>
-
-{{--                            <td>--}}
-{{--                                @foreach($invoice->partners   as $partner)--}}
-{{--                                    <button class="btn btn-sm btn-info m-1">{{$partner->name}}</button>--}}
-{{--                                @endforeach--}}
-{{--                            </td>--}}
 
                             <td>
                                 <a href="{{route("previewInvoice",["invoice_id"=>$invoice->id])}}" class="btn btn-info btn-sm m-1" target="_blank">View</a>

@@ -7,29 +7,29 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Name</label>
-                    <input type="text" name="name" class="form-control" value="{{$user->name?? ''}}" required>
+                    <label for="name">Name</label>
+                    <input id="name" type="text" name="name" class="form-control" value="{{$user->name?? ''}}" required>
                 </div>
             </div>
 
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" name="email" class="form-control" value="{{$user->email??''}}" required>
+                    <label for="email">Email</label>
+                    <input id="email" type="email" name="email" class="form-control" value="{{$user->email??''}}" required>
                 </div>
             </div>
 
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" name="password" class="form-control" value="" placeholder="Type new passwors if you want to change it">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" name="password" class="form-control" value="" placeholder="Type new password if you want to change it">
                 </div>
             </div>
 
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Role</label>
-                    <select name="role" class="form-control">
+                    <label for="role">Role</label>
+                    <select id="role" name="role" class="form-control">
                         <option value="" >Select Role</option>
                         @foreach($roles as $role)
                             <option value="{{ $role->name }}"

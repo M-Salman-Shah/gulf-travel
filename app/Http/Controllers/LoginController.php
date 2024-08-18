@@ -12,8 +12,8 @@ class LoginController extends Controller
     function index(){
 //        $user = new  User();
 //        $user->name = "abc";
-//        $user->email = "abcde@gmail.com";
-//        $user->password = hash::make( "abcde@gmail.com" );
+//        $user->email = "ab@gmail.com";
+//        $user->password = hash::make( "ab@gmail.com" );
 //        $user->save();
         return view("login.index");
     }

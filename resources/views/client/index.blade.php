@@ -16,14 +16,11 @@
                     <thead>
                     <tr>
                         <th>Sr#</th>
-                        <th>Name</th>
-                        <th>Father Name</th>
-                        <th>Email</th>
-                        <th>Passport</th>
-                        <th>Contact</th>
-                        <th>D-O-B</th>
-                        <th>Gender</th>
-                        <th>Company</th>
+
+                        <th> Client  </th>
+
+                        <th> Details </th>
+
                         <th>Action</th>
                     </tr>
                     </thead>
