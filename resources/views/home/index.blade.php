@@ -7,7 +7,12 @@
                 <h5>Home</h5>
             </div>
             <div  class=" card-body">
-{{--                {{ auth()->user()?->name }}--}}
+                {{ auth()->user()?->name }}
+                @if ($showWelcomeMessage)
+                    <div class="alert alert-success">
+                        Welcome back, {{ Auth::user()->name }}!
+                    </div>
+                @endif
             </div>
         </div>
     </div>

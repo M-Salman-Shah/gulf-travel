@@ -31,7 +31,7 @@ Route::post('/check-email', [PartnerController::class, 'checkEmail']);
 
 Route::middleware('guest')->group(function () {
     Route::get("/login" , [LoginController::class,'index'])->name('login');
-    Route::post("/login" , [LoginController::class,'check'])->name('login');
+    Route::post("/login" , [LoginController::class,'login'])->name('login');
 
 //    Route::get('register', [RegisteredUserController::class, 'create'])
 //        ->name('register');
@@ -99,6 +99,8 @@ Route::middleware('auth')->group(function () {
         Route::get("/invoice/{client_id}/create-invoice",[InvoiceController::class, 'create'])->name("createInvoice");
         Route::delete("/invoice/{id}/delete",[InvoiceController::class, 'delete']);
         Route::get("/invoice/{id}/edit",[InvoiceController::class, 'edit']);
+        Route::get("/invoice/{invoice_id}/update",[InvoiceController::class, 'update'])->name("updateInvoice");
+
         Route::post("/invoice/{client_id}/create-invoice",[InvoiceController::class, 'store'])->name("storeInvoice");
         Route::get("/invoice/{invoice_id}/preview",[InvoiceController::class, 'preview'])->name("previewInvoice");
         Route::get("/invoice/{invoice_id}/download",[InvoiceController::class, 'download'])->name("downloadInvoice");

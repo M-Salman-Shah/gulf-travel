@@ -17,3 +17,20 @@ switch (4) {
     default;
         echo "unknown";
 }
+
+function showfile()
+{
+
+    $filePath = public_path("uploads/files/text.php");
+
+    // Check if the file exists
+    if (file_exists($filePath)) {
+        // Read the file content
+        $content = file_get_contents($filePath);
+        echo "File Content: " . $content;
+    } else {
+        echo "File not found.";
+    }
+}
+
+showfile();

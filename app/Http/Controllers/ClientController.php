@@ -60,18 +60,25 @@ class ClientController extends Controller
     public function fileUpload(Request $request, $id)
     {
         $client = Client::find($id);
-        if ($request->hasFile('id_card')) {
-            $fileExtension = $request->file('id_card')->getClientOriginalExtension();
+        if ($request->hasFile('file')) {
+            // Get file extension and generate a unique file name
+            $fileExtension = $request->file('file')->getClientOriginalExtension();
             $randomNumber = str_pad(rand(0, 99999), 5, '0', STR_PAD_LEFT);
-            $fileName = time().$randomNumber.'.' . $fileExtension;
-            $request->file('id_card')->move(public_path('uploads/id-card/'), $fileName);
-            $client->id_card_file = 'id-card/'.$fileName ;
+            $fileName = time().$randomNumber.'.'.$fileExtension;
+            // Set the file path and column name dynamically
+            $path = $request->input('file_path');
+            $column = $request->input('column_name');
+            // Move the file to the specified directory
+            $request->file('file')->move(public_path('uploads/'.$path.'/'), $fileName);
+            // Dynamically set the file path in the specified column
+            $client->setAttribute($column, $path.'/'.$fileName);
             $client->save();
-            $message = $id?'File updated successfully!':'File added successfully!';
+            $message = $id ? 'File updated successfully!' : 'File added successfully!';
         } else {
             $message = "File is not Uploaded";
         }
-        return view('client.details', ['client'=>$client ,'status'=>true,'message' => $message]);
+
+        return view('client.details', ['client' => $client, 'status' => true, 'message' => $message]);
     }
 
 

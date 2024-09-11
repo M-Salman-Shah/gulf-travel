@@ -30,9 +30,31 @@ class InvoiceController extends Controller
     }
     public function edit($invoice_id)
     {
+        $invoice = Invoice::find($invoice_id);
+        $client = Client::find($invoice->client_id);
         $travel_agencies = travel_agency::all();
-        $paymentModes = PaymentMode::all();
-        return view("invoice.create", compact('travel_agencies','paymentModes'));
+        $previous_travel_agency = travel_agency::find($invoice->travel_agency_id);
+//        dd($previous_travel_agency);
+        return view("invoice.edit", compact('travel_agencies','client','invoice','previous_travel_agency'));
+    }
+
+    public function update (Request $request , $invoice_id) {
+        $request->validate([
+            'travel_agency_id' => 'required',
+            'invoice_date' => 'required',
+            'total_amount' => 'required',
+        ]);
+
+        $userId = auth()->user()->id;
+        $invoice = Invoice::find($invoice_id);
+
+        $invoice->travel_agency_id = $request->get("travel_agency_id");
+        $invoice->total_amount =    $request->get("total_amount");
+        $invoice->   invoice_date = $request->get("invoice_date");
+        $invoice->    created_by =  $userId ;
+        $invoice->save();
+
+        return redirect(url("/invoice"));
     }
 
     public function store($clint_id, Request $request)

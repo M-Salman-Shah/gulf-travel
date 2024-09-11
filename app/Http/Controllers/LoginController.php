@@ -18,17 +18,22 @@ class LoginController extends Controller
         return view("login.index");
     }
 
-    function check(Request $request)
+    function login(Request $request)
     {
         if (Auth::attempt(['email'=>$request->email, 'password'=>$request->password])) {
             $request->session()->regenerate();
-            return view('home.index');
-        }
-        Auth::attempt(['email'=>$request->email, 'password'=>$request->password]);
-        $request->session()->regenerate();
-        return view('home.index');
-        return redirect('/login');
 
+            // Set a session variable to indicate first login
+            $request->session()->put('welcome_message_shown', false);
+
+            return redirect('/');
+        }
+        // If login fails, redirect back with an error message
+        return back()->withErrors([
+            'invalid' => 'The provided credentials do not match our records.',
+        ])->withInput($request->only('email'));  // Keep the email input so the user doesn't have to re-enter it
+
+       // return redirect('/login');
     }
     public function logout()
     {

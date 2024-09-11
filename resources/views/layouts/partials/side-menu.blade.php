@@ -1,13 +1,13 @@
 <div class="side-menu">
     <ul>
         <li>
-            <div class="menu-link">
+            <a href="{{route("home")}}" class="menu-link text-decoration-none">
                 <div class="test">
                     <div class="s-logo">
                         <img src="/theme/1.svg" alt="">
                     </div>
                     <div class="s-title">
-                        <a href="{{route("home")}}">Home</a>
+                        <div>Home</div>
                     </div>
                 </div>
 
@@ -15,24 +15,24 @@
                     <i class="fa fa-angle-right" style="font-size: 17px; color: #8890b5;"
                        aria-hidden="true"></i>
                 </div>
-            </div>
+            </a>
         </li>
 
         <li>
-            <div class="menu-link">
+            <a href="#"  class="menu-link text-decoration-none">
                 <div class="test">
                     <div class="s-logo">
                         <img src="/theme/2.svg" alt="">
                     </div>
                     <div class="s-title">
-                        <a href="#">Pages</a>
+                        <div>Pages</div>
                     </div>
                 </div>
                 <div class="icon">
                     <i class="fa fa-angle-right" style="font-size: 20px; color: #8890b5;"
                        aria-hidden="true"></i>
                 </div>
-            </div>
+            </a>
 
             <div class="submenu">
                 <div class="sub"><a href="#">Login</a></div>
@@ -45,108 +45,106 @@
         </li>
 
         <li>
-
-            <li>
-                <div class="menu-link">
-                    <div class="s-logo">
-                        <img src="/theme/3.svg" alt="">
-                        <div class="s-title">
-                            <a href="/permissions">Permissions</a>
-                        </div>
+            <a  href="/permissions" class="menu-link text-decoration-none">
+                <div class="s-logo">
+                    <img src="/theme/3.svg" alt="">
+                    <div class="s-title">
+                        <div>Permissions</div>
                     </div>
                 </div>
-            </li>
+            </a>
+        </li>
         <li>
-            <div class="menu-link">
+            <a  href="/roles" class="menu-link text-decoration-none">
                 <div class="s-logo">
                     <img src="/theme/4.svg" alt="">
                     <div class="s-title">
-                        <a href="/roles">Roles</a>
+                        <div>Roles</div>
                     </div>
                 </div>
-            </div>
+            </a>
         </li>
 
         <li>
-            <div class="menu-link">
+            <a href="{{route("clients")}}" class="menu-link text-decoration-none">
                 <div class="s-logo">
                     <img src="/theme/5.svg" alt="">
                     <div class="s-title">
-                        <a href="{{route("clients")}}">Clients</a>
+                        <div>Clients</div>
                     </div>
                 </div>
-            </div>
+            </a>
         </li>
         <li>
-            <div class="menu-link">
+            <a href="{{route("invoices")}}" class="menu-link text-decoration-none">
                 <div class="s-logo">
                     <img src="/theme/6.svg" alt="">
                     <div class="s-title">
-                        <a href="{{route("invoices")}}">Invoices</a>
+                        <div>Invoices</div>
                     </div>
                 </div>
-            </div>
+            </a>
         </li>
         <li>
-            <div class="menu-link">
+            <a href="{{route("users")}}" class="menu-link text-decoration-none">
                 <div class="s-logo">
                     <img src="/theme/7.svg" alt="">
                     <div class="s-title">
-                        <a href="{{route("users")}}">Users</a>
+                        <div>Users</div>
                     </div>
                 </div>
-            </div>
+            </a>
         </li>
 
         <li>
-            <div class="menu-link">
+            <a href="{{route("company")}}" class="menu-link text-decoration-none">
                 <div class="s-logo">
                     <img src="/theme/8.svg" alt="">
                     <div class="s-title">
-                        <a href="{{route("company")}}">Company</a>
+                        <div>Company</div>
                     </div>
                 </div>
-            </div>
+            </a>
         </li>
         <li>
-            <div class="menu-link">
+            <a href="{{route("partner")}}" class="menu-link text-decoration-none">
                 <div class="s-logo">
                     <img src="/theme/9.svg" alt="">
                     <div class="s-title">
-                        <a href="{{route("partner")}}">Partner</a>
+                        <div>Partner</div>
                     </div>
                 </div>
-            </div>
+            </a>
         </li>
         <li>
-            <div class="menu-link">
+            <a href="{{route("travel-agency")}}" class="menu-link text-decoration-none">
                 <div class="s-logo">
                     <img src="/theme/10.svg" alt="">
                     <div class="s-title">
-                        <a href="{{route("travel-agency")}}">Travel Agencies</a>
+                        <div>Travel Agencies</div>
                     </div>
                 </div>
-            </div>
+            </a>
         </li>
         <li>
-            <div class="menu-link">
+            <a href="/xyz" class="menu-link text-decoration-none">
                 <div class="s-logo">
                     <img src="/theme/11.svg" alt="">
                     <div class="s-title">
-                        <a href="/xyz">XYZ</a>
+                        <div >XYZ</div>
                     </div>
                 </div>
-            </div>
+            </a>
         </li>
         <li>
-            <div class="menu-link">
+            <a href="{{route("logout")}}" class="menu-link text-decoration-none " >
                 <div class="s-logo">
                     <img src="/theme/12.svg" alt="">
                     <div class="s-title">
-                        <a href="{{route("logout")}}">Logout</a>
+                        <div>Logout</div>
                     </div>
                 </div>
-            </div>
+            </a>
         </li>
     </ul>
 </div>

@@ -20,21 +20,26 @@
             border: 1px solid #F5F5F5;
             border-radius:5px;
         }
-        .line{
-            background: white;
-            padding: 7px;
-            position: relative;
-            display: inline;
-            top: 14px;
-        }
-        .border_line{
-            border-bottom: 1px solid black;
-        }
+        /*.line{*/
+        /*    background: white;*/
+        /*    padding: 7px;*/
+        /*    position: relative;*/
+        /*    display: inline;*/
+        /*    top: 14px;*/
+        /*}*/
+        /*.border_line{*/
+        /*    border-bottom: 1px solid black;*/
+        /*}*/
 
     </style>
 </head>
 <body>
 <div class="main shadow-sm rounded " style="margin: 5% 30%">
+    @if(session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
     <form method="post" action="/login">
 
         <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
@@ -42,18 +47,24 @@
 
         <h1 class="h3 mb-3 fw-normal">Login</h1>
 
-{{--        @include('layouts.partials.side-menu')--}}
+        @error('invalid')
+        <div class="alert alert-danger">{{ $message }}</div>
+        @enderror
 
         <div class="form-group form-floating mb-3">
-            <input type="email" class="form-control" name="email" value=""
+            <input id="email" type="email" class="form-control" name="email" value=""
                    placeholder="email" required autofocus>
             <label for="email">Email</label>
+
         </div>
 
         <div class="form-group form-floating mb-3">
-            <input type="password" class="form-control" name="password" value=""
+            <input id="password" type="password" class="form-control" name="password" value=""
                    placeholder="Password" required="required">
             <label for="password">Password</label>
+            @error('password')
+            <div class="alert alert-danger">{{ $message }}</div>
+            @enderror
         </div>
         <div class="form-group mb-3">
             <label for="remember">Remember me</label>

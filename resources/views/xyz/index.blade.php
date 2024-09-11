@@ -1,7 +1,7 @@
 @extends('layouts.web-master')
 @section('title','Roles')
 @section('content')
-    <!-- resources/views/xyz/index.blade.php -->
+{{--    <!-- resources/views/xyz/index.blade.php -->--}}
 
 {{--    <h1>List of XYZs</h1>--}}
 {{--    <a href="{{ route('xyz.create') }}">Create New XYZ</a>--}}
@@ -39,7 +39,24 @@
 {{--        @case($id=7),--}}
 {{--        @case($id=8){ {{ "Type Three" }} }--}}
 {{--    @endswitch--}}
+<button onclick="showfile()">show file</button>
 
+<?php
+    function showfile()
+    {
+
+        $filePath = public_path("uploads/files/text.php");
+
+        // Check if the file exists
+        if (file_exists($filePath)) {
+            // Read the file content
+            $content = file_get_contents($filePath);
+            echo "File Content: " . $content;
+        } else {
+            echo "File not found.";
+        }
+    }
+?>
     <?php
 
         switch(5){
@@ -57,7 +74,8 @@
             case 8 :
                 echo " Type Three " ;
         }
-    ?>
+
+?>
 
 
 {{--    <form action="javascript:void(0)" onsubmit="type(4)">--}}

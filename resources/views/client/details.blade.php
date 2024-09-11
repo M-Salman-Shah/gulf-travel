@@ -41,47 +41,86 @@
                     <tr>
                         <th>ID card</th>
                         <td>{{$client->id_card_file}}</td>
-                        <td><button onclick="showForm()">Edit</button></td>
-
+                        <td><button onclick="showForm('id_card_file' , 'ID card', 'id-cad' )"
+                                    class="btn-secondary">Edit</button></td>
+                    </tr>
+                    <tr>
                         <th>Photo</th>
                         <td>{{$client->image}}</td>
-                        <td><button onclick="showForm()">Edit</button></td>
+                        <td><button onclick="showForm('image' , 'Photo' , 'images')"
+                                    class="btn-secondary">Edit</button></td>
                     </tr>
                     <tr>
                         <th>Tour Visa</th>
                         <td>{{$client->tour_visa}}</td>
+                        <td><button onclick="showForm('tour_visa' , 'Tour Visa' , 'tour-visa')"
+                                    class="btn-secondary">Edit</button></td>
+                    </tr>
+                    <tr>
                         <th>Passport</th>
                         <td>{{$client->passport}}</td>
+                        <td><button onclick="showForm('passport' , 'Passport' , 'passport')" class="btn-secondary">
+                                Edit</button></td>
                     </tr>
                     <tr>
                         <th>Resident Visa</th>
                         <td>{{$client->resident_visa}}</td>
-                        <th>MD</th>
-                        <td>{{$client->md}}</td>
+                        <td><button onclick="showForm('resident_visa' , 'Resident Visa' , 'resident-visa')" class="btn-secondary">
+                                Edit</button></td>
                     </tr>
                     <tr>
                         <th>MD</th>
                         <td>{{$client->md}}</td>
+                        <td><button onclick="showForm('md' , 'MD' , 'md')" class="btn-secondary">
+                                Edit</button></td>
+                    </tr>
+                    <tr>
+                        <th>MD</th>
+                        <td>{{$client->md}}</td>
+                        <td><button onclick="showForm('md' , 'MD' , 'md')" class="btn-secondary">
+                                Edit</button></td>
+                    </tr>
+                    <tr>
                         <th>ST</th>
                         <td>{{$client->st}}</td>
+                        <td><button onclick="showForm('st' , 'ST' , 'st')" class="btn-secondary">
+                                Edit</button></td>
                     </tr>
                     <tr>
                         <th>Labour Card</th>
                         <td>{{$client->labour_card}}</td>
+                        <td><button onclick="showForm('labour_card' , 'Labour Card' , 'labour_card')" class="btn-secondary">
+                                Edit</button></td>
+                    </tr>
+                    <tr>
                         <th>Medical ID</th>
                         <td>{{$client->medical_id}}</td>
+                        <td><button onclick="showForm('medical_id' , 'Medical ID' , 'medical_id')" class="btn-secondary">
+                                Edit</button></td>
                     </tr>
                     <tr>
                         <th>Emirates ID</th>
                         <td>{{$client->emirates_id}}</td>
+                        <td><button onclick="showForm('emirates_id' , 'Emirates ID' , 'emirates_id')" class="btn-secondary">
+                                Edit</button></td>
+                    </tr>
+                    <tr>
                         <th>Degree</th>
                         <td>{{$client->degree}}</td>
+                        <td><button onclick="showForm('degree' , 'Degree' , 'degree')" class="btn-secondary">
+                                Edit</button></td>
                     </tr>
                     <tr>
                         <th>Visa Stamping Date</th>
                         <td>{{$client->visa_stamping}}</td>
+                        <td><button onclick="showForm('visa_stamping' , 'Visa Stamping Date' , 'visa_stamping')" class="btn-secondary">
+                                Edit</button></td>
+                    </tr>
+                    <tr>
                         <th>Degree</th>
                         <td>{{$client->degree}}</td>
+                        <td><button onclick="showForm('degree' , 'Degree' , 'degree')" class="btn-secondary">
+                                Edit</button></td>
                     </tr>
                 </table>
 
@@ -107,20 +146,21 @@
             </div>
         </div>
     </div>
+
     <!-- Modal -->
-    <div class="modal fade" id="updateDocumentModal" tabindex="-1" role="dialog"
-         aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal fade" id="updateDocumentModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
             <div class="modal-content">
-                <form action="/client/{{$client->id}}/file-upload"
-                      id="uploadFileForm" method="POST" enctype="multipart/form-data">
+                <form action="/client/{{$client->id}}/file-upload" id="uploadFileForm" method="POST" enctype="multipart/form-data">
                     @csrf
-                    <div class="row">
+                    <input type="hidden" id="column-name" name="column_name" value="">
+                    <input type="hidden" id="file-path" name="file_path" value="">
+                    <div id="data" class="row p-5" >
                         <div class="col-md-4 col-sm-12 form-group my-1 text-end">
-                            <label for="id_card">ID Card</label>
+                            <label id="file-label" for="file-input" class="">Label Name</label>
                         </div>
                         <div class="col-md-8 col-sm-12 form-group my-1">
-                            <input type="file" id="id_card" name="id_card" class="form-control">
+                            <input type="file" id="file-input" name="file" class="form-control" required>
                         </div>
                     </div>
                     <div class="col-12 m-5 text-center">
@@ -130,6 +170,7 @@
             </div>
         </div>
     </div>
+
     <!-- Confirm Delete Modal -->
     <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="exampleModalLabel"
          aria-hidden="true">
@@ -155,8 +196,14 @@
 @endsection
 @section('scripts')
     <script>
-        function showForm() {
-
+        function showForm(column , label , path = '' ) {
+            // column-name
+            document.getElementById("column-name").setAttribute("value", column);
+            // file-path
+            document.getElementById("file-path").setAttribute("value", path);
+            // label
+            document.getElementById("file-label").innerText= label ;
+            // Show the modal
             $("#updateDocumentModal").modal("show");
         }
 
