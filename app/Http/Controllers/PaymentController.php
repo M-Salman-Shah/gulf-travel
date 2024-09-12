@@ -15,10 +15,10 @@ class PaymentController extends Controller
     public function listing(Request $request)
     {
         $invoiceId = $request->get("invoiceId");
-        $payments =  Payment::where("invoice_id",$invoiceId)->get();
-
-        $paymentModes = PaymentMode::all();
-        return view('payment.listing', ['payments' => $payments , 'paymentModes' => $paymentModes]);
+        $payments =  Payment::with("paymentMode")
+            ->where("invoice_id",$invoiceId)->get();
+//        $paymentModes = PaymentMode::all();
+        return view('payment.listing', ['payments' => $payments ]);
     }
 
     public function edit($id)

@@ -20,6 +20,7 @@
                         <th>Amount</th>
                         <th>Payment Mode</th>
                         <th>Transaction Id</th>
+                        <th>updated At</th>
                         <th>Action</th>
                     </tr>
                     </thead>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Invoice;
 use App\Models\Xyz;
 use Illuminate\Http\Request;
 
@@ -13,7 +14,15 @@ class XyzController extends Controller
         $xyzs = Xyz::all();
         return view('xyz.index', compact('xyzs'));
     }
-
+    public function test2 ()
+    {
+        $invoice = Invoice::
+            with("travelAgency")
+            ->with("client")
+            ->with("user")
+            ->get();
+        return view('xyz.test2',compact('invoice'));
+    }
     public function create()
     {
         return view('xyz.create');

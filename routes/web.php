@@ -83,6 +83,9 @@ Route::middleware('auth')->group(function () {
         ->name('logout');
 
     Route::resource('xyz',XyzController::class);
+
+    Route::get('/xyzs',[XyzController::class,'test2']);
+
     Route::resource('roles', RolesController::class);
     Route::resource('permissions', PermissionsController::class);
 

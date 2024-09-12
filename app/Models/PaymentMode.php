@@ -12,4 +12,8 @@ class PaymentMode extends Model
     protected $fillable = [
         "payment_mode"
     ];
+    public function payments()
+    {
+        return $this->hasMany( Payment::class);
+    }
 }

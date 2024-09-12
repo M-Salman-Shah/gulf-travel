@@ -17,6 +17,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Open+Sans:wght@300;400&display=swap"
           rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        .active {
+            background-color: #ffb4c7;
+            font-weight: bold;
+        }
+
+    </style>
 </head>
 <body>
 <div class="container-fluid" style="font-size: 14px">

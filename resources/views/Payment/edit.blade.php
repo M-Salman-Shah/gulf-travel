@@ -11,10 +11,11 @@
                     <label for="amount" >Amount</label>
                     <input id="amount" type="number" name="amount" class="form-control" value="{{$payment->amount?? ''}}" required>
                     <label for="payment_mode" >Payment Mode</label>
-                    <select class="form-control" name="payment_mode_id" required>
-                        <option value="{{$payment->payment_mode?? ''}}">{{$payment->payment_mode?? ''}}</option>
+                    <select id="payment_mode" class="form-control" name="payment_mode_id" required>
+                        <option value="">Please Select Payment Mode</option> $payment->payment_mode_id
                         @foreach($paymentModes as $paymentMode)
-                            <option value="{{ $paymentMode->id }}">{{ $paymentMode->mode }}</option>
+                            <option @if($payment->payment_mode_id =  $paymentMode->id  ) selected @endif
+                                value="{{ $paymentMode->id }}">{{ $paymentMode->mode }}</option>
                         @endforeach
                     </select>
 {{--                    <input id="payment_mode" type="text" name="payment_mode" class="form-control" value="{{$payment->payment_mode?? ''}}" required>--}}
