@@ -1,4 +1,7 @@
 <?php
+
+use App\Models\User;
+
     $SERVERNAME = "localhost";
     $USERNAME = "root";
     $PASSWORD = "";
@@ -12,13 +15,15 @@ if ($conn->connect_error) {
 $sql = "SELECT * FROM `invoices` INNER JOIN travel_agencies ON invoices.travel_agency_id=travel_agencies.id ";
 $variable = $conn->query($sql);
 var_dump($variable);
+
+$sql2 = "SELECT name, email FROM clients WHERE id > 2 ORDER BY created_at DESC;";
+$variables = (object) $conn->query($sql);
+
+var_dump($variables);
 ?>
-{{--SELECT Orders.OrderID, Customers.CustomerName, Orders.OrderDate--}}
-{{--FROM Orders--}}
-{{--INNER JOIN Customers ON Orders.CustomerID=Customers.CustomerID;--}}
 
 
-    <!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -37,20 +42,51 @@ var_dump($variable);
         </tr>
     </thead>
     <tbody>
-        @foreach($invoice as $i)
+        @foreach($invoices as $i)
             <tr>
                 <td>{{ $i->travelAgency->name }}</td>
                 <td>{{ $i->client->name }}</td>
-                <td>{{ $i->user }}</td>
+                <td>{{$i->creator_name }} </td>
             </tr>
         @endforeach
+        <tr>
+            <td>Users</td>
+        </tr>
+        @foreach($users as $user)
+            <tr>
+                <td>{{ $user }}</td>
+            </tr>
+        @endforeach
+        <tr>
+            <td>Payments</td>
+        </tr>
+{{--    @foreach($payments as $payment)--}}
+        <tr>
+            <td>
+                {{
+                    $payments
+                }}
+            </td>
+        </tr>
+{{--    @endforeach--}}
+        <tr>
+            <td>Clients</td>
+        </tr>
+    @foreach($clients as $client)
+        <tr>
+            <td>{{$client->name}}</td>
+            <td>{{$client->email}}</td>
+        </tr>
+    @endforeach
     </tbody>
 </table>
-@foreach($invoice as $in)
-        {{ $in }}
-@endforeach
-
+{{--@foreach($invoice as $in)--}}
+{{--        {{ $in }}--}}
+{{--@endforeach--}}
 
     </body>
 </html>
 
+<?php
+
+?>

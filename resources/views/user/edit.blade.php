@@ -1,4 +1,4 @@
-<form action="javascript:void(0)" onsubmit="updateUser({{$user->id??0}})" id="updateUserForm" method="POST">
+    <form action="javascript:void(0)" onsubmit="updateUser({{$user->id??0}})" id="updateUserForm" method="POST">
     <div class="modal-header">
         <h5 class="modal-title" id="exampleModalLongTitle">{{$id?'Update':'add'}} User</h5>
     </div>

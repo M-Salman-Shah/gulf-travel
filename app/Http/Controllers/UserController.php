@@ -25,11 +25,12 @@ class UserController extends Controller
         $roles = Role::all();
         $user = User::where('id', $id)->first();
         $userRoles = [];
-        foreach ($user->roles as $role) {
-            $userRoles[] = $role->name;
+        if ($id > 0) {
+            foreach ($user->roles as $role) {
+                $userRoles[] = $role->name;
+            }
         }
-//        dd($userRoles);
-        return view('user.edit', ["id" => $id, "userRoles" => $userRoles, 'user' => $user, 'roles' => $roles]);
+        return view('user.edit', ["id" => $id ?? 0, "userRoles" => $userRoles, 'user' => $user, 'roles' => $roles]);
     }
 
 
@@ -52,7 +53,7 @@ class UserController extends Controller
         if (!$user) $user = new  User();
         $user->name = $request->name;
         $user->email = $request->email;
-        if ($request->password){
+        if ($request->password) {
             $user->password = hash::make($request->password);
         }
         $user->save();

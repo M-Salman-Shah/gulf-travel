@@ -123,26 +123,6 @@
                                 Edit</button></td>
                     </tr>
                 </table>
-
-                <div class="">
-                    <h5 class="m-5 text-center">Update Files</h5>
-                    <form action="/client/{{$client->id}}/file-upload"
-{{--                          onsubmit="uploadFile({{$client->id??0}})" --}}
-                          id="uploadFileForm" method="POST" enctype="multipart/form-data">
-                        @csrf
-                        <div class="row">
-                            <div class="col-md-4 col-sm-12 form-group my-1 text-end">
-                                <label for="id_card">ID Card:</label>
-                            </div>
-                            <div class="col-md-8 col-sm-12 form-group my-1">
-                                    <input type="file" id="id_card" name="id_card" class="form-control">
-                            </div>
-                        </div>
-                        <div class="col-12 m-5 text-center">
-                            <button type="submit" class="btn btn-lg btn-primary">Save</button>
-                        </div>
-                    </form>
-                </div>
             </div>
         </div>
     </div>

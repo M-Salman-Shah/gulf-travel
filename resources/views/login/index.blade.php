@@ -66,15 +66,15 @@
             <div class="alert alert-danger">{{ $message }}</div>
             @enderror
         </div>
-        <div class="form-group mb-3">
-            <label for="remember">Remember me</label>
-            <input type="checkbox" id="remember" name="remember" value="1">
-        </div>
+{{--        <div class="form-group mb-3">--}}
+{{--            <label for="remember">Remember me</label>--}}
+{{--            <input type="checkbox" id="remember" name="remember" value="1">--}}
+{{--        </div>--}}
 
         <button class="w-100 btn btn-lg btn-primary" type="submit">Login</button>
-        <div class="">
-            <a href="#">Forget password?</a>
-        </div>
+{{--        <div class="">--}}
+{{--            <a href="#">Forget password?</a>--}}
+{{--        </div>--}}
 {{--        <div class="container my-3">--}}
 {{--            <h4 class="line">OR</h4>--}}
 {{--            <div class="border_line"></div>--}}

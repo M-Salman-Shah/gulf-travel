@@ -138,7 +138,7 @@
                     resp = JSON.parse(resp)
                     displayMessages(resp.message);
                     $("#updateInvoiceModal").modal("hide");
-                    getListing();
+                    // getListing();
                 },
             });
         }
@@ -165,7 +165,7 @@
 
 
         $(document).ready(function () {
-            getListing();
+            // getListing();
             $('.select2').select2();
         })
     </script>

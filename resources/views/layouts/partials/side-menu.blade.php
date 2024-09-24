@@ -11,7 +11,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="icon">
+                <div class="icon d-none">
                     <i class="fa fa-angle-right" style="font-size: 17px; color: #8890b5;"
                        aria-hidden="true"></i>
                 </div>
@@ -19,7 +19,7 @@
         </li>
 
         <li>
-            <a href="#"  class="menu-link text-decoration-none text-black
+            <a href="#" class="menu-link text-decoration-none text-black d-none
             {{ Request::is('#') ? 'bg-success text-white' : '' }}">
                 <div class="test">
                     <div class="s-logo px-3">
@@ -45,8 +45,8 @@
             </div>
         </li>
 
-        <li >
-            <a  href="/permissions" class="menu-link text-decoration-none  text-black
+        <li>
+            <a href="/permissions" class="menu-link text-decoration-none  text-black
             {{ Request::is('permissions*') ? 'bg-success text-white' : '' }}">
                 <div class="s-logo px-3">
                     <img src="/theme/3.svg" alt="">
@@ -57,7 +57,7 @@
             </a>
         </li>
         <li>
-            <a  href="/roles" class="menu-link text-decoration-none text-black
+            <a href="/roles" class="menu-link text-decoration-none text-black
             {{ Request::is('roles*') ? 'bg-success text-white' : '' }}">
                 <div class="s-logo px-3">
                     <img src="/theme/4.svg" alt="">
@@ -136,19 +136,19 @@
             </a>
         </li>
         <li>
-            <a href="/xyz" class="menu-link text-decoration-none text-black
+            <a href="/xyz" class="menu-link text-decoration-none text-black d-none
             {{ Request::is('xyz*') ? 'bg-success text-white' : '' }}">
                 <div class="s-logo px-3">
                     <img src="/theme/11.svg" alt="">
                     <div class="s-title">
-                        <div >XYZ</div>
+                        <div>XYZ</div>
                     </div>
                 </div>
             </a>
         </li>
         <li>
             <a href="{{route("logout")}}" class="menu-link text-decoration-none text-black
-            {{ Request::is('logout*') ? 'bg-success text-white' : '' }} " >
+            {{ Request::is('logout*') ? 'bg-success text-white' : '' }} ">
                 <div class="s-logo px-3">
                     <img src="/theme/12.svg" alt="">
                     <div class="s-title">

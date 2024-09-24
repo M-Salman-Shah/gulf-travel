@@ -83,9 +83,4 @@
 {{--        <input type="submit">--}}
 {{--    </form>--}}
 
-
-
-    <table>
-{{ $invoics }}
-    </table>
 @endsection

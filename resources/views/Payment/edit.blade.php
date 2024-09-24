@@ -12,9 +12,9 @@
                     <input id="amount" type="number" name="amount" class="form-control" value="{{$payment->amount?? ''}}" required>
                     <label for="payment_mode" >Payment Mode</label>
                     <select id="payment_mode" class="form-control" name="payment_mode_id" required>
-                        <option value="">Please Select Payment Mode</option> $payment->payment_mode_id
+                        <option value="">Please Select Payment Mode</option>
                         @foreach($paymentModes as $paymentMode)
-                            <option @if($payment->payment_mode_id =  $paymentMode->id  ) selected @endif
+                            <option @if($payment && $payment->payment_mode_id = $paymentMode->id) selected @endif
                                 value="{{ $paymentMode->id }}">{{ $paymentMode->mode }}</option>
                         @endforeach
                     </select>

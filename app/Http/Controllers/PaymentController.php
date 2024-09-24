@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Payment;
+use App\Models\paymentHistory;
 use App\Models\PaymentMode;
 use Illuminate\Http\Request;
 
@@ -39,6 +40,18 @@ class PaymentController extends Controller
         $payment->transaction_id = $request->transaction_id;
         $payment->created_by = auth()->user()->id;
         $payment->save();
+
+
+//        strorecord in payment historo
+
+//        $paymentHisrtory = paymentHistory::all();
+//        dd($paymentHisrtory);
+//        $paymentHisrtory->amount = $request->amount;
+//        $paymentHisrtory->invoice_id = $request->invoiceId;
+//        $paymentHisrtory->payment_mode_id = $request->payment_mode_id;
+//        $paymentHisrtory->transaction_id = $request->transaction_id;
+//        $paymentHisrtory->created_by = auth()->user()->id;
+//        $paymentHisrtory->save();
 
         $message = $id?'Payment updated successfully!':'Payment added successfully!';
         return json_encode(['status'=>true,'message' => $message]);
