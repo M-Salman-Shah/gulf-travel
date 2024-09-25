@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\travel_agency;
+use App\Models\TravelAgency;
 use Illuminate\Http\Request;
 
 class TravelAgencyController extends Controller
@@ -22,7 +22,7 @@ class TravelAgencyController extends Controller
         $request->validate([
             'name' => 'required',
         ]);
-        $p = new travel_agency;
+        $p = new TravelAgency;
         $p->name = $request->get("name");
         $p->save();
         return json_encode(['status'=>true,'message' => 'New agency Created successfully!']);
@@ -30,13 +30,13 @@ class TravelAgencyController extends Controller
 
     public function listing()
     {
-        $agencies = Travel_agency::all();
+        $agencies = TravelAgency::all();
         return view('travel-agency.listing', ['agencies' => $agencies]);
     }
 
     public function edit($id)
     {
-        $agency = travel_agency::where('id', $id)->first();
+        $agency = TravelAgency::where('id', $id)->first();
         return view('travel-agency.edit', ['agency' => $agency]);
     }
 
@@ -45,7 +45,7 @@ class TravelAgencyController extends Controller
         $request->validate([
             'name' => 'required',
         ]);
-        $p = travel_agency::where('id', $id)->first();
+        $p = TravelAgency::where('id', $id)->first();
         $p->name = $request->name;
         $p->save();
 
@@ -58,7 +58,7 @@ class TravelAgencyController extends Controller
 
     public function destroy($id): string
     {
-        travel_agency::destroy($id);
+        TravelAgency::destroy($id);
         return json_encode(['status'=>true,'message' => 'agency deleted successfully!']);
     }
 

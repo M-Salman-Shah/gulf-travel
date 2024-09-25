@@ -23,7 +23,7 @@ class Invoice extends Model
     }
     public function travelAgency()
     {
-        return $this->belongsTo(travel_agency::class);
+        return $this->belongsTo(TravelAgency::class);
     }
     public function user()
     {

@@ -3,11 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
-use App\Models\Company;
+use App\Models\Invoice;
 use App\Models\Payment;
 use App\Models\PaymentMode;
-use App\Models\travel_agency;
-use App\Models\invoice;
+use App\Models\TravelAgency;
 
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -17,13 +16,12 @@ class InvoiceController extends Controller
     public function index()
     {
         $invoices = Invoice::with(["client", "travelAgency", "payments.paymentMode"])->get();
-//        dd($invoices);
         return view("invoice.index", compact('invoices'));
     }
 
     public function create($clint_id)
     {
-        $travel_agencies = travel_agency::all();
+        $travel_agencies = TravelAgency::all();
         $client = Client::find($clint_id);
         $paymentModes = PaymentMode::all();
         return view("invoice.create", compact('travel_agencies', 'client','paymentModes'));
@@ -32,9 +30,8 @@ class InvoiceController extends Controller
     {
         $invoice = Invoice::find($invoice_id);
         $client = Client::find($invoice->client_id);
-        $travel_agencies = travel_agency::all();
-        $previous_travel_agency = travel_agency::find($invoice->travel_agency_id);
-//        dd($previous_travel_agency);
+        $travel_agencies = TravelAgency::all();
+        $previous_travel_agency = TravelAgency::find($invoice->travel_agency_id);
         return view("invoice.edit", compact('travel_agencies','client','invoice','previous_travel_agency'));
     }
 

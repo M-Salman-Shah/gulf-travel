@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use App\Models\Company;
-use App\Models\travel_agency;
+use App\Models\TravelAgency;
 use Illuminate\Http\Request;
 
 class ClientController extends Controller
