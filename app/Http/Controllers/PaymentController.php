@@ -18,14 +18,14 @@ class PaymentController extends Controller
         $payments =  Payment::with("paymentMode")
             ->where("invoice_id",$invoiceId)->get();
 //        $paymentModes = PaymentMode::all();
-        return view('payment.listing', ['payments' => $payments ]);
+        return view('Payment.listing', ['payments' => $payments ]);
     }
 
     public function edit($id)
     {
         $payment = Payment::where('id', $id)->first();
         $paymentModes = PaymentMode::all();
-        return view('payment.edit', ["id"=>$id,'payment' => $payment,'paymentModes' => $paymentModes]);
+        return view('Payment.edit', ["id"=>$id,'payment' => $payment,'paymentModes' => $paymentModes]);
     }
 
     public function update(Request $request, $id)
