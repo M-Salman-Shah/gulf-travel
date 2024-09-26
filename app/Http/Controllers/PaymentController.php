@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Payment;
-use App\Models\paymentHistory;
 use App\Models\PaymentMode;
 use Illuminate\Http\Request;
 
@@ -11,7 +10,7 @@ class PaymentController extends Controller
 {
     public function index(Request $request)
     {
-        return view('payment.index',['invoiceId' => $request->invoice_id]);
+        return view('Payment.index',['invoiceId' => $request->invoice_id]);
     }
     public function listing(Request $request)
     {
