@@ -22,7 +22,7 @@
                     <div class="form-group">
                         <label for="travel_agency">Travel Agency</label>
                         <select class="form-control" name="travel_agency_id" id="travel_agency" required>
-{{--                            <option value="{{ $pervious_travel_agency->id }}" >{{ $pervious_travel_agency->name }}</option>--}}
+                            <option value="">Select Travel Agency</option>
                             @foreach($travel_agencies as $travel_agency)
                                 <option
                                     @if($previous_travel_agency->id = $travel_agency->id)

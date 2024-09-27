@@ -25,7 +25,7 @@
                     <div class="form-group">
                         <label>Travel Agency</label>
                         <select class="form-control" name="travel_agency_id" required>
-                            <option>Select Travel Agency</option>
+                            <option value="">Select Travel Agency</option>
                             @foreach($travel_agencies as $travel_agency)
                                 <option value="{{$travel_agency->id}}">{{$travel_agency->name}}</option>
                             @endforeach

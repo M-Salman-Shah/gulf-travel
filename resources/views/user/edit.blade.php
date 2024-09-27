@@ -22,7 +22,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input id="password" type="password" name="password" class="form-control" value="" placeholder="Type new password if you want to change it">
+                    <input id="password" type="password" name="password" class="form-control" value="" placeholder="{{$id?'Type new password if you want to change it':'Type new password'}}">
                 </div>
             </div>
 
