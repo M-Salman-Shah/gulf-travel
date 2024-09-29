@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Invoice extends Model
 {
     use HasFactory;
+    public const PREFIX = 'INV00';
 
     protected $fillable = [
         "client_id",

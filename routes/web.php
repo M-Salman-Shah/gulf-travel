@@ -4,28 +4,24 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\EmailVerificationPromptController;
-use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordController;
-use App\Http\Controllers\Auth\PasswordResetLinkController;
-use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\PermissionsController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\RolesController;
+use App\Http\Controllers\TravelAgencyController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\XyzController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PartnerController;
-use App\Http\Controllers\TravelAgencyController;
 
 Route::post('/check-email', [PartnerController::class, 'checkEmail']);
 
@@ -91,7 +87,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/',[HomeController::class,'index'])->name("home");
 
-//    Route::middleware('role:cashier')->group(function (){
+    Route::middleware('role:cashier')->group(function (){
         Route::get('/payment',[PaymentController::class,'index'])->name("payments");
         Route::get('/payment/listing',[PaymentController::class,'listing'])->name("paymentListing");
         Route::get('/payment/{id}/edit',[PaymentController::class,'edit']);
@@ -108,7 +104,7 @@ Route::middleware('auth')->group(function () {
         Route::get("/invoice/{invoice_id}/preview",[InvoiceController::class, 'preview'])->name("previewInvoice");
         Route::get("/invoice/{invoice_id}/download",[InvoiceController::class, 'download'])->name("downloadInvoice");
 
-//    });
+    });
 
 
     Route::get('/partner',[PartnerController::class,'index'])->name("partner");

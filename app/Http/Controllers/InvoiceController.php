@@ -7,16 +7,16 @@ use App\Models\Invoice;
 use App\Models\Payment;
 use App\Models\PaymentMode;
 use App\Models\TravelAgency;
-
-use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
 
 class InvoiceController extends Controller
 {
     public function index()
     {
         $invoices = Invoice::with(["client", "travelAgency", "payments.paymentMode"])->get();
-        return view("invoice.index", compact('invoices'));
+        $prefix = Invoice::PREFIX;
+        return view("invoice.index", compact('invoices','prefix'));
     }
 
     public function create($clint_id)
@@ -83,14 +83,16 @@ class InvoiceController extends Controller
 
     public function preview($invoice_id)
     {
-        $invoice = Invoice::with(["client", "travelAgency", "payments"])->find($invoice_id);
-        return view('invoice.preview', compact('invoice'));
+        $invoice = Invoice::with(["client", "travelAgency", "payments.paymentMode"])->find($invoice_id);
+        $prefix = Invoice::PREFIX;
+        return view('invoice.download', compact('invoice','prefix'));
     }
 
     public function download($invoice_id)
     {
-        $invoice = Invoice::with(["client", "travelAgency", "payments"])->find($invoice_id);
-        $pdf = PDF::loadView('invoice.download', ["invoice" => $invoice]);
+        $invoice = Invoice::with(["client", "travelAgency", "payments.paymentMode"])->find($invoice_id);
+        $prefix = Invoice::PREFIX;
+        $pdf = PDF::loadView('invoice.download', ["invoice" => $invoice , 'prefix' =>$prefix]);
         return $pdf->download("invoice-$invoice_id.pdf");
     }
     public function delete ($invoice_id)

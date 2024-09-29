@@ -4,17 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Visa-Portal-Invoice-{{$invoice->id}}</title>
-    <!-- Bootstrap core CSS -->
     <link href="{!! url('assets/bootstrap/css/bootstrap.min.css') !!}" rel="stylesheet">
-    <!-- Custom styles for this template -->
     <link rel="stylesheet" href="{{url('assets/css/web.css')}}">
 </head>
 <body>
 <div class="container">
     <div style="width: 400px; margin: auto;">
-{{--        <img src="{{ storage_path('app/public/path/to/your/image.jpg') }}" alt="Image">--}}
-{{--        <img src="{{ asset('theme/logo-mdc.jpg') }}" alt="Example Image" style="width: 300px;">--}}
-
         <img class="my-5 w-100" src="{{url("theme/logo-mdc.jpg")}}" alt="mcd-image">
     </div>
 
@@ -71,18 +66,18 @@
                 <td></td>
             </tr>
 
-                <?php $totalAmount = 0 ;       $p=0 ?>
-                @foreach($invoice->payments as $payment)
+            <?php $totalAmount = 0;       $p = 0 ?>
+            @foreach($invoice->payments as $payment)
 
-                    <tr>
-                            <?php $totalAmount += $payment->amount ;         $p++ ?>
-                        <td></td>
-                        <td>  {{ $payment->payment_mode_id }}</td>
-                        <td>P-{{ $p }}</td>
-                        <td>{{$invoice->invoice_date}}</td>
-                        <td>   {{ $payment->amount }} </td>
-                    <tr>
-                @endforeach
+                <tr>
+                        <?php $totalAmount += $payment->amount;         $p++ ?>
+                    <td></td>
+                    <td>  {{ $payment->paymentMode->mode }}</td>
+                    <td>P-{{ $p }}</td>
+                    <td>{{$invoice->invoice_date}}</td>
+                    <td>   {{ $payment->amount }} </td>
+                <tr>
+            @endforeach
 
             <tr>
                 <td class="opacity-0">1</td>

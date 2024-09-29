@@ -11,18 +11,20 @@
                     <thead>
                     <tr>
                         <th rowspan="2" class="align-content-center">
-                            Sr#</th>
+                            Invoice #</th>
                         <th rowspan="2" class="align-content-center">
                             Clint Name</th>
                         <th rowspan="2" class="align-content-center">
                             Passport</th>
                         <th rowspan="2" class="align-content-center">
                             Travel Agency</th>
-                        <th colspan="3" style="text-align: center">
+                        <th rowspan="2" class="align-content-center">
+                            total Payment</th>
+                        <th colspan="4" style="text-align: center">
                             Payments
                         </th>
                         <th rowspan="2" class="align-content-center">
-                            Total Payment</th>
+                            Due Payment</th>
                         <th rowspan="2" class="align-content-center">
                             Invoice Date</th>
                         <th rowspan="2" class="align-content-center">
@@ -33,21 +35,22 @@
                             Method</th>
                         <th class="align-content-center">
                             Paid</th>
-                        <th class="align-content-center">
-                            Transaction ID</th>
+                        <th class="align-content-center" colspan="2">
+                            TID:</th>
                     </tr>
                     </thead>
                     <tbody id="listing">
 
+                    <?php $totalAmountPaid = $DuePayment = 0 ?>
                     @foreach ($invoices as $invoice)
                         <tr>
-                            <td>{{$loop->index+1}}</td>
+                            <td>{{$prefix . $invoice->id}}</td>
                             <td>{{$invoice->client?->name}}</td>
                             <td>{{$invoice->client?->passport}}</td>
                             <td>{{$invoice->travelAgency?->name}}</td>
-
-                            <td colspan="3">
-                                <table class="table table-hover table-bordered  ">
+                            <td>{{$invoice->total_amount}}</td>
+                            <td colspan="4">
+                                <table class="table table-hover table-bordered">
                                     <tbody>
                                         <?php $totalAmount = 0 ?>
                                         @foreach($invoice->payments as $payment)
@@ -55,7 +58,7 @@
                                             <tr>
                                                 <td style="width: 33%">{{ $payment->paymentMode->mode }}</td>
                                                 <td style="width: 33%">{{ $payment->amount }}</td>
-                                                <td style="width: 34%">{{ $payment->transaction_id }}</td>
+                                                <td style="width: 34%" colspan="2">{{ $payment->transaction_id }}</td>
                                             </tr>
                                         @endforeach
                                         <tr>
@@ -66,19 +69,27 @@
                                     </tbody>
                                 </table>
                             </td>
-                            <td>{{$invoice->total_amount}}</td>
+                            <td>{{$invoice->total_amount-$totalAmount}}</td>
                             <td>{{$invoice->invoice_date}}</td>
 
                             <td>
-                                <a href="{{route("previewInvoice",["invoice_id"=>$invoice->id])}}" class="btn btn-info btn-sm m-1" target="_blank">View</a>
-                                <a href="{{route("downloadInvoice",["invoice_id"=>$invoice->id])}}"  class="btn btn-info btn-sm m-1">Download </a>
-                                <button onclick="editInvoice({{$invoice->id}})" class="btn btn-primary btn-sm m-1">Edit</button>
-                                <button onclick="deleteInvoice({{$invoice->id}})" class="btn btn-danger btn-sm">Delete</button>
-                                <a href="{{route("payments",["invoice_id"=>$invoice->id])}}"  class="btn btn-info btn-sm m-1">Payments</a>
+                                <a href="{{route("previewInvoice",["invoice_id"=>$invoice->id])}}" class="btn btn-info btn-sm p-1 m-1" target="_blank">View</a>
+                                <a href="{{route("downloadInvoice",["invoice_id"=>$invoice->id])}}"  class="btn btn-info btn-sm p-1  m-1">Download </a>
+                                <button onclick="editInvoice({{$invoice->id}})" class="btn btn-primary btn-sm p-1  m-1">Edit</button>
+                                <button onclick="deleteInvoice({{$invoice->id}})" class="btn btn-danger btn-sm p-1 m-1">Delete</button>
+                                <a href="{{route("payments",["invoice_id"=>$invoice->id])}}"  class="btn btn-info btn-sm p-1  m-1">Payments</a>
                             </td>
                         </tr>
+                            <?php $totalAmountPaid += $totalAmount ?>
+                            <?php $DuePayment += $invoice->total_amount ?>
                     @endforeach
-
+                    <tr>
+                        <td colspan="4"><b>Grand Total</b></td>
+                        <td>{{ $DuePayment }}</td>
+                        <td colspan="4" class="text-center">{{ $totalAmountPaid }}</td>
+                        <td>{{ $DuePayment - $totalAmountPaid }}</td>
+                        <td colspan="2"></td>
+                    </tr>
                     </tbody>
                 </table>
             </div>
