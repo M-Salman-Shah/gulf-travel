@@ -7,6 +7,11 @@
                 <h5>Clients Details</h5>
             </div>
             <div class=" card-body">
+                @if (session('message'))
+                    <div class="alert alert-success">
+                        {{ session('message') }}
+                    </div>
+                @endif
                 <table class="table table-striped table-bordered">
                     <tr>
                         <th>Name</th>
@@ -36,153 +41,214 @@
                 <div class="card-header">
                     <h5>Documents Details</h5>
                 </div>
-                <table class="table table-striped table-bordered text-center">
-                    <!-- Row 1: ID Card and Photo -->
-                    <tr>
-                        <th>ID Card</th>
-                        <td>
-                            @if (pathinfo($client->id_card_file, PATHINFO_EXTENSION) == 'pdf')
-                                <a href="{{ asset('uploads/' . $client->id_card_file) }}" target="_blank"><i class="fa-solid fa-file fa-8x text-info"></i></a>
-                            @else
-                                <a href="{{ asset('uploads/' . $client->id_card_file) }}" target="_blank">
-                                    <img src="{{ asset('uploads/' . $client->id_card_file) }}" alt="{{ $client->id_card_file }}" class="img-fluid" style="height: 200px;" /></a>
-                            @endif
-                        </td>
-                        <td>
-                            <button onclick="showForm('id_card_file', 'ID card', 'id-card')" class="btn btn-secondary">Edit</button>
-                        </td>
+                    <table class="table table-striped table-bordered text-center">
+                        <!-- Row 1: ID Card and Photo -->
+                        <tr>
+                            <th>ID Card</th>
+                            <td>
+                                @if (pathinfo($client->id_card_file, PATHINFO_EXTENSION) == 'pdf')
+                                    <a href="{{ asset('uploads/' . $client->id_card_file) }}" target="_blank">
+                                        <i class="fa-solid fa-file fa-8x text-info"></i>
+                                    </a>
+                                @elseif (in_array(pathinfo($client->id_card_file, PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                    <a href="{{ asset('uploads/' . $client->id_card_file) }}" target="_blank">
+                                        <img src="{{ asset('uploads/' . $client->id_card_file) }}" alt="{{ $client->id_card_file }}" class="img-fluid max-hw-200px" />
+                                    </a>
+                                @else
+                                    <a href="{{ asset('uploads/' . $client->id_card_file) }}" target="_blank">
+                                        <i class="fa-regular fa-file-lines fa-8x text-info"></i>
+                                    </a>
+                                @endif
+                            </td>
+                            <td>
+                                <button onclick="showForm('id_card_file', 'ID card', 'id-card')" class="btn btn-secondary">Edit</button>
+                            </td>
 
-                        <th>Photo</th>
-                        <td>
-                            @if (pathinfo($client->image, PATHINFO_EXTENSION) == 'pdf')
-                                <a href="{{ asset('uploads/' . $client->image) }}" target="_blank"><i class="fa-solid fa-file  fa-8x text-info"></i></a>
-                            @else
-                                <a href="{{ asset('uploads/' . $client->image) }}" target="_blank">
-                                    <img src="{{ asset('uploads/' . $client->image) }}" alt="{{ $client->image }}" class="img-fluid" style="height: 200px;" /></a>
-                            @endif
-                        </td>
-                        <td>
-                            <button onclick="showForm('image', 'Photo', 'images')" class="btn btn-secondary">Edit</button>
-                        </td>
-                    </tr>
+                            <th>Photo</th>
+                            <td>
+                                @if (pathinfo($client->image, PATHINFO_EXTENSION) == 'pdf')
+                                    <a href="{{ asset('uploads/' . $client->image) }}" target="_blank">
+                                        <i class="fa-solid fa-file fa-8x text-info"></i>
+                                    </a>
+                                @elseif (in_array(pathinfo($client->image, PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                    <a href="{{ asset('uploads/' . $client->image) }}" target="_blank">
+                                        <img src="{{ asset('uploads/' . $client->image) }}" alt="{{ $client->image }}" class="img-fluid max-hw-200px" />
+                                    </a>
+                                @else
+                                    <a href="{{ asset('uploads/' . $client->image) }}" target="_blank">
+                                        <i class="fa-regular fa-file-lines fa-8x text-info"></i>
+                                    </a>
+                                @endif
+                            </td>
+                            <td>
+                                <button onclick="showForm('image', 'Photo', 'images')" class="btn btn-secondary">Edit</button>
+                            </td>
+                        </tr>
 
-                    <!-- Row 2: Tour Visa and Passport -->
-                    <tr>
-                        <th>Tour Visa</th>
-                        <td>
-                            @if (pathinfo($client->tour_visa, PATHINFO_EXTENSION) == 'pdf')
-                                <a href="{{ asset('uploads/' . $client->tour_visa) }}" target="_blank"><i class="fa-solid fa-file  fa-8x text-info"></i></a>
-                            @else
-                                <a href="{{ asset('uploads/' . $client->tour_visa) }}" target="_blank">
-                                    <img src="{{ asset('uploads/' . $client->tour_visa) }}" alt="{{ $client->tour_visa }}" class="img-fluid" style="height: 200px;" /></a>
-                            @endif
-                        </td>
-                        <td>
-                            <button onclick="showForm('tour_visa', 'Tour Visa', 'tour-visa')" class="btn btn-secondary">Edit</button>
-                        </td>
+                        <!-- Row 2: Tour Visa and Passport -->
+                        <tr>
+                            <th>Tour Visa</th>
+                            <td>
+                                @if (pathinfo($client->tour_visa, PATHINFO_EXTENSION) == 'pdf')
+                                    <a href="{{ asset('uploads/' . $client->tour_visa) }}" target="_blank">
+                                        <i class="fa-solid fa-file fa-8x text-info"></i>
+                                    </a>
+                                @elseif (in_array(pathinfo($client->tour_visa, PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                    <a href="{{ asset('uploads/' . $client->tour_visa) }}" target="_blank">
+                                        <img src="{{ asset('uploads/' . $client->tour_visa) }}" alt="{{ $client->tour_visa }}" class="img-fluid max-hw-200px" />
+                                    </a>
+                                @else
+                                    <a href="{{ asset('uploads/' . $client->tour_visa) }}" target="_blank">
+                                        <i class="fa-regular fa-file-lines fa-8x text-info"></i>
+                                    </a>
+                                @endif
+                            </td>
+                            <td>
+                                <button onclick="showForm('tour_visa', 'Tour Visa', 'tour-visa')" class="btn btn-secondary">Edit</button>
+                            </td>
 
-                        <th>Passport</th>
-                        <td>
-                            @if (pathinfo($client->passport, PATHINFO_EXTENSION) == 'pdf')
-                                <a href="{{ asset('uploads/' . $client->passport) }}" target="_blank"><i class="fa-solid fa-file  fa-8x text-info"></i></a>
-                            @else
-                                <a href="{{ asset('uploads/' . $client->passport) }}" target="_blank">
-                                    <img src="{{ asset('uploads/' . $client->passport) }}" alt="{{ $client->passport }}" class="img-fluid" style="height: 200px;" />
-                                </a>
-                            @endif
-                        </td>
-                        <td>
-                            <button onclick="showForm('passport', 'Passport', 'passport')" class="btn btn-secondary">Edit</button>
-                        </td>
-                    </tr>
+                            <th>Passport</th>
+                            <td>
+                                @if (pathinfo($client->passport_file, PATHINFO_EXTENSION) == 'pdf')
+                                    <a href="{{ asset('uploads/' . $client->passport_file) }}" target="_blank">
+                                        <i class="fa-solid fa-file fa-8x text-info"></i>
+                                    </a>
+                                @elseif (in_array(pathinfo($client->passport_file, PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                    <a href="{{ asset('uploads/' . $client->passport_file) }}" target="_blank">
+                                        <img src="{{ asset('uploads/' . $client->passport_file) }}" alt="{{ $client->passport_file }}" class="img-fluid max-hw-200px" />
+                                    </a>
+                                @else
+                                    <a href="{{ asset('uploads/' . $client->passport_file) }}" target="_blank">
+                                        <i class="fa-regular fa-file-lines fa-8x text-info"></i>
+                                    </a>
+                                @endif
+                            </td>
+                            <td>
+                                <button onclick="showForm('passport_file', 'Passport File', 'passport_file')" class="btn btn-secondary">Edit</button>
+                            </td>
+                        </tr>
 
-                    <!-- Row 3: Resident Visa and MD -->
-                    <tr>
-                        <th>Resident Visa</th>
-                        <td>
-                            @if (pathinfo($client->resident_visa, PATHINFO_EXTENSION) == 'pdf')
-                                <a href="{{ asset('uploads/' . $client->resident_visa) }}" target="_blank"><i class="fa-solid fa-file  fa-8x text-info"></i></a>
-                            @else
-                                <a href="{{ asset('uploads/' . $client->resident_visa) }}" target="_blank">
-                                    <img src="{{ asset('uploads/' . $client->resident_visa) }}" alt="{{ $client->resident_visa }}" class="img-fluid" style="height: 200px;" />
-                                </a>
-                            @endif
-                        </td>
-                        <td>
-                            <button onclick="showForm('resident_visa', 'Resident Visa', 'resident-visa')" class="btn btn-secondary">Edit</button>
-                        </td>
+                        <!-- Row 3: Resident Visa and MD -->
+                        <tr>
+                            <th>Resident Visa</th>
+                            <td>
+                                @if (pathinfo($client->resident_visa, PATHINFO_EXTENSION) == 'pdf')
+                                    <a href="{{ asset('uploads/' . $client->resident_visa) }}" target="_blank">
+                                        <i class="fa-solid fa-file fa-8x text-info"></i>
+                                    </a>
+                                @elseif (in_array(pathinfo($client->resident_visa, PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                    <a href="{{ asset('uploads/' . $client->resident_visa) }}" target="_blank">
+                                        <img src="{{ asset('uploads/' . $client->resident_visa) }}" alt="{{ $client->resident_visa }}" class="img-fluid max-hw-200px" />
+                                    </a>
+                                @else
+                                    <a href="{{ asset('uploads/' . $client->resident_visa) }}" target="_blank">
+                                        <i class="fa-regular fa-file-lines fa-8x text-info"></i>
+                                    </a>
+                                @endif
+                            </td>
+                            <td>
+                                <button onclick="showForm('resident_visa', 'Resident Visa', 'resident-visa')" class="btn btn-secondary">Edit</button>
+                            </td>
 
-                        <th>MD</th>
-                        <td>
-                            @if (pathinfo($client->md, PATHINFO_EXTENSION) == 'pdf')
-                                <a href="{{ asset('uploads/' . $client->md) }}" target="_blank"><i class="fa-solid fa-file  fa-8x text-info"></i></a>
-                            @else
-                                <a href="{{ asset('uploads/' . $client->md) }}" target="_blank">
-                                    <img src="{{ asset('uploads/' . $client->md) }}" alt="{{ $client->md }}" class="img-fluid" style="height: 200px;" />
-                                </a>
-                            @endif
-                        </td>
-                        <td>
-                            <button onclick="showForm('md', 'MD', 'md')" class="btn btn-secondary">Edit</button>
-                        </td>
-                    </tr>
+                            <th>MD</th>
+                            <td>
+                                @if (pathinfo($client->md, PATHINFO_EXTENSION) == 'pdf')
+                                    <a href="{{ asset('uploads/' . $client->md) }}" target="_blank">
+                                        <i class="fa-solid fa-file fa-8x text-info"></i>
+                                    </a>
+                                @elseif (in_array(pathinfo($client->md, PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                    <a href="{{ asset('uploads/' . $client->md) }}" target="_blank">
+                                        <img src="{{ asset('uploads/' . $client->md) }}" alt="{{ $client->md }}" class="img-fluid max-hw-200px" />
+                                    </a>
+                                @else
+                                    <a href="{{ asset('uploads/' . $client->md) }}" target="_blank">
+                                        <i class="fa-regular fa-file-lines fa-8x text-info"></i>
+                                    </a>
+                                @endif
+                            </td>
+                            <td>
+                                <button onclick="showForm('md', 'MD', 'md')" class="btn btn-secondary">Edit</button>
+                            </td>
+                        </tr>
 
-                    <!-- Row 4: ST and Labour Card -->
-                    <tr>
-                        <th>ST</th>
-                        <td>
-                            @if (pathinfo($client->st, PATHINFO_EXTENSION) == 'pdf')
-                                <a href="{{ asset('uploads/' . $client->st) }}" target="_blank"><i class="fa-solid fa-file  fa-8x text-info"></i></a>
-                            @else
-                                <a href="{{ asset('uploads/' . $client->st) }}" target="_blank">
-                                    <img src="{{ asset('uploads/' . $client->st) }}" alt="{{ $client->st }}" class="img-fluid" style="height: 200px;" />
-                                </a>
-                            @endif
-                        </td>
-                        <td>
-                            <button onclick="showForm('st', 'ST', 'st')" class="btn btn-secondary">Edit</button>
-                        </td>
+                        <!-- Row 4: ST and Labour Card -->
+                        <tr>
+                            <th>ST</th>
+                            <td>
+                                @if (pathinfo($client->st, PATHINFO_EXTENSION) == 'pdf')
+                                    <a href="{{ asset('uploads/' . $client->st) }}" target="_blank">
+                                        <i class="fa-solid fa-file fa-8x text-info"></i>
+                                    </a>
+                                @elseif (in_array(pathinfo($client->st, PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                    <a href="{{ asset('uploads/' . $client->st) }}" target="_blank">
+                                        <img src="{{ asset('uploads/' . $client->st) }}" alt="{{ $client->st }}" class="img-fluid max-hw-200px" />
+                                    </a>
+                                @else
+                                    <a href="{{ asset('uploads/' . $client->st) }}" target="_blank">
+                                        <i class="fa-regular fa-file-lines fa-8x text-info"></i>
+                                    </a>
+                                @endif
+                            </td>
+                            <td>
+                                <button onclick="showForm('st', 'ST', 'st')" class="btn btn-secondary">Edit</button>
+                            </td>
 
-                        <th>Labour Card</th>
-                        <td>
-                            @if (pathinfo($client->labour_card, PATHINFO_EXTENSION) == 'pdf')
-                                <a href="{{ asset('uploads/' . $client->labour_card) }}" target="_blank"><i class="fa-solid fa-file  fa-8x text-info"></i></a>
-                            @else
-                                <a href="{{ asset('uploads/' . $client->labour_card) }}" target="_blank">
-                                    <img src="{{ asset('uploads/' . $client->labour_card) }}" alt="{{ $client->labour_card }}" class="img-fluid" style="max-height: 200px; max-width: 200px" />
-                                </a>
-                            @endif
-                        </td>
-                        <td>
-                            <button onclick="showForm('labour_card', 'Labour Card', 'labour_card')" class="btn btn-secondary">Edit</button>
-                        </td>
-                    </tr>
-
+                            <th>Labour Card</th>
+                            <td>
+                                @if (pathinfo($client->labour_card, PATHINFO_EXTENSION) == 'pdf')
+                                    <a href="{{ asset('uploads/' . $client->labour_card) }}" target="_blank">
+                                        <i class="fa-solid fa-file fa-8x text-info"></i>
+                                    </a>
+                                @elseif (in_array(pathinfo($client->labour_card, PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                    <a href="{{ asset('uploads/' . $client->labour_card) }}" target="_blank">
+                                        <img src="{{ asset('uploads/' . $client->labour_card) }}" alt="{{ $client->labour_card }}" class="img-fluid max-hw-200px" />
+                                    </a>
+                                @else
+                                    <a href="{{ asset('uploads/' . $client->labour_card) }}" target="_blank">
+                                        <i class="fa-regular fa-file-lines fa-8x text-info"></i>
+                                    </a>
+                                @endif
+                            </td>
+                            <td>
+                                <button onclick="showForm('labour_card', 'Labour Card', 'labour-card')" class="btn btn-secondary">Edit</button>
+                            </td>
+                        </tr>
                     <!-- Row 5: Medical ID and Emirates ID -->
                     <tr>
                         <th>Medical ID</th>
                         <td>
                             @if (pathinfo($client->medical_id, PATHINFO_EXTENSION) == 'pdf')
-                                <a href="{{ asset('uploads/' . $client->medical_id) }}" target="_blank"><i class="fa-solid fa-file  fa-8x text-info"></i></a>
+                                <a href="{{ asset('uploads/' . $client->medical_id) }}" target="_blank">
+                                    <i class="fa-solid fa-file fa-8x text-info"></i>
+                                </a>
+                            @elseif (in_array(pathinfo($client->medical_id, PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                <a href="{{ asset('uploads/' . $client->medical_id) }}" target="_blank">
+                                    <img src="{{ asset('uploads/' . $client->medical_id) }}" alt="{{ $client->medical_id }}" class="img-fluid max-hw-200px" />
+                                </a>
                             @else
                                 <a href="{{ asset('uploads/' . $client->medical_id) }}" target="_blank">
-                                    <img src="{{ asset('uploads/' . $client->medical_id) }}" alt="{{ $client->medical_id }}" class="img-fluid" style="max-height: 200px; max-width: 200px" />
+                                    <i class="fa-regular fa-file-lines fa-8x text-info"></i>
                                 </a>
                             @endif
                         </td>
                         <td>
-                            <button onclick="showForm('medical_id', 'Medical ID', 'medical_id')" class="btn btn-secondary">Edit</button>
+                            <button onclick="showForm('labour_card', 'Labour Card', 'labour-card')" class="btn btn-secondary">Edit</button>
                         </td>
 
                         <th>Emirates ID</th>
                         <td>
                             @if (pathinfo($client->emirates_id, PATHINFO_EXTENSION) == 'pdf')
-                                <a href="{{ asset('uploads/' . $client->emirates_id) }}" target="_blank"><i class="fa-solid fa-file  fa-8x text-info"></i></a>
+                                <a href="{{ asset('uploads/' . $client->emirates_id) }}" target="_blank">
+                                    <i class="fa-solid fa-file fa-8x text-info"></i>
+                                </a>
+                            @elseif (in_array(pathinfo($client->emirates_id, PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                <a href="{{ asset('uploads/' . $client->emirates_id) }}" target="_blank">
+                                    <img src="{{ asset('uploads/' . $client->emirates_id) }}" alt="{{ $client->emirates_id }}" class="img-fluid max-hw-200px" />
+                                </a>
                             @else
                                 <a href="{{ asset('uploads/' . $client->emirates_id) }}" target="_blank">
-                                    <img src="{{ asset('uploads/' . $client->emirates_id) }}" alt="{{ $client->emirates_id }}" class="img-fluid" style="max-height: 200px; max-width: 200px" />
+                                    <i class="fa-regular fa-file-lines fa-8x text-info"></i>
                                 </a>
-
                             @endif
                         </td>
                         <td>
@@ -195,10 +261,16 @@
                         <th>Degree</th>
                         <td>
                             @if (pathinfo($client->degree, PATHINFO_EXTENSION) == 'pdf')
-                                <a href="{{ asset('uploads/' . $client->degree) }}" target="_blank"><i class="fa-solid fa-file  fa-8x text-info"></i></a>
+                                <a href="{{ asset('uploads/' . $client->degree) }}" target="_blank">
+                                    <i class="fa-solid fa-file fa-8x text-info"></i>
+                                </a>
+                            @elseif (in_array(pathinfo($client->degree, PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                <a href="{{ asset('uploads/' . $client->degree) }}" target="_blank">
+                                    <img src="{{ asset('uploads/' . $client->degree) }}" alt="{{ $client->degree }}" class="img-fluid max-hw-200px" />
+                                </a>
                             @else
                                 <a href="{{ asset('uploads/' . $client->degree) }}" target="_blank">
-                                    <img src="{{ asset('uploads/' . $client->degree) }}" alt="{{ $client->degree }}" class="img-fluid" style="max-height: 200px; max-width: 200px" />
+                                    <i class="fa-regular fa-file-lines fa-8x text-info"></i>
                                 </a>
                             @endif
                         </td>
@@ -208,11 +280,18 @@
 
                         <th>Visa Stamping</th>
                         <td>
+
                             @if (pathinfo($client->visa_stamping, PATHINFO_EXTENSION) == 'pdf')
-                                <a href="{{ asset('uploads/' . $client->visa_stamping) }}" target="_blank"><i class="fa-solid fa-file  fa-8x text-info"></i></a>
+                                <a href="{{ asset('uploads/' . $client->visa_stamping) }}" target="_blank">
+                                    <i class="fa-solid fa-file fa-8x text-info"></i>
+                                </a>
+                            @elseif (in_array(pathinfo($client->visa_stamping, PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                <a href="{{ asset('uploads/' . $client->visa_stamping) }}" target="_blank">
+                                    <img src="{{ asset('uploads/' . $client->visa_stamping) }}" alt="{{ $client->visa_stamping }}" class="img-fluid max-hw-200px" />
+                                </a>
                             @else
                                 <a href="{{ asset('uploads/' . $client->visa_stamping) }}" target="_blank">
-                                    <img src="{{ asset('uploads/' . $client->visa_stamping) }}" alt="{{ $client->visa_stamping }}" class="img-fluid" style="max-height: 200px; max-width: 200px" />
+                                    <i class="fa-regular fa-file-lines fa-8x text-info"></i>
                                 </a>
                             @endif
                         </td>
@@ -302,71 +381,5 @@
                     displayMessages(resp.message);
                 },
             })};
-
-
-        {{--const getListing = () => {--}}
-        {{--    $.ajax({--}}
-        {{--        type: "GET",--}}
-        {{--        url: "{{ route('clientListing') }}",--}}
-        {{--        data: {},--}}
-        {{--        success: function (resp) {--}}
-        {{--            $("#listing").html(resp);--}}
-        {{--        },--}}
-        {{--    });--}}
-        {{--}--}}
-
-        {{--const editClient = (id) => {--}}
-        {{--    console.log(id);--}}
-        {{--    $.ajax({--}}
-        {{--        type: "GET",--}}
-        {{--        url: "{{ url('/')}}/client/" + id + "/edit",--}}
-        {{--        success: function (resp) {--}}
-        {{--            $("#updateClientModal .modal-content").html(resp);--}}
-        {{--            $("#updateClientModal").modal("show");--}}
-        {{--        },--}}
-        {{--    });--}}
-        {{--}--}}
-
-        {{--const updateClient = (id) => {--}}
-        {{--    let form = $("#updateClientForm");--}}
-        {{--    let formData = new FormData(form[0]);--}}
-        {{--    $.ajax({--}}
-        {{--        type: "post",--}}
-        {{--        url: "{{ url('/')}}/client/" + id + "/update",--}}
-        {{--        data: formData,--}}
-        {{--        processData: false,--}}
-        {{--        contentType: false,--}}
-        {{--        success: function (resp) {--}}
-        {{--            resp = JSON.parse(resp);--}}
-        {{--            displayMessages(resp.message);--}}
-        {{--            $("#updateClientModal").modal("hide");--}}
-        {{--            getListing();--}}
-        {{--        },--}}
-        {{--    });--}}
-
-        // const deleteClient = (id) => {
-        //     $("#confirmDeleteModal #confirmDeleteBtn").val(id);
-        //     $("#confirmDeleteModal").modal("show");
-        // }
-        {{--const confirmDeleteClient = (id) => {--}}
-        {{--    $.ajax({--}}
-        {{--        type: "DELETE",--}}
-        {{--        url: "{{ url('/') }}/client/" + id + "/delete",--}}
-        {{--        data: {--}}
-        {{--            _token: "{{ csrf_token() }}"--}}
-        {{--        },--}}
-        {{--        dataType: 'json',--}}
-        {{--        success: function (resp) {--}}
-        {{--            $("#confirmDeleteModal").modal("hide");--}}
-        {{--            displayMessages(resp.message)--}}
-        {{--            getListing();--}}
-        {{--        },--}}
-        {{--    });--}}
-        {{--}--}}
-        // $(document).ready(function () {
-        //     getListing();
-        // })
-
-
     </script>
 @endsection

@@ -259,3 +259,7 @@ body::-webkit-scrollbar {
 .select2-container {
     width: 100% !important;
 }
+.max-hw-200px {
+    max-height: 200px;
+    max-width: 200px;
+}

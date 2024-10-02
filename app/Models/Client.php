@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Client extends Model
 {
     use HasFactory;
-    protected $fillable = ["name","gender", "dob", "email", "phone", "father_name", "company_id", "passport"];
+    protected $fillable = ["name","gender", "dob", "email", "phone", "father_name", "company_id",
+        "passport","passport_file"];
 
     public function company()
     {
