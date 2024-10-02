@@ -169,7 +169,8 @@
                 success: function (resp) {
                     $("#confirmDeleteModal").modal("hide");
                     displayMessages(resp.message);
-                    getListing();
+                    // Refresh the page after deletion
+                    window.location.reload();
                 },
             });
         }
