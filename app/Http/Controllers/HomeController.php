@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
+use App\Models\Invoice;
 use App\Models\Partner;
+use App\Models\Payment;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -20,64 +22,30 @@ class HomeController extends Controller
         } else {
             $showWelcomeMessage = false;
         }
+        $TotalPayments = Invoice::sum("total_amount");
+        $TotalReceived = Payment::sum("amount");
+        $totalDue = $TotalPayments - $TotalReceived;
 
-        $clients = Client::all();
-        $pendingPassports =
-        $pendingIDCards =
-        $pendingImages =
-        $pendingTourVisas =
-        $pendingResidentVisas =
-        $pendingMDs =
-        $pendingSTs =
-        $pendingLabourCards =
-        $pendingMedicalIDs =
-        $pendingEmiratesIDs =
-        $pendingDegrees =
-        $pendingVisaStampings =
-            0 ;
-        foreach ($clients as $client)
-        {
-            if (!$client->getAttribute("passport")){
-                $pendingPassports++ ;
-            }
-            if (!$client->getAttribute("id_card_file")){
-                $pendingIDCards++ ;
-            }
-            if (!$client->getAttribute("image")){
-                $pendingImages++ ;
-            }
-            if (!$client->getAttribute("tour_visa")){
-                $pendingTourVisas++ ;
-            }
-            if (!$client->getAttribute("resident_visa")){
-                $pendingResidentVisas++ ;
-            }
-            if (!$client->getAttribute("md")){
-                $pendingMDs++ ;
-            }
-            if (!$client->getAttribute("st")){
-                $pendingSTs++ ;
-            }
-            if (!$client->getAttribute("labour_card")){
-                $pendingLabourCards++ ;
-            }
-            if (!$client->getAttribute("medical_id")){
-                $pendingMedicalIDs++ ;
-            }
-            if (!$client->getAttribute("emirates_id")){
-                $pendingEmiratesIDs++ ;
-            }
-            if (!$client->getAttribute("degree")){
-                $pendingDegrees++ ;
-            }
-            if (!$client->getAttribute("visa_stamping")){
-                $pendingVisaStampings++ ;
-            }
-        }
+        $cards = [
+            ["title" => "Total Clients", "count" => Client::count(),"bgColor"=>"#f8e1b4"],
+            ["title" => "Total Payments", "count" =>$TotalPayments ,"bgColor"=>"#ffe4b3"],
+            ["title" => "Total received Payments", "count" => $TotalReceived,"bgColor"=>"#fff3e0"],
+            ["title" => "Total Due Payments", "count" => $totalDue,"bgColor"=>"#fce1a7"],
+            ["title" => "Pending Passports", "count" => Client::whereNull('passport_file')->count(),"bgColor"=>"#ffadad"],
+            ["title" => "Pending ID Cards", "count" => Client::whereNull('id_card_file')->count(),"bgColor"=>"#ffd6a5"],
+            ["title" => "Pending Images", "count" => Client::whereNull('image')->count(),"bgColor"=>"#fdffb6"],
+            ["title" => "Pending Tour Visas", "count" => Client::whereNull('tour_visa')->count(),"bgColor"=>"#caffbf"],
+            ["title" => "Pending Resident Visas", "count" => Client::whereNull('resident_visa')->count(),"bgColor"=>"#9bf6ff"],
+            ["title" => "Pending MDs", "count" => Client::whereNull('md')->count(),"bgColor"=>"#a0c4ff"],
+            ["title" => "Pending STs", "count" => Client::whereNull('st')->count(),"bgColor"=>"#bdb2ff"],
+            ["title" => "Pending Labour Cards", "count" => Client::whereNull('labour_card')->count(),"bgColor"=>"#ffc6ff"],
+            ["title" => "Pending Medical IDs", "count" => Client::whereNull('medical_id')->count(),"bgColor"=>"#fffffc"],
+            ["title" => "Pending Emirates IDs", "count" => Client::whereNull('emirates_id')->count(),"bgColor"=>"#fdfd96"],
+            ["title" => "Pending Degrees", "count" => Client::whereNull('degree')->count(),"bgColor"=>"#ffb6b9"],
+            ["title" => "Pending Visa Stampings", "count" => Client::whereNull('visa_stamping')->count(),"bgColor"=>"#dcedc1"],
+        ];
 
-        return view('home.index', compact('showWelcomeMessage','pendingPassports',
-            'pendingIDCards','pendingImages','pendingTourVisas','pendingResidentVisas','pendingMDs','pendingSTs',
-            'pendingLabourCards','pendingMedicalIDs','pendingEmiratesIDs','pendingDegrees','pendingVisaStampings'));
+        return view('home.index', compact('showWelcomeMessage','cards'));
     }
     public function abc(){
         echo "hello ABC ";

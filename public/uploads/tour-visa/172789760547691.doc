@@ -1,0 +1,22 @@
+﻿<style>@page WordSection1{size: 595.35pt 841.95pt; margin: 5mm 5mm 5mm 5mm; font: 14pt "Jameel Noori Nastaleeq"; mso-page-orientation: portrait;}div.WordSection1 {page: WordSection1; align: center;}table{border-collapse:collapse; width:100%;}td{border:1px gray solid;width:5em;padding:2px;}</style>
+    <div class="WordSection1" align="center">
+<div contenteditable="false" class="p-1 d-flex justify-content-center">
+            <button onclick="printPaper()" id="print">Print</button>
+            <button onclick="shufflePaper()" id="shuffle">Shuffle</button>
+            <input type="button" onclick="editPaper()" id="edit" value="EDIT MODE">
+            <input type="button" onclick="savePaper()" id="save-paper" value="Save">
+            <input type="button" onclick="getAnswerKey()" id="answerKey" value="MCQ Key">
+            </div><div contenteditable="false"><table style="width: max-content;margin: auto;font-size: 14px;">
+            <tbody><tr><td><div><img src="http://127.0.0.1:8000/images/tm-uploads/school" alt="logo" style="width: auto;max-height: 140px;padding: 2px 20px;
+            height: auto;"></div></td><td><table><tbody><tr><th><h3 contenteditable="false">
+            Paper Maker School</h3></th></tr><tr><td>
+            Student Name ______________________ Father Name ______________________ Roll Number _______
+            </td></tr><tr><td> Class: Three  Subject: اُردُو  Marks: 0   Exam Format: Monthly</td></tr><tr><td>
+            Time :1:30 Hour    Date _________________ Examiner Sig __________ Chapter#:1,2,3</td></tr> <tr><td><table><tbody><tr><td class="border border-dark">Total</td><td class="border border-dark">  </td>
+          </tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table></div><div class="container mt-1 bdr" style="opacity: 0"></div>
+<div class=" "></div>
+<div class="container mt-4 bdr">
+        <div class="row p-3">
+    </div>
+</div>
+</div>

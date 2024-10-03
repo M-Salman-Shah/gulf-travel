@@ -29,8 +29,21 @@ class ClientController extends Controller
     public function details($id)
     {
         $client = Client::find($id);
-        $companies = Company::all();
-        return view('client.details', ["id" => $id, 'client' => $client, "companies" => $companies]);
+        $documents = [
+            ["title" => "ID Card", "column" => "id_card_file", "file" => $client->id_card_file, "path" => "id-card"],
+            ["title" => "Photo", "column" => "image", "file" => $client->image, "path" => "images"],
+            ["title" => "Tour Visa", "column" => "tour_visa", "file" => $client->tour_visa, "path" => "tour-visa"],
+            ["title" => "Passport", "column" => "passport_file", "file" => $client->passport_file, "path" => "passport_file"],
+            ["title" => "Resident Visa", "column" => "resident_visa", "file" => $client->resident_visa, "path" => "resident-visa"],
+            ["title" => "MD", "column" => "md", "file" => $client->md, "path" => "md"],
+            ["title" => "ST", "column" => "st", "file" => $client->st, "path" => "st"],
+            ["title" => "Labour Card", "column" => "labour_card", "file" => $client->labour_card, "path" => "labour-card"],
+            ["title" => "Medical ID", "column" => "medical_id", "file" =>$client->medical_id, "path" => "medical_id"],
+            ["title" => "Emirates ID", "column" => "emirates_id", "file" =>$client->emirates_id, "path" => "emirates_id"],
+            ["title" => "Degree", "column" => "degree", "file" =>$client->degree, "path" => "degree"],
+            ["title" => "Visa Stamping", "column" => "visa_stamping", "file" =>$client->visa_stamping, "path" => "visa_stamping"],
+        ];
+        return view('client.details', ["id" => $id, 'client' => $client, "documents" => $documents]);
     }
 
     public function update(Request $request, $id)
