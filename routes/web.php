@@ -26,8 +26,8 @@ use Illuminate\Support\Facades\Route;
 Route::post('/check-email', [PartnerController::class, 'checkEmail']);
 
 Route::middleware('guest')->group(function () {
-    Route::get("/login" , [LoginController::class,'index'])->name('login');
-    Route::post("/login" , [LoginController::class,'login'])->name('login');
+    Route::get("/login", [LoginController::class, 'index'])->name('login');
+    Route::post("/login", [LoginController::class, 'login'])->name('login');
 
 //    Route::get('register', [RegisteredUserController::class, 'create'])
 //        ->name('register');
@@ -56,7 +56,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
 
-    Route::get("/logout",[LoginController::class,'logout'])->name('logout');
+    Route::get("/logout", [LoginController::class, 'logout'])->name('logout');
     Route::get('verify-email', EmailVerificationPromptController::class)
         ->name('verification.notice');
 
@@ -78,76 +78,73 @@ Route::middleware('auth')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');
 
-    Route::resource('xyz',XyzController::class);
+    Route::resource('xyz', XyzController::class);
 
-    Route::get('/xyzs',[XyzController::class,'test2']);
+    Route::get('/xyzs', [XyzController::class, 'test2']);
 
     Route::resource('roles', RolesController::class);
     Route::resource('permissions', PermissionsController::class);
 
-    Route::get('/',[HomeController::class,'index'])->name("home");
+    Route::get('/', [HomeController::class, 'index'])->name("home");
 
-    Route::middleware('role:cashier')->group(function (){
-        Route::get('/payment',[PaymentController::class,'index'])->name("payments");
-        Route::get('/payment/listing',[PaymentController::class,'listing'])->name("paymentListing");
-        Route::get('/payment/{id}/edit',[PaymentController::class,'edit']);
-        Route::post('/payment/{id}/update',[PaymentController::class,'update']);
-        Route::delete('/payment/{id}/delete', [PaymentController::class,'destroy']);
+    Route::get('/payment', [PaymentController::class, 'index'])->name("payments");
+    Route::get('/payment/listing', [PaymentController::class, 'listing'])->name("paymentListing");
+    Route::get('/payment/{id}/edit', [PaymentController::class, 'edit']);
+    Route::post('/payment/{id}/update', [PaymentController::class, 'update']);
+    Route::delete('/payment/{id}/delete', [PaymentController::class, 'destroy']);
 
-        Route::get("/invoice",[InvoiceController::class, 'index'])->name("invoices");
-        Route::get("/invoice/{client_id}/create-invoice",[InvoiceController::class, 'create'])->name("createInvoice");
-        Route::delete("/invoice/{id}/delete",[InvoiceController::class, 'delete']);
-        Route::get("/invoice/{id}/edit",[InvoiceController::class, 'edit']);
-        Route::get("/invoice/{invoice_id}/update",[InvoiceController::class, 'update'])->name("updateInvoice");
+    Route::get("/invoice", [InvoiceController::class, 'index'])->name("invoices");
+    Route::get("/invoice/{client_id}/create-invoice", [InvoiceController::class, 'create'])->name("createInvoice");
+    Route::delete("/invoice/{id}/delete", [InvoiceController::class, 'delete']);
+    Route::get("/invoice/{id}/edit", [InvoiceController::class, 'edit']);
+    Route::get("/invoice/{invoice_id}/update", [InvoiceController::class, 'update'])->name("updateInvoice");
 
-        Route::post("/invoice/{client_id}/create-invoice",[InvoiceController::class, 'store'])->name("storeInvoice");
-        Route::get("/invoice/{invoice_id}/preview",[InvoiceController::class, 'preview'])->name("previewInvoice");
-        Route::get("/invoice/{invoice_id}/download",[InvoiceController::class, 'download'])->name("downloadInvoice");
-
-    });
+    Route::post("/invoice/{client_id}/create-invoice", [InvoiceController::class, 'store'])->name("storeInvoice");
+    Route::get("/invoice/{invoice_id}/preview", [InvoiceController::class, 'preview'])->name("previewInvoice");
+    Route::get("/invoice/{invoice_id}/download", [InvoiceController::class, 'download'])->name("downloadInvoice");
 
 
-    Route::get('/partner',[PartnerController::class,'index'])->name("partner");
-    Route::get('/partner/create',[PartnerController::class,'create']);
-    Route::post('/partner/store', [PartnerController::class,'store']);
-    Route::get('/partner/listing', [PartnerController::class,'listing'])->name("partnerListing");
-    Route::get('/partner/{id}/edit',[PartnerController::class,'edit']);
-    Route::put('partner/{id}/update',[PartnerController::class,'update']);
-    Route::delete('/partner/{id}/delete', [PartnerController::class,'destroy']);
+    Route::get('/partner', [PartnerController::class, 'index'])->name("partner");
+    Route::get('/partner/create', [PartnerController::class, 'create']);
+    Route::post('/partner/store', [PartnerController::class, 'store']);
+    Route::get('/partner/listing', [PartnerController::class, 'listing'])->name("partnerListing");
+    Route::get('/partner/{id}/edit', [PartnerController::class, 'edit']);
+    Route::put('partner/{id}/update', [PartnerController::class, 'update']);
+    Route::delete('/partner/{id}/delete', [PartnerController::class, 'destroy']);
 
 
-    Route::get('/travel-agency',[TravelAgencyController::class,'index'])->name("travel-agency");
-    Route::get('/travel-agency/create',[TravelAgencyController::class,'create']);
-    Route::post('/travel-agency/store', [TravelAgencyController::class,'store']);
-    Route::get('/travel-agency/listing', [TravelAgencyController::class,'listing'])->name("travelAgencyListing");
-    Route::get('/travel-agency/{id}/edit',[TravelAgencyController::class,'edit']);
-    Route::put('/travel-agency/{id}/update',[TravelAgencyController::class,'update']);
-    Route::delete('/travel-agency/{id}/delete', [TravelAgencyController::class,'destroy']);
+    Route::get('/travel-agency', [TravelAgencyController::class, 'index'])->name("travel-agency");
+    Route::get('/travel-agency/create', [TravelAgencyController::class, 'create']);
+    Route::post('/travel-agency/store', [TravelAgencyController::class, 'store']);
+    Route::get('/travel-agency/listing', [TravelAgencyController::class, 'listing'])->name("travelAgencyListing");
+    Route::get('/travel-agency/{id}/edit', [TravelAgencyController::class, 'edit']);
+    Route::put('/travel-agency/{id}/update', [TravelAgencyController::class, 'update']);
+    Route::delete('/travel-agency/{id}/delete', [TravelAgencyController::class, 'destroy']);
 
 
-    Route::get('/company',[CompanyController::class,'index'])->name('company');
-    Route::get('/company/listing',[CompanyController::class,'companyListing'])->name('companyListing');
-    Route::get('/company/{id}/edit',[CompanyController::class,'edit']);
-    Route::put('/company/{id}/update',[CompanyController::class,'update']);
-    Route::delete('/company/{id}/delete', [CompanyController::class,'destroy']);
-    Route::get('/dropdown',[CompanyController::class,'dropDown']);
+    Route::get('/company', [CompanyController::class, 'index'])->name('company');
+    Route::get('/company/listing', [CompanyController::class, 'companyListing'])->name('companyListing');
+    Route::get('/company/{id}/edit', [CompanyController::class, 'edit']);
+    Route::put('/company/{id}/update', [CompanyController::class, 'update']);
+    Route::delete('/company/{id}/delete', [CompanyController::class, 'destroy']);
+    Route::get('/dropdown', [CompanyController::class, 'dropDown']);
 
 
-    Route::get('/client',[ClientController::class,'index'])->name("clients");
-    Route::get('/client/listing',[ClientController::class,'clientListing'])->name('clientListing');
-    Route::get('/client/{id}/details',[ClientController::class,'details'])->name("clientDetails");
-    Route::get('/client/{id}/edit',[ClientController::class,'edit']);
-    Route::post('/client/{id}/update',[ClientController::class,'update']);
-    Route::post('/client/{id}/file-upload',[ClientController::class,'fileUpload']);
-    Route::delete('/client/{id}/delete', [ClientController::class,'destroy']);
+    Route::get('/client', [ClientController::class, 'index'])->name("clients");
+    Route::get('/client/listing', [ClientController::class, 'clientListing'])->name('clientListing');
+    Route::get('/client/{id}/details', [ClientController::class, 'details'])->name("clientDetails");
+    Route::get('/client/{id}/edit', [ClientController::class, 'edit']);
+    Route::post('/client/{id}/update', [ClientController::class, 'update']);
+    Route::post('/client/{id}/file-upload', [ClientController::class, 'fileUpload']);
+    Route::delete('/client/{id}/delete', [ClientController::class, 'destroy']);
 
 
-    Route::get('/user',[UserController::class,'index'])->name("users");
-    Route::get('/user/listing',[UserController::class,'userListing'])->name('userListing');
-    Route::get('/user/{id}/details',[UserController::class,'details'])->name("userDetails");
-    Route::get('/user/{id}/edit',[UserController::class,'edit']);
-    Route::post('/user/{id}/update',[UserController::class,'update']);
-    Route::delete('/user/{id}/delete', [UserController::class,'destroy']);
+    Route::get('/user', [UserController::class, 'index'])->name("users");
+    Route::get('/user/listing', [UserController::class, 'userListing'])->name('userListing');
+    Route::get('/user/{id}/details', [UserController::class, 'details'])->name("userDetails");
+    Route::get('/user/{id}/edit', [UserController::class, 'edit']);
+    Route::post('/user/{id}/update', [UserController::class, 'update']);
+    Route::delete('/user/{id}/delete', [UserController::class, 'destroy']);
 
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

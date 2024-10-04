@@ -20,6 +20,9 @@ Thumbs.db
 *.mov
 *.wmv
 .env
+/.idea
+/.vscode
+/storage/*
 /public/uploads/*
 !/public/uploads/.gitkeep
 !/public/uploads/**/
