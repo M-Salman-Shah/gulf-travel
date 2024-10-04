@@ -17,7 +17,6 @@
                 </div>
             </a>
         </li>
-
         <li>
             <a href="#" class="menu-link text-decoration-none text-black d-none
             {{ Request::is('#') ? 'bg-success text-white' : '' }}">
@@ -44,30 +43,6 @@
                 <div class="sub"><a href="#">Gallery</a></div>
             </div>
         </li>
-
-        <li>
-            <a href="/permissions" class="menu-link text-decoration-none  text-black
-            {{ Request::is('permissions*') ? 'bg-success text-white' : '' }}">
-                <div class="s-logo px-3">
-                    <img src="/theme/3.svg" alt="">
-                    <div class="s-title">
-                        <div>Permissions</div>
-                    </div>
-                </div>
-            </a>
-        </li>
-        <li>
-            <a href="/roles" class="menu-link text-decoration-none text-black
-            {{ Request::is('roles*') ? 'bg-success text-white' : '' }}">
-                <div class="s-logo px-3">
-                    <img src="/theme/4.svg" alt="">
-                    <div class="s-title">
-                        <div>Roles</div>
-                    </div>
-                </div>
-            </a>
-        </li>
-
         <li>
             <a href="{{route("clients")}}" class="menu-link text-decoration-none text-black
             {{ Request::is('client*') ? 'bg-success text-white' : '' }}">
@@ -90,18 +65,6 @@
                 </div>
             </a>
         </li>
-        <li>
-            <a href="{{route("users")}}" class="menu-link text-decoration-none text-black
-            {{ Request::is('user*') ? 'bg-success text-white' : '' }}">
-                <div class="s-logo px-3">
-                    <img src="/theme/7.svg" alt="">
-                    <div class="s-title">
-                        <div>Users</div>
-                    </div>
-                </div>
-            </a>
-        </li>
-
         <li>
             <a href="{{route("company")}}" class="menu-link text-decoration-none text-black
             {{ Request::is('company*') ? 'bg-success text-white' : '' }}">
@@ -153,6 +116,39 @@
                     <img src="/theme/12.svg" alt="">
                     <div class="s-title">
                         <div>Logout</div>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li>
+            <a href="{{route("users")}}" class="menu-link text-decoration-none text-black
+            {{ Request::is('user*') ? 'bg-success text-white' : '' }}">
+                <div class="s-logo px-3">
+                    <img src="/theme/7.svg" alt="">
+                    <div class="s-title">
+                        <div>Users</div>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li>
+            <a href="/permissions" class="menu-link text-decoration-none  text-black d-none
+            {{ Request::is('permissions*') ? 'bg-success text-white' : '' }}">
+                <div class="s-logo px-3">
+                    <img src="/theme/3.svg" alt="">
+                    <div class="s-title">
+                        <div>Permissions</div>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li>
+            <a href="/roles" class="menu-link text-decoration-none text-black d-none
+            {{ Request::is('roles*') ? 'bg-success text-white' : '' }}">
+                <div class="s-logo px-3">
+                    <img src="/theme/4.svg" alt="">
+                    <div class="s-title">
+                        <div>Roles</div>
                     </div>
                 </div>
             </a>
