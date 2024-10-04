@@ -20,4 +20,8 @@ Thumbs.db
 *.mov
 *.wmv
 .env
+/public/uploads/*
+!/public/uploads/.gitkeep
+!/public/uploads/**/
+
 
