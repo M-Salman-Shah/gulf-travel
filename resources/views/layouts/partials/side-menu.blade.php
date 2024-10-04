@@ -110,23 +110,23 @@
             </a>
         </li>
         <li>
-            <a href="{{route("logout")}}" class="menu-link text-decoration-none text-black
-            {{ Request::is('logout*') ? 'bg-success text-white' : '' }} ">
-                <div class="s-logo px-3">
-                    <img src="/theme/12.svg" alt="">
-                    <div class="s-title">
-                        <div>Logout</div>
-                    </div>
-                </div>
-            </a>
-        </li>
-        <li>
             <a href="{{route("users")}}" class="menu-link text-decoration-none text-black
             {{ Request::is('user*') ? 'bg-success text-white' : '' }}">
                 <div class="s-logo px-3">
                     <img src="/theme/7.svg" alt="">
                     <div class="s-title">
                         <div>Users</div>
+                    </div>
+                </div>
+            </a>
+        </li>
+        <li>
+            <a href="{{route("logout")}}" class="menu-link text-decoration-none text-black
+            {{ Request::is('logout*') ? 'bg-success text-white' : '' }} ">
+                <div class="s-logo px-3">
+                    <img src="/theme/12.svg" alt="">
+                    <div class="s-title">
+                        <div>Logout</div>
                     </div>
                 </div>
             </a>

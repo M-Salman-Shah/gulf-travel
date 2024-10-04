@@ -25,6 +25,6 @@ Thumbs.db
 /storage/*
 /public/uploads/*
 !/public/uploads/.gitkeep
-!/public/uploads/**/
+!/public/uploads/**/.gitkeep
 /bootstrap/cache/
 
