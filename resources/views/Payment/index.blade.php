@@ -9,9 +9,11 @@
             </div>
             <div class=" card-body">
                 <div class="text-end">
-                    <button onclick="editPayment(0)" class="btn btn-primary my-3" style="margin: 5px">
+                    @can('payment.create')
+                    <button onclick="editPayment(0,'/create')" class="btn btn-primary my-3" style="margin: 5px">
                         Add New Payments
                     </button>
+                    @endcan
                 </div>
                 <table class="table table-hover table-bordered  ">
                     <thead>
@@ -77,11 +79,10 @@
             });
         }
 
-        const editPayment = (id) => {
-            console.log(id);
+        const editPayment = (id,action) => {
             $.ajax({
                 type: "GET",
-                url: "{{ url('/')}}/payment/" + id + "/edit",
+                url: "{{ url('/')}}/payment/" + id + action,
                 success: function (resp) {
                     $("#updatePaymentsModal .modal-content").html(resp);
                     $("#updatePaymentsModal").modal("show");

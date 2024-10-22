@@ -37,6 +37,12 @@
                         <th>Company</th>
                         <td>{{$client->company->name}}</td>
                     </tr>
+                    <tr>
+                        <th>Visa Expiry Date</th>
+                        <td>{{$client->visa_expiry_date}}</td>
+                        <th></th>
+                        <td></td>
+                    </tr>
                 </table>
                 <div class="card-header">
                     <h5>Documents Details</h5>

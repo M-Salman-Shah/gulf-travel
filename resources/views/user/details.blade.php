@@ -58,7 +58,7 @@
         const getListing = () => {
             $.ajax({
                 type: "GET",
-                url: "{{ route('userListing') }}",
+                url: "{{ route('user.listing') }}",
                 data: {},
                 success: function (resp) {
                     $("#listing").html(resp);

@@ -75,8 +75,12 @@
                             <td>
                                 <a href="{{route("previewInvoice",["invoice_id"=>$invoice->id])}}" class="btn btn-info btn-sm p-1 m-1" target="_blank">View</a>
                                 <a href="{{route("downloadInvoice",["invoice_id"=>$invoice->id])}}"  class="btn btn-info btn-sm p-1  m-1">Download </a>
+                                @can("invoice.edit")
                                 <button onclick="editInvoice({{$invoice->id}})" class="btn btn-primary btn-sm p-1  m-1">Edit</button>
+                                @endcan
+                                @can("invoice.delete")
                                 <button onclick="deleteInvoice({{$invoice->id}})" class="btn btn-danger btn-sm p-1 m-1">Delete</button>
+                                @endcan
                                 <a href="{{route("payments",["invoice_id"=>$invoice->id])}}"  class="btn btn-info btn-sm p-1  m-1">Payments</a>
                             </td>
                         </tr>

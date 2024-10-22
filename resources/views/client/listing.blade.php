@@ -30,12 +30,16 @@
             {{$client->email}} <br>
 
             <b>Phone: </b>
-            {{$client->phone}}
+            {{$client->phone}} <br>
+
+            <b>Visa Expiry Date: </b>
+            {{$client->visa_expiry_date}}
         </td>
 
         <td>
-            <a href="{{route("createInvoice",["client_id"=>$client->id])}}" class="btn btn-primary btn-sm m-1 rounded-pill">Generate Invoice</a>
-
+            @can("invoice.create")
+            <a href="{{route("invoice.create",["client_id"=>$client->id])}}" class="btn btn-primary btn-sm m-1 rounded-pill">Generate Invoice</a>
+            @endcan
             <button onclick="editClient({{$client->id}})" class="btn btn-primary btn-sm m-1 rounded-pill">Edit</button>
 
             <a href="{{route("clientDetails",["id"=>$client->id])}}" class="btn btn-info btn-sm m-1 rounded-pill">Details</a>

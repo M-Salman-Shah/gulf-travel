@@ -14,7 +14,7 @@ class InvoiceController extends Controller
 {
     public function index()
     {
-        $invoices = Invoice::with(["client", "travelAgency", "payments.paymentMode"])->get();
+        $invoices = Invoice::with(["client", "travelAgency", "payments.paymentMode"])->orderByDesc('id')->get();
         $prefix = Invoice::PREFIX;
         return view("invoice.index", compact('invoices','prefix'));
     }
