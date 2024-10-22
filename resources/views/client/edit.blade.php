@@ -96,6 +96,12 @@
                     <input type="number" step="0.01" name="paid" class="form-control" value="{{$client->paid??''}}" required>
                 </div>
             </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label for="visa_expiry_date">Visa Expiry Date</label>
+                    <input type="date" name="visa_expiry_date" class="form-control" value="{{$client->visa_expiry_date??''}}" id="visa_expiry_date">
+                </div>
+            </div>
         </div>
     </div>
     <div class="modal-footer">

@@ -54,6 +54,7 @@
                 </div>
             </a>
         </li>
+        @can("invoices")
         <li>
             <a href="{{route("invoices")}}" class="menu-link text-decoration-none text-black
             {{ Request::is('invoice*') ? 'bg-success text-white' : '' }}">
@@ -65,6 +66,7 @@
                 </div>
             </a>
         </li>
+        @endcan
         <li>
             <a href="{{route("company")}}" class="menu-link text-decoration-none text-black
             {{ Request::is('company*') ? 'bg-success text-white' : '' }}">
@@ -109,6 +111,7 @@
                 </div>
             </a>
         </li>
+        @can("users")
         <li>
             <a href="{{route("users")}}" class="menu-link text-decoration-none text-black
             {{ Request::is('user*') ? 'bg-success text-white' : '' }}">
@@ -120,6 +123,7 @@
                 </div>
             </a>
         </li>
+        @endcan
         <li>
             <a href="{{route("logout")}}" class="menu-link text-decoration-none text-black
             {{ Request::is('logout*') ? 'bg-success text-white' : '' }} ">
@@ -131,8 +135,9 @@
                 </div>
             </a>
         </li>
+        @can("permissions.index")
         <li>
-            <a href="/permissions" class="menu-link text-decoration-none  text-black d-none
+            <a href="/permissions" class="menu-link text-decoration-none  text-black
             {{ Request::is('permissions*') ? 'bg-success text-white' : '' }}">
                 <div class="s-logo px-3">
                     <img src="/theme/3.svg" alt="">
@@ -142,8 +147,10 @@
                 </div>
             </a>
         </li>
+        @endcan
+        @can("roles.index")
         <li>
-            <a href="/roles" class="menu-link text-decoration-none text-black d-none
+            <a href="/roles" class="menu-link text-decoration-none text-black
             {{ Request::is('roles*') ? 'bg-success text-white' : '' }}">
                 <div class="s-logo px-3">
                     <img src="/theme/4.svg" alt="">
@@ -153,5 +160,6 @@
                 </div>
             </a>
         </li>
+        @endcan
     </ul>
 </div>

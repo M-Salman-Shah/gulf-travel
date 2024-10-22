@@ -30,18 +30,19 @@ class ClientController extends Controller
     {
         $client = Client::find($id);
         $documents = [
-            ["title" => "ID Card", "column" => "id_card_file", "file" => $client->id_card_file, "path" => "id-card"],
-            ["title" => "Photo", "column" => "image", "file" => $client->image, "path" => "images"],
-            ["title" => "Tour Visa", "column" => "tour_visa", "file" => $client->tour_visa, "path" => "tour-visa"],
+            ["title" => "ID Card", "column" => "id_card_file", "file" => $client->id_card_file, "path" => "id_card_file"],
+            ["title" => "Photo", "column" => "image", "file" => $client->image, "path" => "image"],
+            ["title" => "Tour Visa", "column" => "tour_visa", "file" => $client->tour_visa, "path" => "tour_visa"],
             ["title" => "Passport", "column" => "passport_file", "file" => $client->passport_file, "path" => "passport_file"],
-            ["title" => "Resident Visa", "column" => "resident_visa", "file" => $client->resident_visa, "path" => "resident-visa"],
+            ["title" => "Resident Visa", "column" => "resident_visa", "file" => $client->resident_visa, "path" => "resident_visa"],
             ["title" => "MD", "column" => "md", "file" => $client->md, "path" => "md"],
             ["title" => "ST", "column" => "st", "file" => $client->st, "path" => "st"],
-            ["title" => "Labour Card", "column" => "labour_card", "file" => $client->labour_card, "path" => "labour-card"],
+            ["title" => "Labour Card", "column" => "labour_card", "file" => $client->labour_card, "path" => "labour_card"],
             ["title" => "Medical ID", "column" => "medical_id", "file" =>$client->medical_id, "path" => "medical_id"],
             ["title" => "Emirates ID", "column" => "emirates_id", "file" =>$client->emirates_id, "path" => "emirates_id"],
             ["title" => "Degree", "column" => "degree", "file" =>$client->degree, "path" => "degree"],
             ["title" => "Visa Stamping", "column" => "visa_stamping", "file" =>$client->visa_stamping, "path" => "visa_stamping"],
+            ["title" => "Visa Change Status", "column" => "visa_change_status", "file" =>$client->visa_change_status, "path" => "visa_change_status"],
         ];
         return view('client.details', ["id" => $id, 'client' => $client, "documents" => $documents]);
     }
@@ -64,6 +65,7 @@ class ClientController extends Controller
         $client->nationality = $request->nationality;
         $client->total_payment = $request->total_payment;
         $client->paid = $request->paid;
+        $client->visa_expiry_date = $request->visa_expiry_date;
         $client->save();
 
         $message = $id ? 'Client updated successfully!' : 'Client added successfully!';

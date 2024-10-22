@@ -82,27 +82,13 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/xyzs', [XyzController::class, 'test2']);
 
-    Route::resource('roles', RolesController::class);
-    Route::resource('permissions', PermissionsController::class);
-
     Route::get('/', [HomeController::class, 'index'])->name("home");
 
-    Route::get('/payment', [PaymentController::class, 'index'])->name("payments");
-    Route::get('/payment/listing', [PaymentController::class, 'listing'])->name("paymentListing");
-    Route::get('/payment/{id}/edit', [PaymentController::class, 'edit']);
-    Route::post('/payment/{id}/update', [PaymentController::class, 'update']);
-    Route::delete('/payment/{id}/delete', [PaymentController::class, 'destroy']);
-
-    Route::get("/invoice", [InvoiceController::class, 'index'])->name("invoices");
-    Route::get("/invoice/{client_id}/create-invoice", [InvoiceController::class, 'create'])->name("createInvoice");
-    Route::delete("/invoice/{id}/delete", [InvoiceController::class, 'delete']);
-    Route::get("/invoice/{id}/edit", [InvoiceController::class, 'edit']);
-    Route::get("/invoice/{invoice_id}/update", [InvoiceController::class, 'update'])->name("updateInvoice");
-
-    Route::post("/invoice/{client_id}/create-invoice", [InvoiceController::class, 'store'])->name("storeInvoice");
     Route::get("/invoice/{invoice_id}/preview", [InvoiceController::class, 'preview'])->name("previewInvoice");
     Route::get("/invoice/{invoice_id}/download", [InvoiceController::class, 'download'])->name("downloadInvoice");
 
+    Route::get('/payment', [PaymentController::class, 'index'])->name("payments");
+    Route::get('/payment/listing', [PaymentController::class, 'listing'])->name("paymentListing");
 
     Route::get('/partner', [PartnerController::class, 'index'])->name("partner");
     Route::get('/partner/create', [PartnerController::class, 'create']);
@@ -139,13 +125,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/client/{id}/delete', [ClientController::class, 'destroy']);
 
 
-    Route::get('/user', [UserController::class, 'index'])->name("users");
-    Route::get('/user/listing', [UserController::class, 'userListing'])->name('userListing');
-    Route::get('/user/{id}/details', [UserController::class, 'details'])->name("userDetails");
-    Route::get('/user/{id}/edit', [UserController::class, 'edit']);
-    Route::post('/user/{id}/update', [UserController::class, 'update']);
-    Route::delete('/user/{id}/delete', [UserController::class, 'destroy']);
-
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -154,18 +133,31 @@ Route::middleware('auth')->group(function () {
 });
 
 
+Route::group(['middleware' => ['auth','permission']], function () {
+
+    Route::get("/invoice", [InvoiceController::class, 'index'])->name("invoices");
+    Route::get("/invoice/{client_id}/create-invoice", [InvoiceController::class, 'create'])->name("invoice.create");
+    Route::post("/invoice/{client_id}/create-invoice", [InvoiceController::class, 'store'])->name("invoice.store");
+    Route::get("/invoice/{id}/edit", [InvoiceController::class, 'edit'])->name("invoice.edit");
+    Route::get("/invoice/{invoice_id}/update", [InvoiceController::class, 'update'])->name("invoice.update");
+    Route::delete("/invoice/{id}/delete", [InvoiceController::class, 'delete'])->name("invoice.delete");
+
+    Route::get('/payment/{id}/create', [PaymentController::class, 'edit'])->name("payment.create");
+    Route::get('/payment/{id}/edit', [PaymentController::class, 'edit'])->name("payment.edit");
+    Route::post('/payment/{id}/update', [PaymentController::class, 'update'])->name("payment.update");
+    Route::delete('/payment/{id}/delete', [PaymentController::class, 'destroy'])->name("payment.destroy");
+
+    Route::get('/user', [UserController::class, 'index'])->name("users");
+    Route::get('/user/listing', [UserController::class, 'userListing'])->name('user.listing');
+    Route::get('/user/{id}/details', [UserController::class, 'details'])->name("user.details");
+    Route::get('/user/{id}/edit', [UserController::class, 'edit'])->name("user.edit");
+    Route::post('/user/{id}/update', [UserController::class, 'update'])->name("user.update");
+    Route::delete('/user/{id}/delete', [UserController::class, 'destroy'])->name("user.destroy");
+
+    Route::resource('roles', RolesController::class);
+    Route::resource('permissions', PermissionsController::class);
+
+});
 
 
 
-
-//Route::get("/abc",[HomeController::class,'abc']);
-//Route::get("/java",[HomeController::class,'java']);
-//Route::get("/content" , function () {
-//    return view("content");
-//});
-
-
-//
-//Route::get('/dashboard', function () {
-//    return view('dashboard');
-//})->middleware(['auth', 'verified'])->name('dashboard');

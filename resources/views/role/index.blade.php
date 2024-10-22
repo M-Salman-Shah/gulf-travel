@@ -70,7 +70,7 @@
         const getListing = () => {
             $.ajax({
                 type: "GET",
-                url: "{{ route('roleListing') }}",
+                url: "{{ route('roles.index') }}",
                 data: {},
                 success: function (resp) {
                     $("#listing").html(resp);

@@ -1,7 +1,7 @@
 @extends('layouts.web-master')
 @section('title','Client Invoice')
 @section('content')
-    <form action="{{route("storeInvoice",["client_id"=>$client->id])}}" onsubmit="" id="createInvoice" method="POST">
+    <form action="{{route("invoice.store",["client_id"=>$client->id])}}" onsubmit="" id="createInvoice" method="POST">
         <div class="modal-header">
             <h5 class="modal-title" id="exampleModalLongTitle">Generate Invoice</h5>
         </div>

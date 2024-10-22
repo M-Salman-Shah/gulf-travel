@@ -1,4 +1,4 @@
-    <form action="{{route("updateInvoice",["invoice_id"=>$invoice->id])}}" id="createInvoice" method="GET">
+    <form action="{{route("invoice.update",["invoice_id"=>$invoice->id])}}" id="createInvoice" method="GET">
         <div class="modal-header">
             <h5 class="modal-title" id="exampleModalLongTitle">Generate Invoice</h5>
         </div>
