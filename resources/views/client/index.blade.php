@@ -12,6 +12,28 @@
                         Add New Client
                     </button>
                 </div>
+                <div class="d-flex justify-content-start align-items-center mb-3">
+                    <form action="{{ route('clientSearch') }}" id="searchForm" class="d-flex align-items-center">
+
+                        <div class="me-3">
+                            <label for="client_name" class="form-label">Name:</label>
+                            <input type="text" name="client_name" id="client_name" placeholder="Client Name"
+                                   class="form-control">
+                        </div>
+
+                        <div class="me-3">
+                            <label for="father_name" class="form-label">Father Name:</label>
+                            <input type="text" name="father_name" id="father_name" placeholder="Father Name"
+                                   class="form-control">
+                        </div>
+
+                        <div>
+                            <button type="submit" class="btn btn-primary mt-4">
+                                Search
+                            </button>
+                        </div>
+                    </form>
+                </div>
                 <table class="table table-hover table-bordered  ">
                     <thead>
                     <tr>
@@ -25,12 +47,63 @@
                     </tr>
                     </thead>
                     <tbody id="listing">
+                    @foreach ($clients as $client)
+                        <tr>
+                            <td>{{$loop->index+1}}</td>
 
+                            {{--        Client --}}
+                            <td>
+                                <b>Name: </b>
+                                {{$client->name}} <br>
+
+                                <b>F Name: </b>
+                                {{$client->father_name}} <br>
+
+                                <b>Gender: </b>
+                                {{$client->gender}} <br>
+
+                                <b>D.O.B: </b>
+                                {{$client->dob}}
+                            </td>
+
+
+                            {{--        Details --}}
+                            <td>
+                                <b>Passport: </b>
+                                {{$client->passport}} <br>
+
+                                <b>Company: </b>
+                                {{$client->company?->name}} <br>
+
+                                <b>Email: </b>
+                                {{$client->email}} <br>
+
+                                <b>Phone: </b>
+                                {{$client->phone}} <br>
+
+                                <b>Visa Expiry Date: </b>
+                                {{$client->visa_expiry_date}}
+                            </td>
+
+                            <td>
+                                @can("invoice.create")
+                                    <a href="{{route("invoice.create",["client_id"=>$client->id])}}" class="btn btn-primary btn-sm m-1 rounded-pill">Generate Invoice</a>
+                                @endcan
+                                <button onclick="editClient({{$client->id}})" class="btn btn-primary btn-sm m-1 rounded-pill">Edit</button>
+
+                                <a href="{{route("clientDetails",["id"=>$client->id])}}" class="btn btn-info btn-sm m-1 rounded-pill">Details</a>
+
+                                <button onclick="deleteClient({{$client->id}})" class="btn btn-danger btn-sm rounded-pill">Delete</button>
+                            </td>
+                        </tr>
+                    @endforeach
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
+    <!-- Pagination links -->
+    {{ $clients->links() }}
     <!-- Modal -->
     <div class="modal fade" id="updateClientModal" tabindex="-1" role="dialog"
          aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
@@ -75,6 +148,19 @@
                 },
             });
         }
+        const clientSearch = () => {
+            $.ajax({
+                type: "GET",
+                url: "{{ route('clientSearch') }}",
+                data: {
+                    client_name: $("#client_name").val(),
+                    father_name: $("#father_name").val()
+                },
+                success: function (resp) {
+                    $("#listing").html(resp);
+                }
+            });
+        };
 
         const editClient = (id) => {
             console.log(id);
@@ -126,9 +212,9 @@
             });
         }
 
-
-        $(document).ready(function () {
-            getListing();
-        })
+        //
+        // $(document).ready(function () {
+        //     getListing();
+        // })
     </script>
 @endsection

@@ -48,3 +48,6 @@
         </td>
     </tr>
 @endforeach
+@php
+   echo $clients->links()
+ @endphp

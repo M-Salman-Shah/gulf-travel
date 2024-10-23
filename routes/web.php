@@ -118,6 +118,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/client', [ClientController::class, 'index'])->name("clients");
     Route::get('/client/listing', [ClientController::class, 'clientListing'])->name('clientListing');
+    Route::get('/client/search', [ClientController::class, 'search'])->name('clientSearch');
     Route::get('/client/{id}/details', [ClientController::class, 'details'])->name("clientDetails");
     Route::get('/client/{id}/edit', [ClientController::class, 'edit']);
     Route::post('/client/{id}/update', [ClientController::class, 'update']);
@@ -136,6 +137,7 @@ Route::middleware('auth')->group(function () {
 Route::group(['middleware' => ['auth','permission']], function () {
 
     Route::get("/invoice", [InvoiceController::class, 'index'])->name("invoices");
+    Route::get("/invoice/search", [InvoiceController::class, 'search'])->name("searchInvoices");
     Route::get("/invoice/{client_id}/create-invoice", [InvoiceController::class, 'create'])->name("invoice.create");
     Route::post("/invoice/{client_id}/create-invoice", [InvoiceController::class, 'store'])->name("invoice.store");
     Route::get("/invoice/{id}/edit", [InvoiceController::class, 'edit'])->name("invoice.edit");
