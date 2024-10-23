@@ -10,13 +10,28 @@ class ClientController extends Controller
 {
     public function index()
     {
-        return view('client.index');
+        $clients = Client::with("company")->paginate(2);
+        return view('client.index',['clients' => $clients]);
     }
 
-    public function clientListing()
+//    public function clientListing()
+//    {
+//        $clients = Client::with("company")->paginate(2);
+//        return view('client.listing', ['clients' => $clients]);
+//    }
+    public function search(Request $request)
     {
-        $clients = Client::with("company")->get();
-        return view('client.listing', ['clients' => $clients]);
+        $query = Client::query();
+
+        if ($request->filled('client_name')) {
+            $query->where('name', 'like', '%' . $request->input('client_name') . '%');
+        }
+        if ($request->filled('father_name')) {
+            $query->where('father_name', 'like', '%' . $request->input('father_name') . '%');
+        }
+
+        $clients = $query->with("company")->paginate(2);
+        return view('client.index', ['clients' => $clients]);
     }
 
     public function edit($id)

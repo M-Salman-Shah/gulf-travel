@@ -8,13 +8,53 @@ use App\Models\Payment;
 use App\Models\PaymentMode;
 use App\Models\TravelAgency;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
+use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 
 class InvoiceController extends Controller
 {
     public function index()
     {
-        $invoices = Invoice::with(["client", "travelAgency", "payments.paymentMode"])->orderByDesc('id')->get();
+        $invoices = Invoice::with(["client", "travelAgency", "payments.paymentMode"])->orderByDesc('id')->paginate(2);
+        $prefix = Invoice::PREFIX;
+        return view("invoice.index", compact('invoices','prefix'));
+    }
+
+    /**
+     * Function search
+     *
+     * @param Request $request
+     *
+     * @return View|Application|Factory|\Illuminate\Contracts\Foundation\Application
+     */
+    public function search(Request $request): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\Foundation\Application
+    {
+        $query = Invoice::query();
+
+        if ($request->filled('client_name')) {
+            $query->whereHas('client', function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->input('client_name') . '%');
+            });
+        }
+
+        if ($request->filled('father_name')) {
+            $query->whereHas('client', function ($q) use ($request) {
+                $q->where('father_name', 'like', '%' . $request->input('father_name') . '%');
+            });
+        }
+
+        if ($request->filled('afterDate')) {
+            $query->where('invoice_date', '>',  $request->input('afterDate'));
+        }
+        if ($request->filled('beforeDate')) {
+            $query->where('invoice_date', '<',  $request->input('beforeDate'));
+        }
+
+
+        $invoices = $query->with(["client", "travelAgency", "payments.paymentMode"]) ->paginate(20);
+
         $prefix = Invoice::PREFIX;
         return view("invoice.index", compact('invoices','prefix'));
     }
