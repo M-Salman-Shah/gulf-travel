@@ -6,37 +6,89 @@
             <div class="card-header">
                 <h5>Invoices</h5>
             </div>
+            <div class="d-flex justify-content-start align-items-center mb-3">
+                <form id="searchForm" class="d-flex align-items-center" action="{{ route("searchInvoices") }}">
+
+                    <div class="me-3">
+                        <label for="client_name" class="form-label">Name:</label>
+                        <input type="text" name="client_name" id="client_name" placeholder="Client Name"
+                               class="form-control">
+                    </div>
+
+                    <div class="me-3">
+                        <label for="father_name" class="form-label">Father Name:</label>
+                        <input type="text" name="father_name" id="father_name" placeholder="Father Name"
+                               class="form-control">
+                    </div>
+
+                    <div class="me-3">
+                        <label for="afterDate" class="form-label">After Date:</label>
+                        <input type="date" name="afterDate" id="afterDate" placeholder="Select Date" class="form-control">
+                    </div>
+
+                    <div class="me-3">
+                        <label for="beforeDate" class="form-label">Before Date:</label>
+                        <input type="date" name="beforeDate" id="beforeDate" placeholder="Select Date" class="form-control">
+                    </div>
+                    <div class="me-3">
+                        <input type="text" name="datetimes" id="reportrange" style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%" />
+
+                    </div>
+
+{{--                    <div id="reportrange" style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">--}}
+{{--                        <i class="fa fa-calendar"></i>&nbsp;--}}
+{{--                        <span></span> <i class="fa fa-caret-down"></i>--}}
+{{--                    </div>--}}
+
+                    <div>
+                        <button type="submit" class="btn btn-primary mt-4">
+                            Search
+                        </button>
+                    </div>
+                </form>
+            </div>
             <div class=" card-body">
                 <table class="table table-hover table-bordered  ">
                     <thead>
                     <tr>
                         <th rowspan="2" class="align-content-center">
-                            Invoice #</th>
+                            Invoice #
+                        </th>
                         <th rowspan="2" class="align-content-center">
-                            Clint Name</th>
+                            Clint Name
+                        </th>
                         <th rowspan="2" class="align-content-center">
-                            Passport</th>
+                            Passport
+                        </th>
                         <th rowspan="2" class="align-content-center">
-                            Travel Agency</th>
+                            Travel Agency
+                        </th>
                         <th rowspan="2" class="align-content-center">
-                            total Payment</th>
+                            total Payment
+                        </th>
                         <th colspan="4" style="text-align: center">
                             Payments
                         </th>
                         <th rowspan="2" class="align-content-center">
-                            Due Payment</th>
+                            Due Payment
+                        </th>
                         <th rowspan="2" class="align-content-center">
-                            Invoice Date</th>
+                            Invoice Date
+                        </th>
                         <th rowspan="2" class="align-content-center">
-                            Action</th>
+                            Action
+                        </th>
                     </tr>
                     <tr>
                         <th class="align-content-center">
-                            Method</th>
+                            Method
+                        </th>
                         <th class="align-content-center">
-                            Paid</th>
+                            Paid
+                        </th>
                         <th class="align-content-center" colspan="2">
-                            TID:</th>
+                            TID:
+                        </th>
                     </tr>
                     </thead>
                     <tbody id="listing">
@@ -53,19 +105,19 @@
                                 <table class="table table-hover table-bordered">
                                     <tbody>
                                         <?php $totalAmount = 0 ?>
-                                        @foreach($invoice->payments as $payment)
-                                                <?php $totalAmount += $payment->amount ?>
-                                            <tr>
-                                                <td style="width: 33%">{{ $payment->paymentMode->mode }}</td>
-                                                <td style="width: 33%">{{ $payment->amount }}</td>
-                                                <td style="width: 34%" colspan="2">{{ $payment->transaction_id }}</td>
-                                            </tr>
-                                        @endforeach
+                                    @foreach($invoice->payments as $payment)
+                                            <?php $totalAmount += $payment->amount ?>
                                         <tr>
-                                            <th>Total</th>
-                                            <td>{{ $totalAmount }}</td>
-                                            <td></td>
+                                            <td style="width: 33%">{{ $payment->paymentMode->mode }}</td>
+                                            <td style="width: 33%">{{ $payment->amount }}</td>
+                                            <td style="width: 34%" colspan="2">{{ $payment->transaction_id }}</td>
                                         </tr>
+                                    @endforeach
+                                    <tr>
+                                        <th>Total</th>
+                                        <td>{{ $totalAmount }}</td>
+                                        <td></td>
+                                    </tr>
                                     </tbody>
                                 </table>
                             </td>
@@ -73,15 +125,22 @@
                             <td>{{$invoice->invoice_date}}</td>
 
                             <td>
-                                <a href="{{route("previewInvoice",["invoice_id"=>$invoice->id])}}" class="btn btn-info btn-sm p-1 m-1" target="_blank">View</a>
-                                <a href="{{route("downloadInvoice",["invoice_id"=>$invoice->id])}}"  class="btn btn-info btn-sm p-1  m-1">Download </a>
+                                <a href="{{route("previewInvoice",["invoice_id"=>$invoice->id])}}"
+                                   class="btn btn-info btn-sm p-1 m-1" target="_blank">View</a>
+                                <a href="{{route("downloadInvoice",["invoice_id"=>$invoice->id])}}"
+                                   class="btn btn-info btn-sm p-1  m-1">Download </a>
                                 @can("invoice.edit")
-                                <button onclick="editInvoice({{$invoice->id}})" class="btn btn-primary btn-sm p-1  m-1">Edit</button>
+                                    <button onclick="editInvoice({{$invoice->id}})"
+                                            class="btn btn-primary btn-sm p-1  m-1">Edit
+                                    </button>
                                 @endcan
                                 @can("invoice.delete")
-                                <button onclick="deleteInvoice({{$invoice->id}})" class="btn btn-danger btn-sm p-1 m-1">Delete</button>
+                                    <button onclick="deleteInvoice({{$invoice->id}})"
+                                            class="btn btn-danger btn-sm p-1 m-1">Delete
+                                    </button>
                                 @endcan
-                                <a href="{{route("payments",["invoice_id"=>$invoice->id])}}"  class="btn btn-info btn-sm p-1  m-1">Payments</a>
+                                <a href="{{route("payments",["invoice_id"=>$invoice->id])}}"
+                                   class="btn btn-info btn-sm p-1  m-1">Payments</a>
                             </td>
                         </tr>
                             <?php $totalAmountPaid += $totalAmount ?>
@@ -96,6 +155,8 @@
                     </tr>
                     </tbody>
                 </table>
+                <!-- Pagination links -->
+                {{ $invoices->links() }}
             </div>
         </div>
     </div>
@@ -120,7 +181,9 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger" onclick="confirmDeletePartner(this.value)" value="" id="confirmDeleteBtn">Delete</button>
+                    <button type="button" class="btn btn-danger" onclick="confirmDeletePartner(this.value)" value=""
+                            id="confirmDeleteBtn">Delete
+                    </button>
                 </div>
             </div>
         </div>
@@ -128,7 +191,34 @@
 
 @endsection
 @section('scripts')
+
     <script>
+        $(function () {
+
+            var start = moment().subtract(29, 'days');
+            var end = moment();
+
+            function cb(start, end) {
+                $('#reportrange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+            }
+
+            $('#reportrange').daterangepicker({
+                startDate: start,
+                endDate: end,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            }, cb);
+
+            cb(start, end);
+
+        });
+
         const editInvoice = (id) => {
             $.ajax({
                 type: "GET",
