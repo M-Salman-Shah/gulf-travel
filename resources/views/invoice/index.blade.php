@@ -6,7 +6,7 @@
             <div class="card-header">
                 <h5>Invoices</h5>
             </div>
-            <div class="d-flex justify-content-start align-items-center mb-3">
+            <div class="d-flex justify-content-start align-items-center m-3">
                 <form id="searchForm" class="d-flex align-items-center" action="{{ route("searchInvoices") }}">
 
                     <div class="me-3">
@@ -21,24 +21,17 @@
                                class="form-control">
                     </div>
 
-                    <div class="me-3">
-                        <label for="afterDate" class="form-label">After Date:</label>
-                        <input type="date" name="afterDate" id="afterDate" placeholder="Select Date" class="form-control">
+                    <div class="me-3 col-md-5">
+                        <label for="reportrange" class="form-label">Date Range:</label>
+                        <div id="reportrange"
+                             style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">
+
+                            <i class="fa fa-calendar"></i>&nbsp;
+                            <span></span> <i class="fa fa-caret-down"></i>
+                        </div>
                     </div>
 
-                    <div class="me-3">
-                        <label for="beforeDate" class="form-label">Before Date:</label>
-                        <input type="date" name="beforeDate" id="beforeDate" placeholder="Select Date" class="form-control">
-                    </div>
-                    <div class="me-3">
-                        <input type="text" name="datetimes" id="reportrange" style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%" />
-
-                    </div>
-
-{{--                    <div id="reportrange" style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">--}}
-{{--                        <i class="fa fa-calendar"></i>&nbsp;--}}
-{{--                        <span></span> <i class="fa fa-caret-down"></i>--}}
-{{--                    </div>--}}
+                    <input type="hidden" id="dateRange" name="dateRange" value="">
 
                     <div>
                         <button type="submit" class="btn btn-primary mt-4">
@@ -200,6 +193,7 @@
 
             function cb(start, end) {
                 $('#reportrange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+                $('#dateRange').val(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
             }
 
             $('#reportrange').daterangepicker({
