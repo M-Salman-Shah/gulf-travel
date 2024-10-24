@@ -15,17 +15,24 @@
                 <div class="d-flex justify-content-start align-items-center mb-3">
                     <form action="{{ route('clientSearch') }}" id="searchForm" class="d-flex align-items-center">
 
-                        <div class="me-3">
+                        <div class="me-3 col-md-3">
                             <label for="client_name" class="form-label">Name:</label>
                             <input type="text" name="client_name" id="client_name" placeholder="Client Name"
                                    class="form-control">
                         </div>
 
-                        <div class="me-3">
-                            <label for="father_name" class="form-label">Father Name:</label>
-                            <input type="text" name="father_name" id="father_name" placeholder="Father Name"
-                                   class="form-control">
+
+                        <div class="me-3 col-md-6">
+                            <label for="reportrange" class="form-label">Date Range(Created ddate) :</label>
+                            <div id="reportrange"
+                                 style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">
+
+                                <i class="fa fa-calendar"></i>&nbsp;
+                                <span></span> <i class="fa fa-caret-down"></i>
+                            </div>
                         </div>
+
+                        <input type="hidden" id="dateRange" name="dateRange" value="">
 
                         <div>
                             <button type="submit" class="btn btn-primary mt-4">
@@ -137,6 +144,32 @@
 
 @section('scripts')
     <script>
+        $(function () {
+
+            var start = moment().subtract(29, 'days');
+            var end = moment();
+
+            function cb(start, end) {
+                $('#reportrange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+                $('#dateRange').val(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+            }
+
+            $('#reportrange').daterangepicker({
+                startDate: start,
+                endDate: end,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            }, cb);
+
+            cb(start, end);
+
+        });
 
         const getListing = () => {
             $.ajax({
