@@ -8,6 +8,7 @@ use App\Models\Payment;
 use App\Models\PaymentMode;
 use App\Models\TravelAgency;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Application;
@@ -17,9 +18,9 @@ class InvoiceController extends Controller
 {
     public function index()
     {
-        $invoices = Invoice::with(["client", "travelAgency", "payments.paymentMode"])->orderByDesc('id')->paginate(2);
+        $invoices = Invoice::with(["client", "travelAgency", "payments.paymentMode"])->orderByDesc('id')->paginate(20);
         $prefix = Invoice::PREFIX;
-        return view("invoice.index", compact('invoices','prefix'));
+        return view("invoice.index", compact('invoices', 'prefix'));
     }
 
     /**
@@ -27,9 +28,9 @@ class InvoiceController extends Controller
      *
      * @param Request $request
      *
-     * @return View|Application|Factory|\Illuminate\Contracts\Foundation\Application
+     * @return View
      */
-    public function search(Request $request): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\Foundation\Application
+    public function search(Request $request): View
     {
         $query = Invoice::query();
 
@@ -39,24 +40,30 @@ class InvoiceController extends Controller
             });
         }
 
-        if ($request->filled('father_name')) {
-            $query->whereHas('client', function ($q) use ($request) {
-                $q->where('father_name', 'like', '%' . $request->input('father_name') . '%');
-            });
+        if ($request->filled('invoiceDate')) {
+            $dateRange = $request->input('invoiceDate');
+            $dates = explode(' - ', $dateRange);
+            $startDate = Carbon::parse(trim($dates[0]));
+            $endDate = Carbon::parse(trim($dates[1]));
+            $start_date = $startDate->format('Y-m-d');
+            $end_date = $endDate->format('Y-m-d');
+            $query->whereBetween('invoice_date', [$start_date, $end_date]);
         }
 
-        if ($request->filled('afterDate')) {
-            $query->where('invoice_date', '>',  $request->input('afterDate'));
-        }
-        if ($request->filled('beforeDate')) {
-            $query->where('invoice_date', '<',  $request->input('beforeDate'));
+        if ($request->filled('createdDate')) {
+            $dateRange = $request->input('createdDate');
+            $dates = explode(' - ', $dateRange);
+            $startDate = Carbon::parse(trim($dates[0]));
+            $endDate = Carbon::parse(trim($dates[1]));
+            $start_date = $startDate->format('Y-m-d');
+            $end_date = $endDate->format('Y-m-d');
+            $query->whereBetween('created_at', [$start_date, $end_date]);
         }
 
-
-        $invoices = $query->with(["client", "travelAgency", "payments.paymentMode"]) ->paginate(20);
+        $invoices = $query->with(["client", "travelAgency", "payments.paymentMode"])->paginate(20);
 
         $prefix = Invoice::PREFIX;
-        return view("invoice.index", compact('invoices','prefix'));
+        return view("invoice.index", compact('invoices', 'prefix'));
     }
 
     public function create($clint_id)
@@ -64,18 +71,20 @@ class InvoiceController extends Controller
         $travel_agencies = TravelAgency::all();
         $client = Client::find($clint_id);
         $paymentModes = PaymentMode::all();
-        return view("invoice.create", compact('travel_agencies', 'client','paymentModes'));
+        return view("invoice.create", compact('travel_agencies', 'client', 'paymentModes'));
     }
+
     public function edit($invoice_id)
     {
         $invoice = Invoice::find($invoice_id);
         $client = Client::find($invoice->client_id);
         $travel_agencies = TravelAgency::all();
         $previous_travel_agency = TravelAgency::find($invoice->travel_agency_id);
-        return view("invoice.edit", compact('travel_agencies','client','invoice','previous_travel_agency'));
+        return view("invoice.edit", compact('travel_agencies', 'client', 'invoice', 'previous_travel_agency'));
     }
 
-    public function update (Request $request , $invoice_id) {
+    public function update(Request $request, $invoice_id)
+    {
         $request->validate([
             'travel_agency_id' => 'required',
             'invoice_date' => 'required',
@@ -86,9 +95,9 @@ class InvoiceController extends Controller
         $invoice = Invoice::find($invoice_id);
 
         $invoice->travel_agency_id = $request->get("travel_agency_id");
-        $invoice->total_amount =    $request->get("total_amount");
-        $invoice->   invoice_date = $request->get("invoice_date");
-        $invoice->    created_by =  $userId ;
+        $invoice->total_amount = $request->get("total_amount");
+        $invoice->invoice_date = $request->get("invoice_date");
+        $invoice->created_by = $userId;
         $invoice->save();
 
         return redirect(url("/invoice"));
@@ -109,14 +118,14 @@ class InvoiceController extends Controller
             "travel_agency_id" => $request->get("travel_agency_id"),
             "total_amount" => $request->get("total_amount"),
             "invoice_date" => $request->get("invoice_date"),
-            "created_by" =>$userId,
+            "created_by" => $userId,
         ]);
         Payment::create([
             "invoice_id" => $invoice->id,
             "amount" => $request->get("paid_amount"),
             "payment_mode_id" => $request->get("payment_method"),
             "transaction_id" => $request->get("transaction_id"),
-            "created_by" =>$userId,
+            "created_by" => $userId,
         ]);
         return redirect(url("/invoice"));
     }
@@ -125,20 +134,21 @@ class InvoiceController extends Controller
     {
         $invoice = Invoice::with(["client", "travelAgency", "payments.paymentMode"])->find($invoice_id);
         $prefix = Invoice::PREFIX;
-        return view('invoice.download', compact('invoice','prefix'));
+        return view('invoice.download', compact('invoice', 'prefix'));
     }
 
     public function download($invoice_id)
     {
         $invoice = Invoice::with(["client", "travelAgency", "payments.paymentMode"])->find($invoice_id);
         $prefix = Invoice::PREFIX;
-        $pdf = PDF::loadView('invoice.download', ["invoice" => $invoice , 'prefix' =>$prefix]);
+        $pdf = PDF::loadView('invoice.download', ["invoice" => $invoice, 'prefix' => $prefix]);
         return $pdf->download("invoice-$invoice_id.pdf");
     }
-    public function delete ($invoice_id)
+
+    public function delete($invoice_id)
     {
         Invoice::destroy($invoice_id);
-        return json_encode(['status'=>true,'message' => 'Invoice deleted successfully!']);
+        return json_encode(['status' => true, 'message' => 'Invoice deleted successfully!']);
     }
 
 }

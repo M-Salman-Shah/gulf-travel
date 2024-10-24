@@ -6,39 +6,39 @@
             <div class="card-header">
                 <h5>Invoices</h5>
             </div>
-            <div class="d-flex justify-content-start align-items-center mb-3">
+            <div class="d-flex justify-content-start align-items-center m-3">
                 <form id="searchForm" class="d-flex align-items-center" action="{{ route("searchInvoices") }}">
 
-                    <div class="me-3">
+                    <div class="me-3 col-md-3">
                         <label for="client_name" class="form-label">Name:</label>
                         <input type="text" name="client_name" id="client_name" placeholder="Client Name"
                                class="form-control">
                     </div>
 
-                    <div class="me-3">
-                        <label for="father_name" class="form-label">Father Name:</label>
-                        <input type="text" name="father_name" id="father_name" placeholder="Father Name"
-                               class="form-control">
+                    <div class="me-3 col-md-4">
+                        <label for="invoiceDateRange" class="form-label invoice">Invoice Date(Range):</label>
+                        <div id="invoiceDateRange"
+                             style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">
+
+                            <i class="fa fa-calendar"></i>&nbsp;
+                            <span></span> <i class="fa fa-caret-down"></i>
+                        </div>
                     </div>
 
-                    <div class="me-3">
-                        <label for="afterDate" class="form-label">After Date:</label>
-                        <input type="date" name="afterDate" id="afterDate" placeholder="Select Date" class="form-control">
+                    <input type="hidden" id="invoiceDate" name="invoiceDate" value="">
+
+
+                    <div class="me-3 col-md-4">
+                        <label for="createdDateRange" class="form-label invoice">Created Date(Range):</label>
+                        <div id="createdDateRange"
+                             style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">
+
+                            <i class="fa fa-calendar"></i>&nbsp;
+                            <span></span> <i class="fa fa-caret-down"></i>
+                        </div>
                     </div>
 
-                    <div class="me-3">
-                        <label for="beforeDate" class="form-label">Before Date:</label>
-                        <input type="date" name="beforeDate" id="beforeDate" placeholder="Select Date" class="form-control">
-                    </div>
-                    <div class="me-3">
-                        <input type="text" name="datetimes" id="reportrange" style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%" />
-
-                    </div>
-
-{{--                    <div id="reportrange" style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">--}}
-{{--                        <i class="fa fa-calendar"></i>&nbsp;--}}
-{{--                        <span></span> <i class="fa fa-caret-down"></i>--}}
-{{--                    </div>--}}
+                    <input type="hidden" id="createdDate" name="createdDate" value="">
 
                     <div>
                         <button type="submit" class="btn btn-primary mt-4">
@@ -199,10 +199,38 @@
             var end = moment();
 
             function cb(start, end) {
-                $('#reportrange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+                $('#invoiceDateRange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+                $('#invoiceDate').val(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
             }
 
-            $('#reportrange').daterangepicker({
+            $('#invoiceDateRange').daterangepicker({
+                startDate: start,
+                endDate: end,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            }, cb);
+
+            cb(start, end);
+
+        });
+
+        $(function () {
+
+            var start = moment().subtract(29, 'days');
+            var end = moment();
+
+            function cb(start, end) {
+                $('#createdDateRange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+                $('#createdDate').val(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+            }
+
+            $('#createdDateRange').daterangepicker({
                 startDate: start,
                 endDate: end,
                 ranges: {
