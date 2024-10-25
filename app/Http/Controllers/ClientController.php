@@ -33,6 +33,16 @@ class ClientController extends Controller
             $query->whereBetween('created_at', [$start_date, $end_date]);
         }
 
+        if ($request->filled('dateRange')) {
+            $dateRange = $request->input('dateRange');
+            $dates = explode(' - ', $dateRange);
+            $startDate =Carbon::parse(trim($dates[0]));
+            $endDate = Carbon::parse(trim($dates[1]));
+            $start_date = $startDate->format('Y-m-d');
+            $end_date = $endDate->format('Y-m-d');
+            $query->whereBetween('created_at', [$start_date, $end_date]);
+        }
+
         $clients = $query->with("company")->paginate(20);
         return view('client.index', ['clients' => $clients]);
     }

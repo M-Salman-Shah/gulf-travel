@@ -39,15 +39,6 @@
                 <div class="main-logo">
                     {{'Current User: '. auth()->user()?->name }}
                 </div>
-
-{{--                <?php--}}
-{{--                    use App\Models\Xyz;--}}
-{{--                    function sideMenu()--}}
-{{--                    {--}}
-{{--                        $routes = Xyz::all();--}}
-{{--                        return view('layouts.partials.side-menu', compact('routes'));--}}
-{{--                    }--}}
-{{--                ?>--}}
                 @include('layouts.partials.side-menu')
 
             </div>

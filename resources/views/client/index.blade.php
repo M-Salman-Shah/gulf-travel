@@ -34,6 +34,19 @@
 
                         <input type="hidden" id="dateRange" name="dateRange" value="">
 
+
+                        <div class="me-3">
+                            <label for="reportrange" class="form-label">Date Range:</label>
+                            <div id="reportrange"
+                                 style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">
+
+                                <i class="fa fa-calendar"></i>&nbsp;
+                                <span></span> <i class="fa fa-caret-down"></i>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="dateRange" name="dateRange" value="">
+
                         <div>
                             <button type="submit" class="btn btn-primary mt-4">
                                 Search
