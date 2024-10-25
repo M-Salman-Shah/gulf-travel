@@ -22,8 +22,15 @@ class ClientController extends Controller
         if ($request->filled('client_name')) {
             $query->where('name', 'like', '%' . $request->input('client_name') . '%');
         }
-        if ($request->filled('father_name')) {
-            $query->where('father_name', 'like', '%' . $request->input('father_name') . '%');
+
+        if ($request->filled('dateRange')) {
+            $dateRange = $request->input('dateRange');
+            $dates = explode(' - ', $dateRange);
+            $startDate =Carbon::parse(trim($dates[0]));
+            $endDate = Carbon::parse(trim($dates[1]));
+            $start_date = $startDate->format('Y-m-d');
+            $end_date = $endDate->format('Y-m-d');
+            $query->whereBetween('created_at', [$start_date, $end_date]);
         }
 
         if ($request->filled('dateRange')) {

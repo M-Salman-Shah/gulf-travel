@@ -15,17 +15,24 @@
                 <div class="d-flex justify-content-start align-items-center mb-3">
                     <form action="{{ route('clientSearch') }}" id="searchForm" class="d-flex align-items-center">
 
-                        <div class="me-3">
+                        <div class="me-3 col-md-3">
                             <label for="client_name" class="form-label">Name:</label>
                             <input type="text" name="client_name" id="client_name" placeholder="Client Name"
                                    class="form-control">
                         </div>
 
-                        <div class="me-3">
-                            <label for="father_name" class="form-label">Father Name:</label>
-                            <input type="text" name="father_name" id="father_name" placeholder="Father Name"
-                                   class="form-control">
+
+                        <div class="me-3 col-md-6">
+                            <label for="reportrange" class="form-label">Date Range(Created ddate) :</label>
+                            <div id="reportrange"
+                                 style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">
+
+                                <i class="fa fa-calendar"></i>&nbsp;
+                                <span></span> <i class="fa fa-caret-down"></i>
+                            </div>
                         </div>
+
+                        <input type="hidden" id="dateRange" name="dateRange" value="">
 
 
                         <div class="me-3">

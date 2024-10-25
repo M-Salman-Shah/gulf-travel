@@ -8,6 +8,7 @@ use App\Models\Payment;
 use App\Models\PaymentMode;
 use App\Models\TravelAgency;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Application;
@@ -27,9 +28,9 @@ class InvoiceController extends Controller
      *
      * @param Request $request
      *
-     * @return View|Application|Factory|\Illuminate\Contracts\Foundation\Application
+     * @return View
      */
-    public function search(Request $request): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\Foundation\Application
+    public function search(Request $request): View
     {
         $query = Invoice::query();
 
@@ -39,20 +40,24 @@ class InvoiceController extends Controller
             });
         }
 
-        if ($request->filled('father_name')) {
-            $query->whereHas('client', function ($q) use ($request) {
-                $q->where('father_name', 'like', '%' . $request->input('father_name') . '%');
-            });
-        }
-
-        if ($request->filled('dateRange')) {
-            $dateRange = $request->input('dateRange');
+        if ($request->filled('invoiceDate')) {
+            $dateRange = $request->input('invoiceDate');
             $dates = explode(' - ', $dateRange);
-            $startDate = \Carbon\Carbon::parse(trim($dates[0]));
-            $endDate = \Carbon\Carbon::parse(trim($dates[1]));
+            $startDate = Carbon::parse(trim($dates[0]));
+            $endDate = Carbon::parse(trim($dates[1]));
             $start_date = $startDate->format('Y-m-d');
             $end_date = $endDate->format('Y-m-d');
             $query->whereBetween('invoice_date', [$start_date, $end_date]);
+        }
+
+        if ($request->filled('createdDate')) {
+            $dateRange = $request->input('createdDate');
+            $dates = explode(' - ', $dateRange);
+            $startDate = Carbon::parse(trim($dates[0]));
+            $endDate = Carbon::parse(trim($dates[1]));
+            $start_date = $startDate->format('Y-m-d');
+            $end_date = $endDate->format('Y-m-d');
+            $query->whereBetween('created_at', [$start_date, $end_date]);
         }
 
         $invoices = $query->with(["client", "travelAgency", "payments.paymentMode"])->paginate(20);
