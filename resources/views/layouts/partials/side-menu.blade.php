@@ -43,123 +43,36 @@
                 <div class="sub"><a href="#">Gallery</a></div>
             </div>
         </li>
-        <li>
-            <a href="{{route("clients")}}" class="menu-link text-decoration-none text-black
-            {{ Request::is('client*') ? 'bg-success text-white' : '' }}">
-                <div class="s-logo px-3">
-                    <img src="/theme/5.svg" alt="">
-                    <div class="s-title">
-                        <div>Clients</div>
-                    </div>
-                </div>
-            </a>
-        </li>
-        @can("invoices")
-        <li>
-            <a href="{{route("invoices")}}" class="menu-link text-decoration-none text-black
-            {{ Request::is('invoice*') ? 'bg-success text-white' : '' }}">
-                <div class="s-logo px-3">
-                    <img src="/theme/6.svg" alt="">
-                    <div class="s-title">
-                        <div>Invoices</div>
-                    </div>
-                </div>
-            </a>
-        </li>
-        @endcan
-        <li>
-            <a href="{{route("company")}}" class="menu-link text-decoration-none text-black
-            {{ Request::is('company*') ? 'bg-success text-white' : '' }}">
-                <div class="s-logo px-3">
-                    <img src="/theme/8.svg" alt="">
-                    <div class="s-title">
-                        <div>Company</div>
-                    </div>
-                </div>
-            </a>
-        </li>
-        <li>
-            <a href="{{route("partner")}}" class="menu-link text-decoration-none text-black
-            {{ Request::is('partner*') ? 'bg-success text-white' : '' }}">
-                <div class="s-logo px-3">
-                    <img src="/theme/9.svg" alt="">
-                    <div class="s-title">
-                        <div>Partner</div>
-                    </div>
-                </div>
-            </a>
-        </li>
-        <li>
-            <a href="/travel-agency" class="menu-link text-decoration-none text-black
-            {{ Request::is('travel-agency*') ? 'bg-success text-white' : '' }}">
-                <div class="s-logo px-3">
-                    <img src="/theme/10.svg" alt="">
-                    <div class="s-title">
-                        <div>Travel Agencies</div>
-                    </div>
-                </div>
-            </a>
-        </li>
-        <li>
-            <a href="/xyz" class="menu-link text-decoration-none text-black d-none
-            {{ Request::is('xyz*') ? 'bg-success text-white' : '' }}">
-                <div class="s-logo px-3">
-                    <img src="/theme/11.svg" alt="">
-                    <div class="s-title">
-                        <div>XYZ</div>
-                    </div>
-                </div>
-            </a>
-        </li>
-        @can("users")
-        <li>
-            <a href="{{route("users")}}" class="menu-link text-decoration-none text-black
-            {{ Request::is('user*') ? 'bg-success text-white' : '' }}">
-                <div class="s-logo px-3">
-                    <img src="/theme/7.svg" alt="">
-                    <div class="s-title">
-                        <div>Users</div>
-                    </div>
-                </div>
-            </a>
-        </li>
-        @endcan
-        <li>
-            <a href="{{route("logout")}}" class="menu-link text-decoration-none text-black
-            {{ Request::is('logout*') ? 'bg-success text-white' : '' }} ">
-                <div class="s-logo px-3">
-                    <img src="/theme/12.svg" alt="">
-                    <div class="s-title">
-                        <div>Logout</div>
-                    </div>
-                </div>
-            </a>
-        </li>
-        @can("permissions.index")
-        <li>
-            <a href="/permissions" class="menu-link text-decoration-none  text-black
-            {{ Request::is('permissions*') ? 'bg-success text-white' : '' }}">
-                <div class="s-logo px-3">
-                    <img src="/theme/3.svg" alt="">
-                    <div class="s-title">
-                        <div>Permissions</div>
-                    </div>
-                </div>
-            </a>
-        </li>
-        @endcan
-        @can("roles.index")
-        <li>
-            <a href="/roles" class="menu-link text-decoration-none text-black
-            {{ Request::is('roles*') ? 'bg-success text-white' : '' }}">
-                <div class="s-logo px-3">
-                    <img src="/theme/4.svg" alt="">
-                    <div class="s-title">
-                        <div>Roles</div>
-                    </div>
-                </div>
-            </a>
-        </li>
-        @endcan
+        @php
+            $menuItems = [
+                ['can' => null, 'route' => 'clients', 'is' => 'client*', 'img' => '/theme/5.svg', 'label' => 'Clients'],
+                ['can' => 'invoices', 'route' => 'invoices', 'is' => 'invoice*', 'img' => '/theme/6.svg', 'label' => 'Invoices'],
+                ['can' => null, 'route' => 'company', 'is' => 'company*', 'img' => '/theme/8.svg', 'label' => 'Company'],
+                ['can' => null, 'route' => 'partner', 'is' => 'partner*', 'img' => '/theme/9.svg', 'label' => 'Partner'],
+                ['can' => null, 'route' => null, 'href' => '/travel-agency', 'is' => 'travel-agency*', 'img' => '/theme/10.svg', 'label' => 'Travel Agencies'],
+                ['can' => null, 'route' => null, 'href' => '/xyz', 'is' => 'xyz*', 'img' => '/theme/11.svg', 'label' => 'XYZ', 'class' => 'd-none'],
+                ['can' => 'users', 'route' => 'users', 'is' => 'user*', 'img' => '/theme/7.svg', 'label' => 'Users'],
+                ['can' => null, 'route' => 'logout', 'is' => 'logout*', 'img' => '/theme/12.svg', 'label' => 'Logout'],
+                ['can' => 'permissions.index', 'route' => null, 'href' => '/permissions', 'is' => 'permissions*', 'img' => '/theme/3.svg', 'label' => 'Permissions'],
+                ['can' => 'roles.index', 'route' => null, 'href' => '/roles', 'is' => 'roles*', 'img' => '/theme/4.svg', 'label' => 'Roles'],
+                ['can' => null, 'route' => null, 'href' => '/receivedAmounts', 'is' => 'received*', 'img' => '/theme/22.svg', 'label' => 'Received Amount']
+            ];
+        @endphp
+
+        @foreach($menuItems as $item)
+            @if(is_null($item['can']) || (isset($item['can']) && Gate::allows($item['can'])))
+                <li>
+                    <a href="{{ isset($item['route']) ? route($item['route']) : $item['href'] }}" class="menu-link text-decoration-none text-black
+                        {{ isset($item['class']) ? $item['class'] : '' }} {{ Request::is($item['is']) ? 'bg-success text-white' : '' }}">
+                        <div class="s-logo px-3">
+                            <img src="{{ $item['img'] }}" alt="">
+                            <div class="s-title">
+                                <div>{{ $item['label'] }}</div>
+                            </div>
+                        </div>
+                    </a>
+                </li>
+            @endif
+        @endforeach
     </ul>
 </div>
