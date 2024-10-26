@@ -14,24 +14,27 @@
                         </button>
                     @endcan
                 </div>
-                <div class="m-3">
-                    <form id="searchForm" class="d-flex" action="{{ route("receivedAmounts.search") }}">
-                        <div class="me-3 col-md-4">
-                            <label for="receivedAmountsDateRange" class="form-label invoice">Date(Range):</label>
+                <div class="container my-3">
+                    <form id="searchForm" class="row g-3 align-items-end" action="{{ route('receivedAmounts.search') }}">
+                        <div class="col-md-4">
+                            <label for="receivedAmountsDateRange" class="form-label">Date (Range):</label>
                             <div id="receivedAmountsDateRange"
-                                 style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">
+                                 class="form-control d-flex align-items-center justify-content-between"
+                                 style="cursor: pointer; padding: 5px 10px;">
                                 <i class="fa fa-calendar"></i>&nbsp;
-                                <span></span> <i class="fa fa-caret-down"></i>
+                                <span></span>
+                                <i class="fa fa-caret-down"></i>
                             </div>
                         </div>
                         <input type="hidden" id="receivedAmountsDate" name="receivedAmountsDate" value="">
-                        <div>
-                            <button type="submit" class="btn btn-primary mt-4">
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-primary">
                                 Filter
                             </button>
                         </div>
                     </form>
                 </div>
+
                 <table class="table table-hover table-bordered  ">
                     <thead>
                     <tr>
