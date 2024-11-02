@@ -24,32 +24,32 @@
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Date of Birth</label>
-                    <input type="date" name="dob" class="form-control" value="{{$client->dob??''}}" required>
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" name="dob" id="dob" class="form-control" value="{{$client->dob??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Email</label>
-                    <input type="text" name="email" class="form-control" value="{{$client->email??''}}" required>
+                    <label for="email">Email</label>
+                    <input type="text" id="email" name="email" class="form-control" value="{{$client->email??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Phone</label>
-                    <input type="text" name="phone" class="form-control" value="{{$client->phone??''}}" required>
+                    <label for="phone">Phone</label>
+                    <input type="text" id="phone" name="phone" class="form-control" value="{{$client->phone??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Father Name</label>
-                    <input type="text" name="father_name" class="form-control" value="{{$client->father_name??''}}" required>
+                    <label for="father_name">Father Name</label>
+                    <input type="text" id="father_name" name="father_name" class="form-control" value="{{$client->father_name??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label >Company</label>
-                    <select class="form-control" name="company_id" required>
+                    <label for="company_id">Company</label>
+                    <select class="form-control" id="company_id" name="company_id" required>
                         @foreach($companies as $company)
                             <option {{$company->id==($client->company_id??0)?'selected':''}} value="{{$company->id}}">{{$company->name}}</option>
                         @endforeach
@@ -58,20 +58,20 @@
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Id Card</label>
-                    <input type="text" name="id_card" class="form-control" value="{{$client->id_card??''}}" required>
+                    <label for="id_card">Id Card</label>
+                    <input type="text" id="id_card" name="id_card" class="form-control" value="{{$client->id_card??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Passport</label>
-                    <input type="text" name="passport" class="form-control" value="{{$client->passport??''}}" required>
+                    <label for="passport">Passport</label>
+                    <input type="text" id="passport" name="passport" class="form-control" value="{{$client->passport??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Passport Type</label>
-                    <select name="passport_type" class="form-control" required>
+                    <label for="passport_type">Passport Type</label>
+                    <select id="passport_type" name="passport_type" class="form-control" required>
                         <option value="">Select Passport Type</option>
                         <option value="inside" {{ ($client->passport_type??'') == 'inside' ? 'selected' : '' }}>In Side</option>
                         <option value="outside" {{ ($client->passport_type??'') == 'outside' ? 'selected' : '' }}>Out Side</option>
@@ -80,20 +80,20 @@
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Nationality</label>
-                    <input type="text" name="nationality" class="form-control" value="{{$client->nationality??''}}" required>
+                    <label for="nationality">Nationality</label>
+                    <input type="text" id="nationality" name="nationality" class="form-control" value="{{$client->nationality??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Total Payment</label>
-                    <input type="number" step="0.01" name="total_payment" class="form-control" value="{{$client->total_payment??''}}" required>
+                    <label for="total_payment">Total Payment</label>
+                    <input type="number" step="0.01" id="total_payment" name="total_payment" class="form-control" value="{{$client->total_payment??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Paid</label>
-                    <input type="number" step="0.01" name="paid" class="form-control" value="{{$client->paid??''}}" required>
+                    <label for="paid">Paid</label>
+                    <input type="number" step="0.01" id="paid" name="paid" class="form-control" value="{{$client->paid??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
@@ -106,7 +106,7 @@
                 <div class="form-group">
                     <label for="sales_person">Sales Person</label>
                     <select name="sales_person" id="sales_person" class="form-control" required>
-                        <option>Select a Sales Person</option>
+                        <option value="">Select a Sales Person</option>
                     @foreach($salesPerson as $person)
                             <option value="{{ $person->id }}"
                                     @if($person->id === $client?->sales_person_id ) selected @endif
