@@ -49,14 +49,15 @@
                 ['can' => 'invoices', 'route' => 'invoices', 'is' => 'invoice*', 'img' => '/theme/6.svg', 'label' => 'Invoices'],
                 ['can' => null, 'route' => 'company', 'is' => 'company*', 'img' => '/theme/8.svg', 'label' => 'Company'],
                 ['can' => null, 'route' => 'partner', 'is' => 'partner*', 'img' => '/theme/9.svg', 'label' => 'Partner'],
-                ['can' => null, 'route' => null, 'href' => '/travel-agency', 'is' => 'travel-agency*', 'img' => '/theme/10.svg', 'label' => 'Travel Agencies'],
+                ['can' => null, 'route' => 'travel-agency', 'is' => 'travel-agency*', 'img' => '/theme/10.svg', 'label' => 'Travel Agencies'],
                 ['can' => null, 'route' => null, 'href' => '/xyz', 'is' => 'xyz*', 'img' => '/theme/11.svg', 'label' => 'XYZ', 'class' => 'd-none'],
                 ['can' => 'users', 'route' => 'users', 'is' => 'user*', 'img' => '/theme/7.svg', 'label' => 'Users'],
-                ['can' => null, 'route' => 'logout', 'is' => 'logout*', 'img' => '/theme/12.svg', 'label' => 'Logout'],
                 ['can' => 'permissions.index', 'route' => null, 'href' => '/permissions', 'is' => 'permissions*', 'img' => '/theme/3.svg', 'label' => 'Permissions'],
                 ['can' => 'roles.index', 'route' => null, 'href' => '/roles', 'is' => 'roles*', 'img' => '/theme/4.svg', 'label' => 'Roles'],
                 ['can' => 'receivedAmounts', 'route' => null, 'href' => '/receivedAmounts', 'is' => 'received*', 'img' => '/theme/22.svg', 'label' => 'Received Amount'],
-                ['can' => null, 'route' => null, 'href' => '/compare', 'is' => 'compare*', 'img' => '/theme/15.svg', 'label' => 'compare'],
+                ['can' => null, 'route' => 'compare', 'is' => 'compare*', 'img' => '/theme/15.svg', 'label' => 'compare'],
+                ['can' => null, 'route' => 'logout', 'is' => 'logout*', 'img' => '/theme/12.svg', 'label' => 'Logout'],
+
             ];
         @endphp
 
