@@ -21,10 +21,9 @@
                                    class="form-control">
                         </div>
 
-
                         <div class="me-3 col-md-6">
-                            <label for="reportrange" class="form-label">Date Range(Created ddate) :</label>
-                            <div id="reportrange"
+                            <label for="reportRange" class="form-label">Date Range(Created date) :</label>
+                            <div id="reportRange"
                                  style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">
 
                                 <i class="fa fa-calendar"></i>&nbsp;
@@ -35,17 +34,17 @@
                         <input type="hidden" id="dateRange" name="dateRange" value="">
 
 
-                        <div class="me-3">
-                            <label for="reportrange" class="form-label">Date Range:</label>
-                            <div id="reportrange"
-                                 style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">
+{{--                        <div class="me-3">--}}
+{{--                            <label for="reportRange" class="form-label">Date Range:</label>--}}
+{{--                            <div id="reportRange"--}}
+{{--                                 style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">--}}
 
-                                <i class="fa fa-calendar"></i>&nbsp;
-                                <span></span> <i class="fa fa-caret-down"></i>
-                            </div>
-                        </div>
+{{--                                <i class="fa fa-calendar"></i>&nbsp;--}}
+{{--                                <span></span> <i class="fa fa-caret-down"></i>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
 
-                        <input type="hidden" id="dateRange" name="dateRange" value="">
+{{--                        <input type="hidden" id="dateRange" name="dateRange" value="">--}}
 
                         <div>
                             <button type="submit" class="btn btn-primary mt-4">
@@ -169,11 +168,11 @@
             var end = moment();
 
             function cb(start, end) {
-                $('#reportrange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+                $('#reportRange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
                 $('#dateRange').val(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
             }
 
-            $('#reportrange').daterangepicker({
+            $('#reportRange').daterangepicker({
                 startDate: start,
                 endDate: end,
                 ranges: {

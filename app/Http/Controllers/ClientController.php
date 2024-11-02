@@ -17,11 +17,15 @@ class ClientController extends Controller
      */
     public function index() : View
     {
-        $clients = Client::with("company")->with('user')->paginate(20);
+        $clients = Client::with("company")->with('user')->paginate(30);
         return view('client.index',['clients' => $clients]);
     }
 
-    public function search(Request $request)
+    /**
+     * @param Request $request
+     * @return View
+     */
+    public function search(Request $request): View
     {
         $query = Client::query();
 
@@ -36,20 +40,11 @@ class ClientController extends Controller
             $endDate = Carbon::parse(trim($dates[1]));
             $start_date = $startDate->format('Y-m-d');
             $end_date = $endDate->format('Y-m-d');
-            $query->whereBetween('created_at', [$start_date, $end_date]);
+            $query->where('created_at','>=',$start_date)->where('created_at','<=',$endDate);
+            dd($query);
         }
 
-        if ($request->filled('dateRange')) {
-            $dateRange = $request->input('dateRange');
-            $dates = explode(' - ', $dateRange);
-            $startDate =Carbon::parse(trim($dates[0]));
-            $endDate = Carbon::parse(trim($dates[1]));
-            $start_date = $startDate->format('Y-m-d');
-            $end_date = $endDate->format('Y-m-d');
-            $query->whereBetween('created_at', [$start_date, $end_date]);
-        }
-
-        $clients = $query->with("company")->paginate(20);
+        $clients = $query->with("company")->paginate(30);
         return view('client.index', ['clients' => $clients]);
     }
 
