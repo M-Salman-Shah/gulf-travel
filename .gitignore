@@ -20,11 +20,14 @@ Thumbs.db
 *.mov
 *.wmv
 .env
+*.htaccess
 /.idea
 /.vscode
 /storage/*
+!/storage/**/.gitkeep
 /public/uploads/*
 !/public/uploads/.gitkeep
 !/public/uploads/**/.gitkeep
 /bootstrap/cache/
+!/bootstrap/cache/.gitkeep
 
