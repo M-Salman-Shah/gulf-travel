@@ -36,12 +36,10 @@ class ClientController extends Controller
         if ($request->filled('dateRange')) {
             $dateRange = $request->input('dateRange');
             $dates = explode(' - ', $dateRange);
-            $startDate =Carbon::parse(trim($dates[0]));
-            $endDate = Carbon::parse(trim($dates[1]));
-            $start_date = $startDate->format('Y-m-d');
-            $end_date = $endDate->format('Y-m-d');
-            $query->where('created_at','>=',$start_date)->where('created_at','<=',$endDate);
-            dd($query);
+            $startDate = Carbon::parse(trim($dates[0]));
+            $endDate = Carbon::parse(trim($dates[1]))->endOfDay(); // Set to end of day
+            $query->where('created_at', '>=', $startDate)
+                ->where('created_at', '<=', $endDate);
         }
 
         $clients = $query->with("company")->paginate(30);

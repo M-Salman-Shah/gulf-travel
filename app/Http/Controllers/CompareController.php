@@ -54,7 +54,7 @@ class CompareController extends Controller
 
             return $query->whereBetween('all_dates.date', [$start_date, $end_date]);
         });
-
+dd($dailyTotals);
         $dailyTotals = $dailyTotals->paginate(30);
 
         return view('compare.index', compact('dailyTotals'));
