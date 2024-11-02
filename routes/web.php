@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\CompareController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LoginController;
@@ -137,10 +138,12 @@ Route::group(['middleware' => ['auth','permission']], function () {
     Route::resource('permissions', PermissionsController::class);
 
     Route::get('/receivedAmounts',[ReceivedAmountsController::class , 'index'])->name('receivedAmounts');
-    Route::get('/receivedAmounts/{id}/edit',[ReceivedAmountsController::class , 'edit'])->name('receivedAmount.edit');
+    Route::get('/receivedAmount/{id}/edit',[ReceivedAmountsController::class , 'edit'])->name('receivedAmount.edit');
     Route::post('/receivedAmount/{id}/update',[ReceivedAmountsController::class , 'update'])->name('receivedAmount.update');
     Route::delete('/receivedAmount/{id}/destroy',[ReceivedAmountsController::class , 'destroy'])->name('receivedAmount.destroy');
+    Route::get('/receivedAmount/search',[ReceivedAmountsController::class , 'search'])->name('receivedAmounts.search');
 
+    Route::get('/compare',[CompareController::class , 'index'])->name('compare');
 });
 
 

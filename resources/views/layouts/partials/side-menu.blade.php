@@ -55,7 +55,8 @@
                 ['can' => null, 'route' => 'logout', 'is' => 'logout*', 'img' => '/theme/12.svg', 'label' => 'Logout'],
                 ['can' => 'permissions.index', 'route' => null, 'href' => '/permissions', 'is' => 'permissions*', 'img' => '/theme/3.svg', 'label' => 'Permissions'],
                 ['can' => 'roles.index', 'route' => null, 'href' => '/roles', 'is' => 'roles*', 'img' => '/theme/4.svg', 'label' => 'Roles'],
-                ['can' => null, 'route' => null, 'href' => '/receivedAmounts', 'is' => 'received*', 'img' => '/theme/22.svg', 'label' => 'Received Amount']
+                ['can' => 'receivedAmounts', 'route' => null, 'href' => '/receivedAmounts', 'is' => 'received*', 'img' => '/theme/22.svg', 'label' => 'Received Amount'],
+                ['can' => null, 'route' => null, 'href' => '/compare', 'is' => 'compare*', 'img' => '/theme/15.svg', 'label' => 'compare'],
             ];
         @endphp
 
