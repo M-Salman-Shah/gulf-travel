@@ -106,7 +106,7 @@
                 <div class="form-group">
                     <label for="sales_person">Sales Person</label>
                     <select name="sales_person" id="sales_person" class="form-control" required>
-                        <option>Select a Sales Person</option>
+                        <option value="">Select a Sales Person</option>
                     @foreach($salesPerson as $person)
                             <option value="{{ $person->id }}"
                                     @if($person->id === $client?->sales_person_id ) selected @endif

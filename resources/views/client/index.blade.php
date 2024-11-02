@@ -238,7 +238,7 @@
                     resp = JSON.parse(resp);
                     displayMessages(resp.message);
                     $("#updateClientModal").modal("hide");
-                    getListing();
+                    location.reload();
                 },
             });
         }
@@ -258,7 +258,7 @@
                 success: function (resp) {
                     $("#confirmDeleteModal").modal("hide");
                     displayMessages(resp.message)
-                    getListing();
+                    location.reload();
                 },
             });
         }

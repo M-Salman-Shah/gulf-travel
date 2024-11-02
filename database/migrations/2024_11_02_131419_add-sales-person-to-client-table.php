@@ -12,8 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('clients', function (Blueprint $table) {
-            $table->bigInteger('sales_person_id')->nullable();
-            $table->foreign("sales_person_id")->references("id")->on("users")->onDelete("cascade");
+            $table->dropColumn('sales_person_id');});
+        Schema::table('clients', function (Blueprint $table) {
+            $table->unsignedBigInteger('sales_person_id');
+            $table->foreign("sales_person_id")->references("id")->on("users")->onDelete("restrict");
         });
     }
 
@@ -22,8 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('clients', function (Blueprint $table) {
-            $table->dropColumn('sales_person');
-        });
+        //
     }
 };
