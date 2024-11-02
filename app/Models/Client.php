@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Client extends Model
 {
@@ -11,11 +12,18 @@ class Client extends Model
     protected $fillable = ["name","gender", "dob", "email", "phone", "father_name", "company_id",
         "passport","passport_file"];
 
-    public function company()
+    /**
+     * @return BelongsTo
+     */
+    public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class);
     }
-    public function user()
+
+    /**
+     * @return BelongsTo
+     */
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class,'sales_person_id','id');
     }
