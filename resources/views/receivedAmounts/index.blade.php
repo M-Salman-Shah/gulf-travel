@@ -1,7 +1,6 @@
 @extends('layouts.web-master')
 @section('title','Received Amounts')
 @section('content')
-
     <div class="content">
         <div class="card">
             <div class="card-header">
@@ -15,6 +14,27 @@
                         </button>
                     @endcan
                 </div>
+                <div class="container my-3">
+                    <form id="searchForm" class="row g-3 align-items-end" action="{{ route('receivedAmounts.search') }}">
+                        <div class="col-md-4">
+                            <label for="receivedAmountsDateRange" class="form-label">Date (Range):</label>
+                            <div id="receivedAmountsDateRange"
+                                 class="form-control d-flex align-items-center justify-content-between"
+                                 style="cursor: pointer; padding: 5px 10px;">
+                                <i class="fa fa-calendar"></i>&nbsp;
+                                <span></span>
+                                <i class="fa fa-caret-down"></i>
+                            </div>
+                        </div>
+                        <input type="hidden" id="receivedAmountsDate" name="receivedAmountsDate" value="">
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-primary">
+                                Filter
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
                 <table class="table table-hover table-bordered  ">
                     <thead>
                     <tr>
@@ -25,7 +45,9 @@
                     </tr>
                     </thead>
                     <tbody id="listing">
+                    @php $total = 0 @endphp
                     @foreach ($receivedAmounts as $receivedAmount)
+                        @php $total += $receivedAmount->amount @endphp
                         <tr>
                             <td>{{$loop->index+1}}</td>
                             <td>{{$receivedAmount->amount}}</td>
@@ -42,13 +64,19 @@
                             </td>
                         </tr>
                     @endforeach
-
+                    <tr>
+                        <td><b>Total</b></td>
+                        <td><b>{{$total}}</b></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
                     </tbody>
                 </table>
+                <!-- Pagination links -->
+                {{ $receivedAmounts->links() }}
             </div>
         </div>
     </div>
-
 
     <!-- Modal -->
     <div class="modal fade" id="updateReceivedAmountsModal" tabindex="-1" role="dialog"
@@ -82,6 +110,28 @@
 
 @section('scripts')
     <script>
+        $(function () {
+            var start = moment().subtract(29, 'days');
+            var end = moment();
+            function cb(start, end) {
+                $('#receivedAmountsDateRange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+                $('#receivedAmountsDate').val(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+            }
+            $('#receivedAmountsDateRange').daterangepicker({
+                startDate: start,
+                endDate: end,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                }
+            }, cb);
+            cb(start, end);
+        });
+
         const editReceivedAmount = (id,action) => {
             $.ajax({
                 type: "GET",

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ReceivedAmounts;
+use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
@@ -13,7 +14,7 @@ class ReceivedAmountsController extends Controller
      */
     public function index(): View
     {
-        $receivedAmounts = ReceivedAmounts::all();
+        $receivedAmounts = ReceivedAmounts::paginate(20);
         return view("receivedAmounts.index" , ['receivedAmounts' => $receivedAmounts]);
     }
 
@@ -36,9 +37,23 @@ class ReceivedAmountsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(ReceivedAmounts $receivedAmounts)
+    public function search(Request $request): View
     {
-        //
+        $query = ReceivedAmounts::query();
+
+        if ($request->filled('receivedAmountsDate')) {
+            $dateRange = $request->input('receivedAmountsDate');
+            $dates = explode(' - ', $dateRange);
+            $startDate = Carbon::parse(trim($dates[0]));
+            $endDate = Carbon::parse(trim($dates[1]));
+            $start_date = $startDate->format('Y-m-d');
+            $end_date = $endDate->format('Y-m-d');
+            $query->whereBetween('date', [$start_date, $end_date]);
+        }
+
+        $receivedAmounts = $query->paginate(20);
+
+        return view("receivedAmounts.index" , ['receivedAmounts' => $receivedAmounts]);
     }
 
     /**
