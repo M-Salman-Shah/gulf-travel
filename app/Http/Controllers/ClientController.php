@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use App\Models\Company;
-use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -25,7 +24,7 @@ class ClientController extends Controller
      * @param Request $request
      * @return View
      */
-    public function search(Request $request): View
+    public function search(Request $request) : View
     {
         $query = Client::query();
 
