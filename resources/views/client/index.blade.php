@@ -23,7 +23,7 @@
 
 
                         <div class="me-3 col-md-6">
-                            <label for="reportrange" class="form-label">Date Range(Created ddate) :</label>
+                            <label for="reportrange" class="form-label">Date Range(Created date) :</label>
                             <div id="reportrange"
                                  style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">
 
@@ -165,7 +165,7 @@
     <script>
         $(function () {
 
-            var start = moment().subtract(29, 'days');
+             var start = moment().subtract(29, 'days');
             var end = moment();
 
             function cb(start, end) {

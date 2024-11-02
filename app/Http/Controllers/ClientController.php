@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use App\Models\Company;
-use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -17,11 +16,15 @@ class ClientController extends Controller
      */
     public function index() : View
     {
-        $clients = Client::with("company")->with('user')->paginate(20);
+        $clients = Client::with("company")->with('user')->paginate(50);
         return view('client.index',['clients' => $clients]);
     }
 
-    public function search(Request $request)
+    /**
+     * @param Request $request
+     * @return View
+     */
+    public function search(Request $request) : View
     {
         $query = Client::query();
 
@@ -49,7 +52,7 @@ class ClientController extends Controller
             $query->whereBetween('created_at', [$start_date, $end_date]);
         }
 
-        $clients = $query->with("company")->paginate(20);
+        $clients = $query->with("company")->paginate(50);
         return view('client.index', ['clients' => $clients]);
     }
 
