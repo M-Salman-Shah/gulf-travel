@@ -63,6 +63,8 @@
 
                         <th> Details </th>
 
+                        <th> Sales Person </th>
+
                         <th>Action</th>
                     </tr>
                     </thead>
@@ -103,6 +105,10 @@
 
                                 <b>Visa Expiry Date: </b>
                                 {{$client->visa_expiry_date}}
+                            </td>
+
+                            <td>
+                                {{$client->user?->name}}
                             </td>
 
                             <td>

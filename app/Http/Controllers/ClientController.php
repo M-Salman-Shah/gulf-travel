@@ -4,14 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use App\Models\Company;
+use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ClientController extends Controller
 {
-    public function index()
+    /**
+     * @return View
+     */
+    public function index() : View
     {
-        $clients = Client::with("company")->paginate(20);
+        $clients = Client::with("company")->with('user')->paginate(20);
         return view('client.index',['clients' => $clients]);
     }
 
@@ -47,11 +53,18 @@ class ClientController extends Controller
         return view('client.index', ['clients' => $clients]);
     }
 
-    public function edit($id)
+    /**
+     * @param $id
+     * @return View
+     */
+    public function edit($id): View
     {
         $client = Client::where('id', $id)->first();
         $companies = Company::all();
-        return view('client.edit', ["id" => $id, 'client' => $client, "companies" => $companies]);
+        $salesPerson = DB::table('users')
+            ->join('model_has_roles','id','=','model_id')
+            ->where('role_id','!=',1)->get();
+        return view('client.edit', ["id" => $id, 'client' => $client, "companies" => $companies,'salesPerson' => $salesPerson]);
     }
 
     public function details($id)
@@ -94,6 +107,7 @@ class ClientController extends Controller
         $client->total_payment = $request->total_payment;
         $client->paid = $request->paid;
         $client->visa_expiry_date = $request->visa_expiry_date;
+        $client->sales_person_id = $request->integer('sales_person');
         $client->save();
 
         $message = $id ? 'Client updated successfully!' : 'Client added successfully!';
