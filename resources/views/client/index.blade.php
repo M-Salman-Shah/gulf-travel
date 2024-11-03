@@ -62,7 +62,8 @@
 
                         <th> Details </th>
 
-                        <th> Sales Person </th>
+                        <th> Other </th>
+
 
                         <th>Action</th>
                     </tr>
@@ -107,7 +108,11 @@
                             </td>
 
                             <td>
-                                {{$client->user?->name}}
+                                <b>Sales Person: </b>
+                                {{$client->user?->name}} <br>
+
+                                <b>Travel Agency: </b>
+                                {{$client->travelAgency?->name}}
                             </td>
 
                             <td>

@@ -28,12 +28,15 @@ class HomeController extends Controller
         $totalDue = $TotalPayments - $TotalReceived;
 
         $currentDate = Carbon::now();
-        $sevenDaysLater = Carbon::now()->addDays(7);
+        $sevenDaysLater = Carbon::now()->addDays(4);
         $expiringClientsVisa = Client::whereBetween('visa_expiry_date', [$currentDate->toDateString(), $sevenDaysLater->toDateString()])->count();
+
+        $expiredClientsVisa = Client::where('visa_expiry_date', "<" , $currentDate->toDateString())->count();
 
         $cards = [
             ["title" => "Total Clients", "count" => Client::count(),"bgColor"=>"#f8e1b4"],
-            ["title" => "Expiry Passport", "count" =>$expiringClientsVisa ,"bgColor"=>"#f37e7e"],
+            ["title" => "Expired Passport", "count" =>$expiredClientsVisa ,"bgColor"=>"#f37e7e"],
+            ["title" => "Near to Expiry Passport", "count" =>$expiringClientsVisa ,"bgColor"=>"#f37e7e"],
             ["title" => "Total Payments", "count" =>$TotalPayments ,"bgColor"=>"#ffe4b3"],
             ["title" => "Total received Payments", "count" => $TotalReceived,"bgColor"=>"#fff3e0"],
             ["title" => "Total Due Payments", "count" => $totalDue,"bgColor"=>"#fce1a7"],
