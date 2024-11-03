@@ -17,15 +17,15 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\PermissionsController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReceivedAmountsController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\RolesController;
 use App\Http\Controllers\TravelAgencyController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\XyzController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ReceivedAmountsController;
 
-Route::post('/check-email', [PartnerController::class, 'checkEmail']);
+Route::post('/check-email', [PartnerController::class, 'checkEmail'])->name('checkPartnerEmail');
 
 Route::middleware('guest')->group(function () {
     Route::get("/login", [LoginController::class, 'index'])->name('login');

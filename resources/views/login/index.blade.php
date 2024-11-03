@@ -40,7 +40,7 @@
             {{ session('error') }}
         </div>
     @endif
-    <form method="post" action="/login">
+    <form method="post" action="{{ route('login') }}">
 
         <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
         <img class="mb-4" src="{{url("theme/20.svg")}}" alt="" width="72" height="57">

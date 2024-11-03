@@ -9,9 +9,7 @@ use App\Models\PaymentMode;
 use App\Models\TravelAgency;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
-use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
-use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 
 class InvoiceController extends Controller
@@ -86,7 +84,6 @@ class InvoiceController extends Controller
     public function update(Request $request, $invoice_id)
     {
         $request->validate([
-            'travel_agency_id' => 'required',
             'invoice_date' => 'required',
             'total_amount' => 'required',
         ]);
@@ -94,7 +91,9 @@ class InvoiceController extends Controller
         $userId = auth()->user()->id;
         $invoice = Invoice::find($invoice_id);
 
-        $invoice->travel_agency_id = $request->get("travel_agency_id");
+        $client = Client::find($invoice->client_id);
+
+        $invoice->travel_agency_id =  $client->travel_agency_id;
         $invoice->total_amount = $request->get("total_amount");
         $invoice->invoice_date = $request->get("invoice_date");
         $invoice->created_by = $userId;
@@ -106,7 +105,6 @@ class InvoiceController extends Controller
     public function store($clint_id, Request $request)
     {
         $request->validate([
-            'travel_agency_id' => 'required',
             'invoice_date' => 'required',
             'total_amount' => 'required',
             'paid_amount' => 'required',

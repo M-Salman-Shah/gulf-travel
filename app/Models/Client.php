@@ -27,4 +27,8 @@ class Client extends Model
     {
         return $this->belongsTo(User::class,'sales_person_id','id');
     }
+    public function travelAgency()
+    {
+        return $this->belongsTo(TravelAgency::class);
+    }
 }

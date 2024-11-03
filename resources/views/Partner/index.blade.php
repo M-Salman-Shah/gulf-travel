@@ -201,7 +201,7 @@
                 let email = $(this).val();
 
                 $.ajax({
-                    url: '/check-email',
+                    url: '{{route('checkPartnerEmail')}}',
                     method: 'POST',
                     data: {
                         email: email,

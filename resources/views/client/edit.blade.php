@@ -86,18 +86,6 @@
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label for="total_payment">Total Payment</label>
-                    <input type="number" step="0.01" id="total_payment" name="total_payment" class="form-control" value="{{$client->total_payment??''}}" required>
-                </div>
-            </div>
-            <div class="col-md-6 col-sm-12">
-                <div class="form-group">
-                    <label for="paid">Paid</label>
-                    <input type="number" step="0.01" id="paid" name="paid" class="form-control" value="{{$client->paid??''}}" required>
-                </div>
-            </div>
-            <div class="col-md-6 col-sm-12">
-                <div class="form-group">
                     <label for="visa_expiry_date">Visa Expiry Date</label>
                     <input type="date" name="visa_expiry_date" class="form-control" value="{{$client->visa_expiry_date??''}}" id="visa_expiry_date">
                 </div>
@@ -111,6 +99,23 @@
                             <option value="{{ $person->id }}"
                                     @if($person->id === $client?->sales_person_id ) selected @endif
                             >{{ $person->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label for="travel_agency">Travel Agency</label>
+                    <select class="form-control" name="travel_agency_id" id="travel_agency" required>
+                        <option value="">Select Travel Agency</option>
+                        @foreach($travel_agencies as $travel_agency)
+                            <option
+                                @if($previous_travel_agency?->id == $travel_agency->id)
+                                    selected
+                                @endif
+                                value="{{$travel_agency->id}}"
+                            >
+                                {{$travel_agency->name}}</option>
                         @endforeach
                     </select>
                 </div>

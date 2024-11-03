@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use App\Models\Company;
+use App\Models\TravelAgency;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ class ClientController extends Controller
      */
     public function index() : View
     {
-        $clients = Client::with("company")->with('user')->paginate(30);
+        $clients = Client::with("company","travelAgency")->with('user')->paginate(30);
         return view('client.index',['clients' => $clients]);
     }
 
@@ -56,7 +57,9 @@ class ClientController extends Controller
         $salesPerson = DB::table('users')
             ->join('model_has_roles','id','=','model_id')
             ->where('role_id','!=',1)->get();
-        return view('client.edit', ["id" => $id, 'client' => $client, "companies" => $companies,'salesPerson' => $salesPerson]);
+        $travel_agencies = TravelAgency::all();
+        $previous_travel_agency = TravelAgency::find($client?->travel_agency_id);
+        return view('client.edit', ["id" => $id, 'client' => $client, "companies" => $companies,'salesPerson' => $salesPerson,'travel_agencies'=>$travel_agencies,'previous_travel_agency'=>$previous_travel_agency]);
     }
 
     public function details($id)
@@ -96,10 +99,9 @@ class ClientController extends Controller
         $client->id_card = $request->id_card;
         $client->passport_type = $request->passport_type;
         $client->nationality = $request->nationality;
-        $client->total_payment = $request->total_payment;
-        $client->paid = $request->paid;
         $client->visa_expiry_date = $request->visa_expiry_date;
         $client->sales_person_id = $request->integer('sales_person');
+        $client->travel_agency_id = $request->get("travel_agency_id");
         $client->save();
 
         $message = $id ? 'Client updated successfully!' : 'Client added successfully!';

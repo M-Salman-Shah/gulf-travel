@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ReceivedAmounts;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+
 class CompareController extends Controller
 {
     public function index(Request $request) : View
@@ -54,7 +54,6 @@ class CompareController extends Controller
 
             return $query->whereBetween('all_dates.date', [$start_date, $end_date]);
         });
-dd($dailyTotals);
         $dailyTotals = $dailyTotals->paginate(30);
 
         return view('compare.index', compact('dailyTotals'));

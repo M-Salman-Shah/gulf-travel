@@ -23,17 +23,6 @@
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <div class="form-group">
-                        <label>Travel Agency</label>
-                        <select class="form-control" name="travel_agency_id" required>
-                            <option value="">Select Travel Agency</option>
-                            @foreach($travel_agencies as $travel_agency)
-                                <option value="{{$travel_agency->id}}">{{$travel_agency->name}}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md-6 col-sm-12">
-                    <div class="form-group">
                         <label>Payment Method</label>
                         <select class="form-control" name="payment_method" required>
                             <option value="">Select Payment Method</option>

@@ -20,23 +20,6 @@
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <div class="form-group">
-                        <label for="travel_agency">Travel Agency</label>
-                        <select class="form-control" name="travel_agency_id" id="travel_agency" required>
-                            <option value="">Select Travel Agency</option>
-                            @foreach($travel_agencies as $travel_agency)
-                                <option
-                                    @if($previous_travel_agency->id = $travel_agency->id)
-                                        selected
-                                    @endif
-                                    value="{{$travel_agency->id}}"
-                                >
-                                    {{$travel_agency->name}}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md-6 col-sm-12">
-                    <div class="form-group">
                         <label for="totalPayment">Total Payment</label>
                         <input type="number" step="0.01" name="total_amount" class="form-control"
                               id="totalPayment" value="{{ $invoice->total_amount }}" required>
