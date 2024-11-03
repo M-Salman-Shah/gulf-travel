@@ -93,13 +93,13 @@ class InvoiceController extends Controller
 
         $client = Client::find($invoice->client_id);
 
-        $invoice->travel_agency_id =  $client->travel_agency_id;
+        $invoice->travel_agency_id = $client->travel_agency_id;
         $invoice->total_amount = $request->get("total_amount");
         $invoice->invoice_date = $request->get("invoice_date");
         $invoice->created_by = $userId;
         $invoice->save();
 
-        return redirect(url("/invoice"));
+        return redirect(route('invoices'));
     }
 
     public function store($clint_id, Request $request)
@@ -111,9 +111,11 @@ class InvoiceController extends Controller
             'payment_method' => 'required',
         ]);
         $userId = auth()->user()->id;
+        $client = Client::find($clint_id);
+
         $invoice = Invoice::create([
             "client_id" => $clint_id,
-            "travel_agency_id" => $request->get("travel_agency_id"),
+            "travel_agency_id" => $client->travel_agency_id,
             "total_amount" => $request->get("total_amount"),
             "invoice_date" => $request->get("invoice_date"),
             "created_by" => $userId,
