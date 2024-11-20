@@ -11,13 +11,15 @@
         </td>
         <td>
             @if($company->license)
-                <a href="{{url("uploads").'/'.$company->license}}" class="text-info" title="License" target="_blank"><i class="fa fa-file "></i></a> <br>
+                <a href="{{url("uploads").'/'.$company->license}}" class="text-info text-decoration-none" title="License" target="_blank">license <i class="fa fa-file "></i></a> <br>
             @endif
             @if($company->establishment_card)
                 <a href="{{url("uploads").'/'.$company->establishment_card}}"  target="_blank" title="Est_Card"><i class="fa fa-file "></i></a> <br>
             @endif
         </td>
+
         <td>
+            <button onclick="companyDocuments({{$company->id}})" class="btn btn-secondary btn-sm m-1">Documents</button>
             <button onclick="editCompany({{$company->id}})" class="btn btn-primary btn-sm m-1">Edit</button>
             <button onclick="deleteCompany({{$company->id}})" class="btn btn-danger btn-sm">Delete</button>
         </td>
