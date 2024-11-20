@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Company;
 use App\Models\Partner;
 use Illuminate\Contracts\View\View;
+use Illuminate\Foundation\Application;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Redirector;
 
 class CompanyController extends Controller
 {
@@ -69,7 +72,7 @@ class CompanyController extends Controller
             $randomNumber = str_pad(rand(0, 99999), 5, '0', STR_PAD_LEFT);
             $license = time().$randomNumber.'.' . $licenseExtension;
             $request->file('license')->move(public_path('uploads/company/'), $license);
-            $company->license = 'cnic/'.$license;
+            $company->license = $license;
         }
         if ($request->hasFile('establishment_card')) {
             $establishmentCardExtension = $request->file('establishment_card')->getClientOriginalExtension();
@@ -142,6 +145,41 @@ class CompanyController extends Controller
         $company->partners()->sync($partners);
         $message = $id?'Company updated successfully!':'Company added successfully!';
         return json_encode(['status'=>true,'message' => $message]);
+    }
+
+    /**
+     * @param Request $request
+     * @param int $id
+     * @return Application|Redirector|RedirectResponse|\Illuminate\Contracts\Foundation\Application
+     */
+    public function fileUpload(Request $request, int $id): \Illuminate\Foundation\Application|\Illuminate\Routing\Redirector|\Illuminate\Http\RedirectResponse|\Illuminate\Contracts\Foundation\Application
+    {
+        $company = Company::find($id);
+        if ($request->hasFile('file')) {
+            $fileExtension = $request->file('file')->getClientOriginalExtension();
+            $randomNumber = str_pad(rand(0, 99999), 5, '0', STR_PAD_LEFT);
+            $fileName = time().$randomNumber.'.' . $fileExtension;
+            $request->file('file')->move(public_path('uploads/company/'), $fileName);
+            $company->setAttribute($request->input('column_name'), $fileName);
+
+//            // Get file extension and generate a unique file name
+//            $fileExtension = $request->file('file')->getClientOriginalExtension();
+//            $randomNumber = str_pad(rand(0, 99999), 5, '0', STR_PAD_LEFT);
+//            $fileName = time() . $randomNumber . '.' . $fileExtension;
+//            // Set the file path and column name dynamically
+//            $path = $request->input('file_path');
+//            $column = $request->input('column_name');
+//            // Move the file to the specified directory
+//            $request->file('file')->move(public_path('uploads/company/'), $fileName);
+//            // Dynamically set the file path in the specified column
+//            $company->setAttribute($column, $path . '/' . $fileName);
+            $company->save();
+            $message = $id ? 'File updated successfully!' : 'File added successfully!';
+        } else {
+            $message = "File is not Uploaded";
+        }
+        return redirect("/company")
+            ->with(['message' => $message]);
     }
 
     public function destroy($id): string

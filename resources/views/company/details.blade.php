@@ -28,16 +28,18 @@
                                 {{$document["title"]}}
                             </div>
                             <div class="card-body">
-                                @if (in_array(pathinfo($document["file"], PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                @if (in_array(pathinfo($document["file"], PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp','PNG']))
                                     <a href="{{ asset('uploads/company/' . $document["file"]) }}" target="_blank">
                                         <img src="{{ asset('uploads/company/' . $document["file"]) }}" alt="Image"
                                              class="img-fluid max-hw-200px"/>
                                     </a>
-                                @else
+                                @elseif($document["file"])
                                     <a href="{{ asset('uploads/company/' . $document["file"]) }}" target="_blank">
                                         <i class="fa-solid fa-file fa-8x text-info"></i>
                                     </a>
-                                @endif
+                                @else
+                                    <i>No File</i>
+                                @endcanany
                             </div>
                             <div class="card-footer bg-secondary">
                                 <button
@@ -57,7 +59,7 @@
      aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
         <div class="modal-content">
-            <form action="/client/{{$company->id}}/file-upload" id="uploadFileForm" method="POST"
+            <form action="/company/{{$company->id}}/file-upload" id="uploadFileForm" method="POST"
                   enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" id="column-name" name="column_name" value="">
@@ -77,7 +79,6 @@
         </div>
     </div>
 </div>
-
 <!-- Confirm Delete Modal -->
 <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="exampleModalLabel"
      aria-hidden="true">
