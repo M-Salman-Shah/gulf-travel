@@ -55,14 +55,16 @@
                                     {{$document["title"]}}
                                 </div>
                                 <div class="card-body">
-                                    @if (in_array(pathinfo($document["file"], PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
+                                    @if (in_array(pathinfo($document["file"], PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png','PNG', 'gif', 'webp']))
                                         <a href="{{ asset('uploads/' . $document["file"]) }}" target="_blank">
                                             <img src="{{ asset('uploads/' . $document["file"]) }}" alt="Image" class="img-fluid max-hw-200px" />
                                         </a>
-                                    @else
+                                    @elseif($document["file"])
                                         <a href="{{ asset('uploads/' . $document["file"]) }}" target="_blank">
                                             <i class="fa-solid fa-file fa-8x text-info"></i>
                                         </a>
+                                    @else
+                                        <i>No File</i>
                                     @endif
                                 </div>
                                 <div class="card-footer bg-secondary">
