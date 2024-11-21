@@ -8,20 +8,20 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Name</label>
-                    <input type="text" name="name" class="form-control" value="{{ $company->name??'' }}" required>
+                    <label for="name">Name</label>
+                    <input type="text" name="name" id="name" class="form-control" value="{{ $company->name??'' }}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" name="email" class="form-control" value="{{$company->email??''}}" required>
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email" class="form-control" value="{{$company->email??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label>Contact</label>
-                    <input type="number" name="contact" class="form-control" value="{{$company->contact??''}}" required>
+                    <label for="contact">Contact</label>
+                    <input type="number" name="contact" id="contact" class="form-control" value="{{$company->contact??''}}" required>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
@@ -46,9 +46,55 @@
                     <input type="file" name="establishment_card" class="form-control" >
                 </div>
             </div>
-
+            <div class="col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>EJARI</label>
+                    <input type="file" name="EJARI" class="form-control" >
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>MEMORANDUM</label>
+                    <input type="file" name="MEMORANDUM" class="form-control" >
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>LOCAL PASSPORT</label>
+                    <input type="file" name="LocalPassport" class="form-control" >
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>LOCAL ID</label>
+                    <input type="file" name="LocalID" class="form-control" >
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>PARTNER PASSPORT</label>
+                    <input type="file" name="PartnerPassport" class="form-control" >
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>PARTNER ID</label>
+                    <input type="file" name="PartnerID" class="form-control" >
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>PARTNER PASSPORT 2</label>
+                    <input type="file" name="PartnerPassport2" class="form-control" >
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label>PARTNER ID 2</label>
+                    <input type="file" name="PartnerID2" class="form-control" >
+                </div>
+            </div>
         </div>
-
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>

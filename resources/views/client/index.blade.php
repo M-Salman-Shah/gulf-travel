@@ -64,7 +64,6 @@
 
                         <th> Other </th>
 
-
                         <th>Action</th>
                     </tr>
                     </thead>

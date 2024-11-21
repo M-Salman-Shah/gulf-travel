@@ -62,7 +62,7 @@ class ClientController extends Controller
         return view('client.edit', ["id" => $id, 'client' => $client, "companies" => $companies,'salesPerson' => $salesPerson,'travel_agencies'=>$travel_agencies,'previous_travel_agency'=>$previous_travel_agency]);
     }
 
-    public function details($id)
+    public function details($id): View
     {
         $client = Client::find($id);
         $documents = [

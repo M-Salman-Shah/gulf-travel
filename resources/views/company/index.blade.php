@@ -83,6 +83,16 @@
                 },
             });
         }
+        const companyDocuments = (id) => {
+            $.ajax({
+                type: "GET",
+                url: "{{ url('/')}}/company/" + id + "/documents",
+                success: function (resp) {
+                    $("#updateCompanyModal .modal-content").html(resp);
+                    $("#updateCompanyModal").modal("show");
+                },
+            });
+        }
 
         const updateCompany = (id) => {
             let form = $("#updateCompanyForm");

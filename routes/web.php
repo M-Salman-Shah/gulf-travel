@@ -89,7 +89,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/company', [CompanyController::class, 'index'])->name('company');
     Route::get('/company/listing', [CompanyController::class, 'companyListing'])->name('companyListing');
     Route::get('/company/{id}/edit', [CompanyController::class, 'edit']);
+    Route::get('/company/{id}/documents', [CompanyController::class, 'documents']);
     Route::put('/company/{id}/update', [CompanyController::class, 'update']);
+    Route::post('/company/{id}/file-upload', [CompanyController::class, 'fileUpload']);
     Route::delete('/company/{id}/delete', [CompanyController::class, 'destroy']);
     Route::get('/dropdown', [CompanyController::class, 'dropDown']);
 
