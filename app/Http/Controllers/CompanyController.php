@@ -140,6 +140,7 @@ class CompanyController extends Controller
         $company->name = $request->string('name');
         $company->email = $request->string('email');
         $company->contact = $request->integer('contact');
+        $company->service_provider_id = auth()->user()->service_provider_id; // 🔐 Ensure tenant separation
         $company->save();
         //attach companies
         $company->partners()->sync($partners);

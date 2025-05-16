@@ -10,14 +10,8 @@ use Illuminate\Support\Facades\Hash;
 class LoginController extends Controller
 {
     function index(){
-//        $user = new  User();
-//        $user->name = "abc";
-//        $user->email = "ab@gmail.com";
-//        $user->password = hash::make( "ab@gmail.com" );
-//        $user->save();
         return view("login.index");
     }
-
     function login(Request $request)
     {
         if (Auth::attempt(['email'=>$request->email, 'password'=>$request->password])) {

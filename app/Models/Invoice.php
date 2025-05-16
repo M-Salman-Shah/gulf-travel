@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\BelongsToServiceProvider;
 
 class Invoice extends Model
 {
-    use HasFactory;
+    use HasFactory , BelongsToServiceProvider;
     public const PREFIX = 'INV00';
 
     protected $fillable = [
@@ -32,6 +33,10 @@ class Invoice extends Model
     }
     public function payments()
     {
-        return $this->hasMany( Payment::class);
+        return $this->hasMany(Payment::class);
+    }
+    public function serviceProvider()
+    {
+        return $this->belongsTo(ServiceProvider::class);
     }
 }

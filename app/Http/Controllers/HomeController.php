@@ -12,7 +12,6 @@ use Illuminate\Http\Request;
 class HomeController extends Controller
 {
     public function index(Request $request){
-
         // Check if the welcome message has been shown
         $welcomeMessage = $request->session()->get('welcome_message_shown', false);
 

@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\BelongsToServiceProvider;
 
 class Payment extends Model
 {
-    use HasFactory;
+    use HasFactory , BelongsToServiceProvider;
 
     protected $fillable = [
         "invoice_id",
@@ -19,6 +20,10 @@ class Payment extends Model
 
     public function paymentMode()
     {
-        return $this->belongsTo( PaymentMode::class);
+        return $this->belongsTo(PaymentMode::class);
+    }
+    public function serviceProvider()
+    {
+        return $this->belongsTo(ServiceProvider::class);
     }
 }

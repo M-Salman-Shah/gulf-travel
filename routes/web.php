@@ -24,12 +24,13 @@ use App\Http\Controllers\TravelAgencyController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\XyzController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\ServiceProviderController;
 
 Route::post('/check-email', [PartnerController::class, 'checkEmail'])->name('checkPartnerEmail');
 
 Route::middleware('guest')->group(function () {
     Route::get("/login", [LoginController::class, 'index'])->name('login');
-    Route::post("/login", [LoginController::class, 'login'])->name('login');
+    Route::post("/login", [LoginController::class, 'login'])->name('login.submit');
 });
 
 Route::middleware('auth')->group(function () {
@@ -54,7 +55,7 @@ Route::middleware('auth')->group(function () {
     Route::put('password', [PasswordController::class, 'update'])->name('password.update');
 
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
-        ->name('logout');
+        ->name('logout.destroy');
 
     Route::resource('xyz', XyzController::class);
 
@@ -148,5 +149,6 @@ Route::group(['middleware' => ['auth','permission']], function () {
     Route::get('/compare',[CompareController::class , 'index'])->name('compare');
 });
 
-
-
+Route::middleware(['role:super_admin'])->prefix('admin')->group(function () {
+    Route::resource('service-providers', ServiceProviderController::class);
+});

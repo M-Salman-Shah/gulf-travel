@@ -97,6 +97,8 @@ class InvoiceController extends Controller
         $invoice->total_amount = $request->get("total_amount");
         $invoice->invoice_date = $request->get("invoice_date");
         $invoice->created_by = $userId;
+        $invoice->service_provider_id = auth()->user()->service_provider_id; // 🔐 Ensure tenant separation
+        dd($invoice->service_provider_id);
         $invoice->save();
 
         return redirect(route('invoices'));

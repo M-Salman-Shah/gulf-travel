@@ -56,6 +56,7 @@ class UserController extends Controller
         if ($request->password) {
             $user->password = hash::make($request->password);
         }
+        $user->service_provider_id = auth()->user()->service_provider_id;
         $user->save();
 
         $user->syncRoles($request->get('role'));
