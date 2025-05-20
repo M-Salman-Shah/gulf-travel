@@ -16,6 +16,7 @@
                 <th>Name</th>
                 <th>Email</th>
                 <th>Logo</th>
+                <th>Assigned Users</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -27,6 +28,17 @@
                     <td>
                         @if($provider->logo)
                             <img src="{{ asset('storage/' . $provider->logo) }}" width="60" />
+                        @endif
+                    </td>
+                    <td>
+                        @if($provider->users->count() > 0)
+                            <ul class="list-unstyled mb-0">
+                                @foreach($provider->users as $user)
+                                    <li>{{ $user->name }} ({{ $user->email }})</li>
+                                @endforeach
+                            </ul>
+                        @else
+                            <span class="text-muted">No users assigned</span>
                         @endif
                     </td>
                     <td>

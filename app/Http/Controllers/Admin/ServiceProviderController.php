@@ -11,7 +11,9 @@ class ServiceProviderController extends Controller
 {
     public function index()
     {
-        $providers = ServiceProvider::all();
+        $providers = ServiceProvider::with(['users' => function($query) {
+            $query->withoutGlobalScope('provider');
+        }])->get();
         return view('admin.service_providers.index', compact('providers'));
     }
 
@@ -25,8 +27,11 @@ class ServiceProviderController extends Controller
 
     public function edit(ServiceProvider $service_provider)
     {
-        $assignedUsers = $service_provider->users;
-        $unassignedUsers = User::whereNull('service_provider_id')->orWhere('service_provider_id', '!=', $service_provider->id)->get();
+        $assignedUsers = $service_provider->users()->withoutGlobalScope('provider')->get();
+        $unassignedUsers = User::withoutGlobalScope('provider')
+            ->whereNull('service_provider_id')
+            ->orWhere('service_provider_id', '!=', $service_provider->id)
+            ->get();
 
         return view('admin.service_providers.form', compact('service_provider', 'assignedUsers', 'unassignedUsers'));
     }
@@ -51,12 +56,14 @@ class ServiceProviderController extends Controller
 
         // Assign selected users to this provider
         if (!empty($request->user_ids)) {
-            User::whereIn('id', $request->user_ids)->update([
-                'service_provider_id' => $provider->id
-            ]);
+            User::withoutGlobalScope('provider')
+                ->whereIn('id', $request->user_ids)
+                ->update([
+                    'service_provider_id' => $provider->id
+                ]);
         }
 
-        return redirect()->route('service_providers.index')->with('success', 'Service Provider created successfully.');
+        return redirect()->route('service-providers.index')->with('success', 'Service Provider created successfully.');
     }
 
     public function update(Request $request, ServiceProvider $service_provider)
@@ -78,15 +85,18 @@ class ServiceProviderController extends Controller
         $service_provider->update($data);
 
         // Unassign users that are no longer selected
-        User::where('service_provider_id', $service_provider->id)
+        User::withoutGlobalScope('provider')
+            ->where('service_provider_id', $service_provider->id)
             ->whereNotIn('id', $request->user_ids ?? [])
             ->update(['service_provider_id' => null]);
 
         // Assign selected users to this provider
         if (!empty($request->user_ids)) {
-            User::whereIn('id', $request->user_ids)->update([
-                'service_provider_id' => $service_provider->id
-            ]);
+            User::withoutGlobalScope('provider')
+                ->whereIn('id', $request->user_ids)
+                ->update([
+                    'service_provider_id' => $service_provider->id
+                ]);
         }
 
         return redirect()->route('service-providers.index')->with('success', 'Service Provider updated successfully.');
