@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\ServiceProvider;
+use App\Models\User;
 
 class ServiceProviderController extends Controller
 {
@@ -16,7 +17,18 @@ class ServiceProviderController extends Controller
 
     public function create()
     {
-        return view('admin.service_providers.create');
+        $assignedUsers = collect(); // none yet
+        $unassignedUsers = User::whereNull('service_provider_id')->get();
+
+        return view('admin.service_providers.form', compact('unassignedUsers', 'assignedUsers'));
+    }
+
+    public function edit(ServiceProvider $service_provider)
+    {
+        $assignedUsers = $service_provider->users;
+        $unassignedUsers = User::whereNull('service_provider_id')->orWhere('service_provider_id', '!=', $service_provider->id)->get();
+
+        return view('admin.service_providers.form', compact('service_provider', 'assignedUsers', 'unassignedUsers'));
     }
 
     public function store(Request $request)
@@ -25,23 +37,26 @@ class ServiceProviderController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:service_providers,email',
             'logo' => 'nullable|image|max:2048',
+            'user_ids' => 'nullable|array',
+            'user_ids.*' => 'exists:users,id',
         ]);
 
         $data = $request->only('name', 'email');
 
         if ($request->hasFile('logo')) {
-            $filename = $request->file('logo')->store('logos', 'public');
-            $data['logo'] = $filename;
+            $data['logo'] = $request->file('logo')->store('logos', 'public');
         }
 
-        ServiceProvider::create($data);
+        $provider = ServiceProvider::create($data);
 
-        return redirect()->route('service-providers.index')->with('success', 'Service Provider created successfully.');
-    }
+        // Assign selected users to this provider
+        if (!empty($request->user_ids)) {
+            User::whereIn('id', $request->user_ids)->update([
+                'service_provider_id' => $provider->id
+            ]);
+        }
 
-    public function edit(ServiceProvider $service_provider)
-    {
-        return view('admin.service_providers.edit', compact('service_provider'));
+        return redirect()->route('service_providers.index')->with('success', 'Service Provider created successfully.');
     }
 
     public function update(Request $request, ServiceProvider $service_provider)
@@ -50,16 +65,29 @@ class ServiceProviderController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:service_providers,email,' . $service_provider->id,
             'logo' => 'nullable|image|max:2048',
+            'user_ids' => 'nullable|array',
+            'user_ids.*' => 'exists:users,id',
         ]);
 
         $data = $request->only('name', 'email');
 
         if ($request->hasFile('logo')) {
-            $filename = $request->file('logo')->store('logos', 'public');
-            $data['logo'] = $filename;
+            $data['logo'] = $request->file('logo')->store('logos', 'public');
         }
 
         $service_provider->update($data);
+
+        // Unassign users that are no longer selected
+        User::where('service_provider_id', $service_provider->id)
+            ->whereNotIn('id', $request->user_ids ?? [])
+            ->update(['service_provider_id' => null]);
+
+        // Assign selected users to this provider
+        if (!empty($request->user_ids)) {
+            User::whereIn('id', $request->user_ids)->update([
+                'service_provider_id' => $service_provider->id
+            ]);
+        }
 
         return redirect()->route('service-providers.index')->with('success', 'Service Provider updated successfully.');
     }

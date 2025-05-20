@@ -28,8 +28,16 @@ class RolesController extends Controller
      */
     public function index(Request $request)
     {
-        $roles = Role::orderBy('id','DESC')->paginate(5);
-        return view('roles.index',compact('roles'))
+        $query = Role::orderBy('id', 'DESC');
+
+        // Only allow super_admin to see provider_admin and super_admin roles
+        if (!auth()->user()->hasRole('super_admin')) {
+            $query->whereNotIn('name', ['super_admin', 'provider_admin', 'developer']);
+        }
+
+        $roles = $query->paginate(10);
+
+        return view('roles.index', compact('roles'))
             ->with('i', ($request->input('page', 1) - 1) * 5);
     }
 
@@ -61,7 +69,7 @@ class RolesController extends Controller
         $role->syncPermissions($request->get('permission'));
 
         return redirect()->route('roles.index')
-            ->with('success','Role created successfully');
+            ->with('success', 'Role created successfully');
     }
 
     /**
@@ -111,7 +119,7 @@ class RolesController extends Controller
         $role->syncPermissions($request->get('permission'));
 
         return redirect()->route('roles.index')
-            ->with('success','Role updated successfully');
+            ->with('success', 'Role updated successfully');
     }
 
     /**
@@ -125,6 +133,6 @@ class RolesController extends Controller
         $role->delete();
 
         return redirect()->route('roles.index')
-            ->with('success','Role deleted successfully');
+            ->with('success', 'Role deleted successfully');
     }
 }

@@ -20,7 +20,7 @@
           </tr>
             @foreach ($roles as $key => $role)
             <tr>
-                <td>{{ $role->id }}</td>
+                <td>{{ $key+1 }}</td>
                 <td>{{ $role->name }}</td>
                 <td>
                     <a class="btn btn-info btn-sm" href="{{ route('roles.show', $role->id) }}">Show</a>

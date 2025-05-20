@@ -105,8 +105,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/client/{id}/update', [ClientController::class, 'update']);
     Route::post('/client/{id}/file-upload', [ClientController::class, 'fileUpload']);
     Route::delete('/client/{id}/delete', [ClientController::class, 'destroy']);
-
-
+    
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
