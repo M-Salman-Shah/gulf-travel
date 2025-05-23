@@ -54,8 +54,8 @@
                 ['can' => null, 'route' => 'roles.index', 'href' => '/roles', 'is' => 'roles*', 'img' => '/theme/4.svg', 'label' => 'Roles'],
                 ['can' => null, 'route' => null, 'href' => '/receivedAmounts', 'is' => 'received*', 'img' => '/theme/22.svg', 'label' => 'Received Amount'],
                 ['can' => null, 'route' => 'compare', 'is' => 'compare*', 'img' => '/theme/15.svg', 'label' => 'compare'],
+                ['can' => null, 'route' => 'service-providers.index', 'is' => 'service-providers*', 'img' => '/theme/13.svg', 'label' => 'Service Providers'],
                 ['can' => null, 'route' => 'logout', 'is' => 'logout*', 'img' => '/theme/12.svg', 'label' => 'Logout'],
-                ['can' => null, 'route' => 'service-providers.index', 'is' => 'service-providers*', 'img' => '/theme/13.svg', 'label' => 'Service Providers']
             ];
 
 

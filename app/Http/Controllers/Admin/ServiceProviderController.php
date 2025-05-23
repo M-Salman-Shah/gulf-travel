@@ -19,21 +19,17 @@ class ServiceProviderController extends Controller
 
     public function create()
     {
-        $assignedUsers = collect(); // none yet
-        $unassignedUsers = User::whereNull('service_provider_id')->get();
+        $users = User::withoutGlobalScope('provider')
+            ->whereNull('service_provider_id')
+            ->get();
 
-        return view('admin.service_providers.form', compact('unassignedUsers', 'assignedUsers'));
+        return view('admin.service_providers.form', compact('users'));
     }
 
     public function edit(ServiceProvider $service_provider)
     {
-        $assignedUsers = $service_provider->users()->withoutGlobalScope('provider')->get();
-        $unassignedUsers = User::withoutGlobalScope('provider')
-            ->whereNull('service_provider_id')
-            ->orWhere('service_provider_id', '!=', $service_provider->id)
-            ->get();
-
-        return view('admin.service_providers.form', compact('service_provider', 'assignedUsers', 'unassignedUsers'));
+        $users = User::withoutGlobalScope('provider')->get();
+        return view('admin.service_providers.form', compact('service_provider', 'users'));
     }
 
     public function store(Request $request)
@@ -74,6 +70,8 @@ class ServiceProviderController extends Controller
             'logo' => 'nullable|image|max:2048',
             'user_ids' => 'nullable|array',
             'user_ids.*' => 'exists:users,id',
+            'assigned_user_ids' => 'nullable|array',
+            'assigned_user_ids.*' => 'exists:users,id',
         ]);
 
         $data = $request->only('name', 'email');
@@ -84,16 +82,21 @@ class ServiceProviderController extends Controller
 
         $service_provider->update($data);
 
-        // Unassign users that are no longer selected
+        // Get all users that should be assigned to this provider
+        $usersToAssign = array_merge(
+            $request->user_ids ?? [], // New users to assign
+            $request->assigned_user_ids ?? [] // Currently assigned users that should stay assigned
+        );
+
+        // Unassign all users from this provider first
         User::withoutGlobalScope('provider')
             ->where('service_provider_id', $service_provider->id)
-            ->whereNotIn('id', $request->user_ids ?? [])
             ->update(['service_provider_id' => null]);
 
-        // Assign selected users to this provider
-        if (!empty($request->user_ids)) {
+        // Assign the selected users
+        if (!empty($usersToAssign)) {
             User::withoutGlobalScope('provider')
-                ->whereIn('id', $request->user_ids)
+                ->whereIn('id', $usersToAssign)
                 ->update([
                     'service_provider_id' => $service_provider->id
                 ]);

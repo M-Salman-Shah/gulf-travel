@@ -35,6 +35,11 @@ class RolesController extends Controller
             $query->whereNotIn('name', ['super_admin', 'provider_admin', 'developer']);
         }
 
+        // Filter roles by service provider
+        if (!auth()->user()->hasRole('super_admin')) {
+            $query->where('service_provider_id', auth()->user()->service_provider_id);
+        }
+
         $roles = $query->paginate(10);
 
         return view('roles.index', compact('roles'))
@@ -65,7 +70,10 @@ class RolesController extends Controller
             'permission' => 'required',
         ]);
 
-        $role = Role::create(['name' => $request->get('name')]);
+        $role = Role::create([
+            'name' => $request->get('name'),
+            'service_provider_id' => auth()->user()->service_provider_id // 🔐 Ensure tenant separation
+        ]);
         $role->syncPermissions($request->get('permission'));
 
         return redirect()->route('roles.index')
@@ -79,6 +87,11 @@ class RolesController extends Controller
 
     public function show(Role $role)
     {
+        // Check if user has access to this role
+        if (!auth()->user()->hasRole('super_admin') && $role->service_provider_id !== auth()->user()->service_provider_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $role = $role;
         $rolePermissions = $role->permissions;
 
@@ -93,6 +106,11 @@ class RolesController extends Controller
      */
     public function edit(Role $role)
     {
+        // Check if user has access to this role
+        if (!auth()->user()->hasRole('super_admin') && $role->service_provider_id !== auth()->user()->service_provider_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $role = $role;
         $rolePermissions = $role->permissions->pluck('name')->toArray();
         $permissions = Permission::get();
@@ -109,12 +127,20 @@ class RolesController extends Controller
      */
     public function update(Role $role, Request $request)
     {
+        // Check if user has access to this role
+        if (!auth()->user()->hasRole('super_admin') && $role->service_provider_id !== auth()->user()->service_provider_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $this->validate($request, [
             'name' => 'required',
             'permission' => 'required',
         ]);
 
-        $role->update($request->only('name'));
+        $role->update([
+            'name' => $request->get('name'),
+            'service_provider_id' => auth()->user()->service_provider_id // 🔐 Ensure tenant separation
+        ]);
 
         $role->syncPermissions($request->get('permission'));
 
@@ -130,6 +156,11 @@ class RolesController extends Controller
      */
     public function destroy(Role $role)
     {
+        // Check if user has access to this role
+        if (!auth()->user()->hasRole('super_admin') && $role->service_provider_id !== auth()->user()->service_provider_id) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $role->delete();
 
         return redirect()->route('roles.index')

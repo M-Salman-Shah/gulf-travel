@@ -13,9 +13,11 @@ class CompareController extends Controller
     {
         // Step 1: Create a union of dates from both tables
         $allDates = DB::table('payments')
+            ->where('service_provider_id', auth()->user()->service_provider_id)
             ->select(DB::raw('DATE(created_at) as date'))
             ->union(
                 DB::table('received_amounts')
+                    ->where('service_provider_id', auth()->user()->service_provider_id)
                     ->select(DB::raw('DATE(date) as date'))
             );
 
@@ -24,6 +26,7 @@ class CompareController extends Controller
             ->mergeBindings($allDates) // Ensure bindings are applied
             ->leftJoinSub(
                 DB::table('payments')
+                    ->where('service_provider_id', auth()->user()->service_provider_id)
                     ->select(DB::raw('DATE(created_at) as date'), DB::raw('SUM(amount) as total_payments'))
                     ->groupBy(DB::raw('DATE(created_at)')),
                 'payments',
@@ -33,6 +36,7 @@ class CompareController extends Controller
             )
             ->leftJoinSub(
                 DB::table('received_amounts')
+                    ->where('service_provider_id', auth()->user()->service_provider_id)
                     ->select(DB::raw('DATE(date) as date'), DB::raw('SUM(amount) as total_received'))
                     ->groupBy(DB::raw('DATE(date)')),
                 'received',

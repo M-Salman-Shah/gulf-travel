@@ -29,31 +29,33 @@
             <div class="row mb-3">
                 <div class="col-md-6">
                     <label>Assigned Users</label>
-                    <select class="form-control" multiple disabled>
-                        @foreach($assignedUsers as $user)
-                            <option selected>{{ $user->name }} ({{ $user->email }})</option>
+                    <select name="assigned_user_ids[]" class="form-control" multiple>
+                        @foreach($users as $user)
+                            @if(isset($service_provider) && $user->service_provider_id == $service_provider->id)
+                                <option value="{{ $user->id }}" selected>{{ $user->name }} ({{ $user->email }})</option>
+                            @endif
                         @endforeach
                     </select>
-                    @if($assignedUsers->isEmpty())
+                    @if(!isset($service_provider) || $users->where('service_provider_id', $service_provider->id)->isEmpty())
                         <p class="text-muted">No users assigned yet.</p>
                     @else
-                    <small class="text-muted">These users are already assigned to this service provider</small>
+                        <small class="text-muted">Select users to unassign from this service provider</small>
                     @endif
                 </div>
 
                 <div class="col-md-6">
-                    <label>Assign New Users (Unassigned)</label>
+                    <label>Assign New Users</label>
                     <select name="user_ids[]" class="form-control" multiple>
-                        @foreach($unassignedUsers as $user)
-                            <option value="{{ $user->id }}">{{ $user->name }} ({{ $user->email }})</option>
+                        @foreach($users as $user)
+                            @if($user->service_provider_id === null || (isset($service_provider) && $user->service_provider_id != $service_provider->id))
+                                <option value="{{ $user->id }}">{{ $user->name }} ({{ $user->email }})</option>
+                            @endif
                         @endforeach
                     </select>
-                    <small class="text-muted">Hold Ctrl or Cmd to select multiple</small>
+                    <small class="text-muted">Hold Ctrl or Cmd to select multiple users to assign</small>
                     @error('user_ids') <div class="text-danger">{{ $message }}</div> @enderror
                 </div>
             </div>
-
-
 
             <div class="mb-3">
                 <label>Logo</label><br>
