@@ -17,7 +17,17 @@ class ClientController extends Controller
      */
     public function index(): View
     {
-        $clients = Client::with("company", "travelAgency")->with('user')->paginate(30);
+        $clients = Client::with(["company", "travelAgency", "user", "invoices.payments"])->paginate(30);
+        
+        // Calculate due payment for each client
+        foreach ($clients as $client) {
+            $totalAmount = $client->invoices->sum('total_amount');
+            $totalPaid = $client->invoices->sum(function($invoice) {
+                return $invoice->payments->sum('amount');
+            });
+            $client->due_payment = $totalAmount - $totalPaid;
+        }
+        
         return view('client.index', ['clients' => $clients]);
     }
 
@@ -224,5 +234,33 @@ class ClientController extends Controller
     {
         Client::destroy($id);
         return json_encode(['status' => true, 'message' => 'Client deleted successfully!']);
+    }
+
+    public function duePaymentTemplate($id): View
+    {
+        $client = Client::with(['travelAgency', 'invoices.payments'])->find($id);
+        
+        // Calculate due payment
+        $totalAmount = $client->invoices->sum('total_amount');
+        $totalPaid = $client->invoices->sum(function($invoice) {
+            return $invoice->payments->sum('amount');
+        });
+        $client->due_payment = $totalAmount - $totalPaid;
+        
+        return view('client.due_payment_template', ['client' => $client]);
+    }
+
+    public function emailTemplate($id): View
+    {
+        $client = Client::with(['travelAgency', 'invoices.payments'])->find($id);
+        
+        // Calculate due payment
+        $totalAmount = $client->invoices->sum('total_amount');
+        $totalPaid = $client->invoices->sum(function($invoice) {
+            return $invoice->payments->sum('amount');
+        });
+        $client->due_payment = $totalAmount - $totalPaid;
+        
+        return view('client.email_template', ['client' => $client]);
     }
 }

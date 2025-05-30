@@ -19,7 +19,8 @@ class Client extends Model
         "father_name",
         "company_id",
         "passport",
-        "passport_file"
+        "passport_file",
+        "service_provider_id"
     ];
 
     /**
@@ -46,4 +47,8 @@ class Client extends Model
         return $this->belongsTo(ServiceProvider::class);
     }
 
+    public function invoices()
+    {
+        return $this->hasMany(Invoice::class);
+    }
 }

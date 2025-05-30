@@ -101,6 +101,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/client/listing', [ClientController::class, 'clientListing'])->name('clientListing');
     Route::get('/client/search', [ClientController::class, 'search'])->name('clientSearch');
     Route::get('/client/{id}/details', [ClientController::class, 'details'])->name("clientDetails");
+    Route::get('/client/{id}/due-payment-template', [ClientController::class, 'duePaymentTemplate'])->name("client.due.payment.template");
+    Route::get('/client/{id}/email-template', [ClientController::class, 'emailTemplate'])->name("client.email.template");
     Route::get('/client/{id}/edit', [ClientController::class, 'edit']);
     Route::post('/client/{id}/update', [ClientController::class, 'update']);
     Route::post('/client/{id}/file-upload', [ClientController::class, 'fileUpload']);

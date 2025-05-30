@@ -13,7 +13,7 @@ class User extends Authenticatable
 {
     use HasRoles, HasFactory, Notifiable, BelongsToServiceProvider;
 
-    protected $fillable = ["name", "email", "password"];
+    protected $fillable = ["name", "email", "password", "service_provider_id"];
     public function serviceProvider()
     {
         return $this->belongsTo(ServiceProvider::class);

@@ -15,7 +15,8 @@ class Payment extends Model
         "amount",
         "payment_mode_id",
         "transaction_id",
-        "created_by"
+        "created_by",
+        "service_provider_id"
     ];
 
     public function paymentMode()

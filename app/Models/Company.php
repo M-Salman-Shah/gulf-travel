@@ -19,7 +19,8 @@ class Company extends Model
             "email",
             "partner",
             "license",
-            "establishment_card"
+            "establishment_card",
+            "service_provider_id"
         ];
 
     public function partners()
