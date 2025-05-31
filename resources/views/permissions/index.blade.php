@@ -2,10 +2,12 @@
 
 @section('content')
     <div class="bg-light p-4 rounded">
-        <h2>Permissions</h2>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="mb-0">Permissions</h2>
+            <a href="{{ route('permissions.create') }}" class="btn btn-primary">Add permissions</a>
+        </div>
         <div class="lead">
             Manage your permissions here.
-            <a href="{{ route('permissions.create') }}" class="btn btn-primary btn-sm float-right">Add permissions</a>
         </div>
 
         <div class="mt-2">

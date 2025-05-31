@@ -3,15 +3,13 @@
 @section('content')
     <div class="content">
         <div class="card">
-            <div class="card-header">
-                <h5>Companies</h5>
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Companies</h5>
+                <button onclick="editCompany(0)" class="btn btn-primary">
+                    Add New Company
+                </button>
             </div>
-            <div class=" card-body">
-                <div class="text-end">
-                    <button onclick="editCompany(0)" class="btn btn-primary my-3"  style="margin: 5px">
-                        Add New Company
-                    </button>
-                </div>
+            <div class="card-body">
                 <table class="table table-hover table-bordered  ">
                     <thead>
                     <tr>

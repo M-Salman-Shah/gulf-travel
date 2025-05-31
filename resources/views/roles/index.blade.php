@@ -2,10 +2,12 @@
 
 @section('content')
     <div class="bg-light p-4 rounded">
-        <h1>Roles</h1>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="mb-0">Roles</h1>
+            <a href="{{ route('roles.create') }}" class="btn btn-primary">Add role</a>
+        </div>
         <div class="lead">
             Manage your roles here.
-            <a href="{{ route('roles.create') }}" class="btn btn-primary btn-sm float-right">Add role</a>
         </div>
 
         <div class="mt-2">

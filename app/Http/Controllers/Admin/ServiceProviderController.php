@@ -107,7 +107,18 @@ class ServiceProviderController extends Controller
 
     public function destroy(ServiceProvider $service_provider)
     {
-        $service_provider->delete();
-        return redirect()->route('service-providers.index')->with('success', 'Service Provider deleted successfully.');
+        try {
+            $service_provider->delete();
+            return redirect()->route('service-providers.index')->with('success', 'Service Provider deleted successfully.');
+        } catch (\Illuminate\Database\QueryException $e) {
+            if ($e->getCode() == 23000) { // Integrity constraint violation
+                return response()->json([
+                    'message' => 'Cannot delete this service provider because it has Assigned Users. Please reassign or delete the Assigned Users first.'
+                ], 409);
+            }
+            return response()->json([
+                'message' => 'An error occurred while deleting the service provider. Please try again.'
+            ], 500);
+        }
     }
 }

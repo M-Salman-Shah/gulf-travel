@@ -3,15 +3,13 @@
 @section('content')
     <div class="content">
         <div class="card">
-            <div class="card-header">
+            <div class="card-header d-flex justify-content-between align-items-center">
                 <h5>Clients</h5>
+                <button onclick="editClient(0)" class="btn btn-primary">
+                    Add New Client
+                </button>
             </div>
             <div class=" card-body">
-                <div class="text-end">
-                    <button onclick="editClient(0)" class="btn btn-primary my-3" style="margin: 5px">
-                        Add New Client
-                    </button>
-                </div>
                 <div class="d-flex justify-content-start align-items-center mb-3">
                     <form action="{{ route('clientSearch') }}" id="searchForm" class="d-flex align-items-center">
 
