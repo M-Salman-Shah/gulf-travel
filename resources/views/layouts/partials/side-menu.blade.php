@@ -45,13 +45,14 @@
             $menuItems = [
                 ['can' => null, 'route' => 'clients', 'is' => 'client*', 'img' => '/theme/5.svg', 'label' => 'Clients'],
                 ['can' => null, 'route' => 'invoices', 'is' => 'invoice*', 'img' => '/theme/6.svg', 'label' => 'Invoices'],
-                ['can' => null, 'route' => 'company', 'is' => 'company*', 'img' => '/theme/8.svg', 'label' => 'Company'],
-                ['can' => null, 'route' => 'partner', 'is' => 'partner*', 'img' => '/theme/9.svg', 'label' => 'Partner'],
                 ['can' => null, 'route' => 'travel-agency', 'is' => 'travel-agency*', 'img' => '/theme/10.svg', 'label' => 'Travel Agencies'],
-                ['can' => null, 'route' => null, 'href' => '/xyz', 'is' => 'xyz*', 'img' => '/theme/11.svg', 'label' => 'XYZ', 'class' => 'd-none'],
                 ['can' => null, 'route' => 'users', 'is' => 'user*', 'img' => '/theme/7.svg', 'label' => 'Users'],
                 ['can' => null, 'route' => 'permissions.index', 'is' => 'permissions*', 'img' => '/theme/3.svg', 'label' => 'Permissions'],
                 ['can' => null, 'route' => 'roles.index', 'href' => '/roles', 'is' => 'roles*', 'img' => '/theme/4.svg', 'label' => 'Roles'],
+                ['can' => null, 'route' => 'company', 'is' => 'company*', 'img' => '/theme/8.svg', 'label' => 'Company'],
+                ['can' => null, 'route' => 'partner', 'is' => 'partner*', 'img' => '/theme/9.svg', 'label' => 'Partner'],
+                
+                ['can' => null, 'route' => null, 'href' => '/xyz', 'is' => 'xyz*', 'img' => '/theme/11.svg', 'label' => 'XYZ', 'class' => 'd-none'],
                 ['can' => null, 'route' => null, 'href' => '/receivedAmounts', 'is' => 'received*', 'img' => '/theme/22.svg', 'label' => 'Received Amount'],
                 ['can' => null, 'route' => 'compare', 'is' => 'compare*', 'img' => '/theme/15.svg', 'label' => 'compare'],
                 ['can' => null, 'route' => 'service-providers.index', 'is' => 'service-providers*', 'img' => '/theme/13.svg', 'label' => 'Service Providers'],

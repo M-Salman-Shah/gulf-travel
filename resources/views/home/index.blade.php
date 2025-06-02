@@ -17,18 +17,26 @@
             </div>
         </div>
         <div class="row text-center">
-           @foreach($cards as $card)
-                <div class="col-md-4 col-lg-3 mb-4">
-                    <div class="card border-0 shadow-sm" style="background-color:{{ $card['bgColor'] }} ;">
-                        <div class="card-header bg-dark text-light">
-                            {{ $card['title'] }}
-                        </div>
-                        <div class="card-body">
-                            <p class="display-6 text-dark">{{ $card['count'] }}</p>
+            @foreach($cards as $card)
+                @if($card['count'] === 'line')
+                    </div>
+                    <div class="col-12 mb-4">
+                        <h3 class="text-dark border-bottom pb-2">{{ $card['title'] }}</h3>
+                    </div>
+                    <div class="row text-center">
+                @else
+                    <div class="col-md-4 col-lg-3 mb-4">
+                        <div class="card border-0 shadow-sm" style="background-color:{{ $card['bgColor'] }};">
+                            <div class="card-header bg-dark text-light">
+                                {{ $card['title'] }}
+                            </div>
+                            <div class="card-body">
+                                <p class="display-6 text-dark">{{ $card['count'] }}</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-           @endforeach
+                @endif
+            @endforeach
         </div>
     </div>
 @endsection
