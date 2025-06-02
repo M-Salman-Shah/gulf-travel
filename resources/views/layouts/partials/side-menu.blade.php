@@ -1,7 +1,8 @@
 <div class="side-menu ">
     <ul class="p-0 m-0">
         <li>
-            <a href="{{route("home")}}" class="menu-link text-decoration-none text-black
+            <a href="{{ route('home') }}"
+                class="menu-link text-decoration-none text-black
             {{ Request::is('home*') ? 'bg-success text-white' : '' }}">
                 <div class="test ">
                     <div class="s-logo px-3 ">
@@ -17,7 +18,8 @@
             </a>
         </li>
         <li>
-            <a href="#" class="menu-link text-decoration-none text-black d-none
+            <a href="#"
+                class="menu-link text-decoration-none text-black d-none
             {{ Request::is('#') ? 'bg-success text-white' : '' }}">
                 <div class="test">
                     <div class="s-logo px-3">
@@ -51,28 +53,29 @@
                 ['can' => null, 'route' => 'roles.index', 'href' => '/roles', 'is' => 'roles*', 'img' => '/theme/4.svg', 'label' => 'Roles'],
                 ['can' => null, 'route' => 'company', 'is' => 'company*', 'img' => '/theme/8.svg', 'label' => 'Company'],
                 ['can' => null, 'route' => 'partner', 'is' => 'partner*', 'img' => '/theme/9.svg', 'label' => 'Partner'],
-                
+                ['can' => null, 'route' => 'payment.history', 'is' => 'payment-history*', 'img' => '/theme/14.svg', 'label' => 'Payment History'],
                 ['can' => null, 'route' => null, 'href' => '/xyz', 'is' => 'xyz*', 'img' => '/theme/11.svg', 'label' => 'XYZ', 'class' => 'd-none'],
                 ['can' => null, 'route' => null, 'href' => '/receivedAmounts', 'is' => 'received*', 'img' => '/theme/22.svg', 'label' => 'Received Amount'],
                 ['can' => null, 'route' => 'compare', 'is' => 'compare*', 'img' => '/theme/15.svg', 'label' => 'compare'],
+                
                 ['can' => null, 'route' => 'service-providers.index', 'is' => 'service-providers*', 'img' => '/theme/13.svg', 'label' => 'Service Providers'],
                 ['can' => null, 'route' => 'logout', 'is' => 'logout*', 'img' => '/theme/12.svg', 'label' => 'Logout'],
             ];
 
-
         @endphp
 
-        @foreach($menuItems as $item)
+        @foreach ($menuItems as $item)
             @php
                 $hasAccess = is_null($item['can']) || Gate::allows($item['can']);
                 $isActive = Request::is($item['is']) ? 'bg-success text-white' : '';
                 $customClass = $item['class'] ?? '';
-                $url = isset($item['route']) ? route($item['route']) : ($item['href'] ?? '#');
+                $url = isset($item['route']) ? route($item['route']) : $item['href'] ?? '#';
             @endphp
 
-            @if($hasAccess)
+            @if ($hasAccess)
                 <li>
-                    <a href="{{ $url }}" class="menu-link text-decoration-none text-black {{ $customClass }} {{ $isActive }}">
+                    <a href="{{ $url }}"
+                        class="menu-link text-decoration-none text-black {{ $customClass }} {{ $isActive }}">
                         <div class="s-logo px-3">
                             <img src="{{ $item['img'] }}" alt="">
                             <div class="s-title">

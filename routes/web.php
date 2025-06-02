@@ -25,6 +25,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\XyzController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ServiceProviderController;
+use App\Http\Controllers\PaymentHistoryController;
 
 Route::post('/check-email', [PartnerController::class, 'checkEmail'])->name('checkPartnerEmail');
 
@@ -107,16 +108,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/client/{id}/update', [ClientController::class, 'update']);
     Route::post('/client/{id}/file-upload', [ClientController::class, 'fileUpload']);
     Route::delete('/client/{id}/delete', [ClientController::class, 'destroy']);
-    
+
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-
 });
 
 
-Route::group(['middleware' => ['auth','permission']], function () {
+Route::group(['middleware' => ['auth', 'permission']], function () {
 
     Route::get("/invoice", [InvoiceController::class, 'index'])->name("invoices");
     Route::get("/invoice/search", [InvoiceController::class, 'search'])->name("searchInvoices");
@@ -141,13 +141,15 @@ Route::group(['middleware' => ['auth','permission']], function () {
     Route::resource('roles', RolesController::class);
     Route::resource('permissions', PermissionsController::class);
 
-    Route::get('/receivedAmounts',[ReceivedAmountsController::class , 'index'])->name('receivedAmounts');
-    Route::get('/receivedAmount/{id}/edit',[ReceivedAmountsController::class , 'edit'])->name('receivedAmount.edit');
-    Route::post('/receivedAmount/{id}/update',[ReceivedAmountsController::class , 'update'])->name('receivedAmount.update');
-    Route::delete('/receivedAmount/{id}/destroy',[ReceivedAmountsController::class , 'destroy'])->name('receivedAmount.destroy');
-    Route::get('/receivedAmount/search',[ReceivedAmountsController::class , 'search'])->name('receivedAmounts.search');
+    Route::get('/receivedAmounts', [ReceivedAmountsController::class, 'index'])->name('receivedAmounts');
+    Route::get('/receivedAmount/{id}/edit', [ReceivedAmountsController::class, 'edit'])->name('receivedAmount.edit');
+    Route::post('/receivedAmount/{id}/update', [ReceivedAmountsController::class, 'update'])->name('receivedAmount.update');
+    Route::delete('/receivedAmount/{id}/destroy', [ReceivedAmountsController::class, 'destroy'])->name('receivedAmount.destroy');
+    Route::get('/receivedAmount/search', [ReceivedAmountsController::class, 'search'])->name('receivedAmounts.search');
 
-    Route::get('/compare',[CompareController::class , 'index'])->name('compare');
+    Route::get('/compare', [CompareController::class, 'index'])->name('compare');
+
+    Route::get('/payment-history', [PaymentHistoryController::class, 'index'])->name('payment.history');
 });
 
 Route::middleware(['role:super_admin'])->prefix('admin')->group(function () {

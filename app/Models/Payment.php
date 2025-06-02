@@ -8,7 +8,7 @@ use App\Traits\BelongsToServiceProvider;
 
 class Payment extends Model
 {
-    use HasFactory , BelongsToServiceProvider;
+    use HasFactory, BelongsToServiceProvider;
 
     protected $fillable = [
         "invoice_id",
@@ -26,5 +26,10 @@ class Payment extends Model
     public function serviceProvider()
     {
         return $this->belongsTo(ServiceProvider::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 }
