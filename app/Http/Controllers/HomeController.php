@@ -8,10 +8,40 @@ use App\Models\Partner;
 use App\Models\Payment;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\Traits\HasRoles;
 
 class HomeController extends Controller
 {
-    public function index(Request $request){
+    use HasRoles;
+
+    public function index(Request $request)
+    {
+        // Assign all route names as permissions to super admin role
+        if (auth()->check() && auth()->user()->roles->contains('name', 'super_admin')) {
+            $superAdminRole = Role::findByName('super_admin');
+
+            // Get all named routes
+            $routes = collect(Route::getRoutes())->filter(function ($route) {
+                return $route->getName() !== null;
+            })->map(function ($route) {
+                return $route->getName();
+            })->unique()->values()->toArray();
+
+            // Create permissions for each route if they don't exist
+            foreach ($routes as $routeName) {
+                Permission::firstOrCreate(['name' => $routeName]);
+            }
+
+            // Get all permissions (including newly created ones)
+            $allPermissions = Permission::all();
+
+            // Sync all permissions to super admin role
+            $superAdminRole->syncPermissions($allPermissions);
+        }
+
         // Check if the welcome message has been shown
         $welcomeMessage = $request->session()->get('welcome_message_shown', false);
 
@@ -30,39 +60,39 @@ class HomeController extends Controller
         $sevenDaysLater = Carbon::now()->addDays(4);
         $expiringClientsVisa = Client::whereBetween('visa_expiry_date', [$currentDate->toDateString(), $sevenDaysLater->toDateString()])->count();
 
-        $expiredClientsVisa = Client::where('visa_expiry_date', "<" , $currentDate->toDateString())->count();
+        $expiredClientsVisa = Client::where('visa_expiry_date', "<", $currentDate->toDateString())->count();
 
         $cards = [
             ["title" => "Totals", "count" => "line"],
 
-            ["title" => "Clients", "count" => Client::count(),"bgColor"=>"#f8e1b4"],
-            ["title" => "Payments", "count" =>$TotalPayments ,"bgColor"=>"#ffe4b3"],
-            ["title" => "Received payment", "count" => $TotalReceived,"bgColor"=>"#fff3e0"],
-            ["title" => "Due Payment", "count" => $totalDue,"bgColor"=>"#fce1a7"],
-            ["title" => "Expired Visas", "count" =>$expiredClientsVisa ,"bgColor"=>"#f37e7e"],
-            ["title" => "Near to Expiry Visas", "count" =>$expiringClientsVisa ,"bgColor"=>"#f37e7e"],
+            ["title" => "Clients", "count" => Client::count(), "bgColor" => "#f8e1b4"],
+            ["title" => "Payments", "count" => $TotalPayments, "bgColor" => "#ffe4b3"],
+            ["title" => "Received payment", "count" => $TotalReceived, "bgColor" => "#fff3e0"],
+            ["title" => "Due Payment", "count" => $totalDue, "bgColor" => "#fce1a7"],
+            ["title" => "Expired Visas", "count" => $expiredClientsVisa, "bgColor" => "#f37e7e"],
+            ["title" => "Near to Expiry Visas", "count" => $expiringClientsVisa, "bgColor" => "#f37e7e"],
 
             ["title" => "Pending", "count" => "line"],
 
-            ["title" => "Passport", "count" => Client::whereNull('passport_file')->count(),"bgColor"=>"#ffadad"],
-            ["title" => "ID Card", "count" => Client::whereNull('id_card_file')->count(),"bgColor"=>"#ffd6a5"],
-            ["title" => "Images", "count" => Client::whereNull('image')->count(),"bgColor"=>"#fdffb6"],
-            ["title" => "tour visas / Cancellation papers", "count" => Client::whereNull('tour_visa')->count(),"bgColor"=>"#caffbf"],
+            ["title" => "Passport", "count" => Client::whereNull('passport_file')->count(), "bgColor" => "#ffadad"],
+            ["title" => "ID Card", "count" => Client::whereNull('id_card_file')->count(), "bgColor" => "#ffd6a5"],
+            ["title" => "Images", "count" => Client::whereNull('image')->count(), "bgColor" => "#fdffb6"],
+            ["title" => "tour visas / Cancellation papers", "count" => Client::whereNull('tour_visa')->count(), "bgColor" => "#caffbf"],
 
             ["title" => "Pending", "count" => "line"],
 
-            ["title" => "MOL (MB)", "count" => Client::whereNull('md')->count(),"bgColor"=>"#a0c4ff"],
-            ["title" => "Offer letter ( ST )", "count" => Client::whereNull('st')->count(),"bgColor"=>"#bdb2ff"],
-            ["title" => "Labour Cards", "count" => Client::whereNull('labour_card')->count(),"bgColor"=>"#ffc6ff"],
-            ["title" => "Visas", "count" => Client::whereNull('resident_visa')->count(),"bgColor"=>"#9bf6ff"],
-            ["title" => "Change status ", "count" => Client::whereNull('visa_change_status')->count(),"bgColor"=>"#9b16ff"],
-            ["title" => "Medical", "count" => Client::whereNull('medical_id')->count(),"bgColor"=>"#fffffc"],
-            ["title" => "Emirates IDs", "count" => Client::whereNull('emirates_id')->count(),"bgColor"=>"#fdfd96"],
-            ["title" => "Visa Stamping", "count" => Client::whereNull('visa_stamping')->count(),"bgColor"=>"#dcedc1"],
+            ["title" => "MOL (MB)", "count" => Client::whereNull('md')->count(), "bgColor" => "#a0c4ff"],
+            ["title" => "Offer letter ( ST )", "count" => Client::whereNull('st')->count(), "bgColor" => "#bdb2ff"],
+            ["title" => "Labour Cards", "count" => Client::whereNull('labour_card')->count(), "bgColor" => "#ffc6ff"],
+            ["title" => "Visas", "count" => Client::whereNull('resident_visa')->count(), "bgColor" => "#9bf6ff"],
+            ["title" => "Change status ", "count" => Client::whereNull('visa_change_status')->count(), "bgColor" => "#9b16ff"],
+            ["title" => "Medical", "count" => Client::whereNull('medical_id')->count(), "bgColor" => "#fffffc"],
+            ["title" => "Emirates IDs", "count" => Client::whereNull('emirates_id')->count(), "bgColor" => "#fdfd96"],
+            ["title" => "Visa Stamping", "count" => Client::whereNull('visa_stamping')->count(), "bgColor" => "#dcedc1"],
 
-            ["title" => "Degrees", "count" => Client::whereNull('degree')->count(),"bgColor"=>"#ffb6b9"],
+            ["title" => "Degrees", "count" => Client::whereNull('degree')->count(), "bgColor" => "#ffb6b9"],
         ];
 
-        return view('home.index', compact('showWelcomeMessage','cards'));
+        return view('home.index', compact('showWelcomeMessage', 'cards'));
     }
 }
