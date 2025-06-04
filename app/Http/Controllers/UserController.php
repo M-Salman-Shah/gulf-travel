@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\DB;
 
 class UserController extends Controller
 {
@@ -16,7 +17,12 @@ class UserController extends Controller
 
     public function userListing()
     {
-        $users = User::get();
+        $query = User::with('serviceProvider');
+        if (auth()->user()->roles->contains('name', 'super_admin')) {
+            // For super admin, remove the global scope
+            $query->withoutGlobalScope('provider');
+        }
+        $users = $query->get();
         return view('user.listing', ['users' => $users]);
     }
 
@@ -32,7 +38,6 @@ class UserController extends Controller
         }
         return view('user.edit', ["id" => $id ?? 0, "userRoles" => $userRoles, 'user' => $user, 'roles' => $roles]);
     }
-
 
     public function details($id)
     {
@@ -67,7 +72,14 @@ class UserController extends Controller
 
     public function destroy($id): string
     {
-        User::destroy($id);
-        return json_encode(['status' => true, 'message' => 'User deleted successfully!']);
+        try {
+            User::destroy($id);
+            return json_encode(['status' => true, 'message' => 'User deleted successfully!']);
+        } catch (\Exception $e) {
+            if (str_contains($e->getMessage(), 'foreign key constraint fails')) {
+                return json_encode(['status' => false, 'message' => 'Cannot delete this user because they are assigned to one or more clients. Please reassign the clients to another user first.']);
+            }
+            return json_encode(['status' => false, 'message' => 'Error deleting user: ' . $e->getMessage()]);
+        }
     }
 }

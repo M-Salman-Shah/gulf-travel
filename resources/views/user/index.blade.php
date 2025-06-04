@@ -17,6 +17,9 @@
                         <th>Name</th>
                         <th>Email</th>
                         <th>Role</th>
+                        @if(auth()->user()->roles->contains('name', 'super_admin'))
+                            <th>Service Provider</th>
+                        @endif
                         <th>Action</th>
                     </tr>
                     </thead>

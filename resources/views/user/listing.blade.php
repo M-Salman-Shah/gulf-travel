@@ -9,6 +9,11 @@
                 {{ $role->name }}
             @endforeach
         </td>
+        @if(auth()->user()->roles->contains('name', 'super_admin'))
+            <td>
+                {{ $user->serviceProvider ? $user->serviceProvider->name : 'No Service Provider' }}
+            </td>
+        @endif
         <td>
             @can("user.edit")
                 <button onclick="editUser({{$user->id}})" class="btn btn-primary btn-sm m-1 rounded-pill">Edit</button>
