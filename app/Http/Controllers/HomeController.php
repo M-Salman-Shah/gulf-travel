@@ -30,9 +30,24 @@ class HomeController extends Controller
                 return $route->getName();
             })->unique()->values()->toArray();
 
-            // Create permissions for each route if they don't exist
-            foreach ($routes as $routeName) {
-                Permission::firstOrCreate(['name' => $routeName]);
+            // Get all existing permissions
+            $existingPermissions = Permission::all();
+            $existingPermissionNames = $existingPermissions->pluck('name')->toArray();
+
+            // Find permissions that need to be created (routes that don't have permissions)
+            $permissionsToCreate = array_diff($routes, $existingPermissionNames);
+
+            // Find permissions that need to be deleted (permissions for routes that no longer exist)
+            $permissionsToDelete = array_diff($existingPermissionNames, $routes);
+
+            // Create new permissions
+            foreach ($permissionsToCreate as $routeName) {
+                Permission::create(['name' => $routeName]);
+            }
+
+            // Delete permissions for removed routes
+            if (!empty($permissionsToDelete)) {
+                Permission::whereIn('name', $permissionsToDelete)->delete();
             }
 
             // Get all permissions (including newly created ones)

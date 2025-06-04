@@ -22,7 +22,6 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\RolesController;
 use App\Http\Controllers\TravelAgencyController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\XyzController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ServiceProviderController;
 use App\Http\Controllers\PaymentHistoryController;
@@ -58,18 +57,6 @@ Route::middleware('auth')->group(function () {
 
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout.destroy');
-
-    Route::resource('xyz', XyzController::class)->names([
-        'index' => 'xyz.index',
-        'create' => 'xyz.create',
-        'store' => 'xyz.store',
-        'show' => 'xyz.show',
-        'edit' => 'xyz.edit',
-        'update' => 'xyz.update',
-        'destroy' => 'xyz.destroy',
-    ]);
-
-    Route::get('/xyzs', [XyzController::class, 'test2'])->name('xyz.test2');
 
     Route::get('/', [HomeController::class, 'index'])->name("home");
 
