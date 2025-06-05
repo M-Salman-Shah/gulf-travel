@@ -17,18 +17,24 @@ class UserController extends Controller
 
     public function userListing()
     {
-        $query = User::with('serviceProvider');
-        if (auth()->user()->roles->contains('name', 'super_admin')) {
-            // For super admin, remove the global scope
-            $query->withoutGlobalScope('provider');
-        }
-        $users = $query->get();
+        $users = User::with('serviceProvider')->get();
         return view('user.listing', ['users' => $users]);
     }
 
     public function edit($id)
     {
-        $roles = Role::all();
+        // Get roles based on user's access level
+        $query = Role::query();
+        
+        if (!auth()->user()->roles->contains('name', 'super_admin')) {
+            // For non-super admin users, only show roles from their service provider
+            // and exclude super_admin, provider_admin, and developer roles
+            $query->whereNotIn('name', ['super_admin', 'provider_admin', 'developer'])
+                  ->where('service_provider_id', auth()->user()->service_provider_id);
+        }
+        
+        $roles = $query->orderBy('name')->get();
+        
         $user = User::where('id', $id)->first();
         $userRoles = [];
         if ($id > 0) {
@@ -54,8 +60,19 @@ class UserController extends Controller
             $message = "this email already exist";
             return json_encode(['status' => true, 'message' => $message]);
         }
+
+        // Check if user is trying to assign restricted roles
+        if (!auth()->user()->roles->contains('name', 'super_admin')) {
+            $restrictedRoles = ['super_admin', 'provider_admin', 'developer'];
+            $requestedRoles = is_array($request->get('role')) ? $request->get('role') : [$request->get('role')];
+            
+            if (array_intersect($restrictedRoles, $requestedRoles)) {
+                return json_encode(['status' => false, 'message' => 'You do not have permission to assign these roles']);
+            }
+        }
+
         $user = User::find($id);
-        if (!$user) $user = new  User();
+        if (!$user) $user = new User();
         $user->name = $request->name;
         $user->email = $request->email;
         if ($request->password) {

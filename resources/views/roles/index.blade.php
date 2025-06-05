@@ -11,19 +11,34 @@
         </div>
 
         <div class="mt-2">
-            @include('layouts.partials.messages')
+            @if(session('error'))
+                <div class="alert alert-danger">
+                    {{ session('error') }}
+                </div>
+            @endif
+            @if(session('success'))
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
+            @endif
         </div>
 
         <table class="table table-bordered">
           <tr>
              <th width="1%">No</th>
              <th>Name</th>
+             @if(auth()->user()->roles->contains('name', 'super_admin'))
+                <th>Service Provider</th>
+             @endif
              <th width="3%" colspan="3">Action</th>
           </tr>
             @foreach ($roles as $key => $role)
             <tr>
                 <td>{{ $key+1 }}</td>
                 <td>{{ $role->name }}</td>
+                @if(auth()->user()->roles->contains('name', 'super_admin'))
+                    <td>{{ $role->serviceProvider ? $role->serviceProvider->name : 'System Role' }}</td>
+                @endif
                 <td>
                     <a class="btn btn-info btn-sm" href="{{ route('roles.show', $role->id) }}">Show</a>
                 </td>
