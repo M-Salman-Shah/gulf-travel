@@ -5,7 +5,7 @@
     <div class="content">
         <div class="card">
             <div class="card-header">
-                <h5>Payment</h5>
+                <h5>Payments</h5>
             </div>
             <div class=" card-body">
                 <div class="text-end">

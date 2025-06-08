@@ -38,6 +38,7 @@ class PaymentController extends Controller
         $payment->payment_mode_id = $request->payment_mode_id;
         $payment->transaction_id = $request->transaction_id;
         $payment->created_by = auth()->user()->id;
+        $payment->service_provider_id = auth()->user()->service_provider_id; // 🔐 Ensure tenant separation
         $payment->save();
 
 

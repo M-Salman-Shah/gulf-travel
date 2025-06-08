@@ -15,17 +15,27 @@ class ClientController extends Controller
     /**
      * @return View
      */
-    public function index() : View
+    public function index(): View
     {
-        $clients = Client::with("company","travelAgency")->with('user')->paginate(30);
-        return view('client.index',['clients' => $clients]);
+        $clients = Client::with(["company", "travelAgency", "user", "invoices.payments"])->paginate(30);
+        
+        // Calculate due payment for each client
+        foreach ($clients as $client) {
+            $totalAmount = $client->invoices->sum('total_amount');
+            $totalPaid = $client->invoices->sum(function($invoice) {
+                return $invoice->payments->sum('amount');
+            });
+            $client->due_payment = $totalAmount - $totalPaid;
+        }
+        
+        return view('client.index', ['clients' => $clients]);
     }
 
     /**
      * @param Request $request
      * @return View
      */
-    public function search(Request $request) : View
+    public function search(Request $request): View
     {
         $query = Client::query();
 
@@ -55,11 +65,11 @@ class ClientController extends Controller
         $client = Client::where('id', $id)->first();
         $companies = Company::all();
         $salesPerson = DB::table('users')
-            ->join('model_has_roles','id','=','model_id')
-            ->where('role_id','!=',1)->get();
+            ->join('model_has_roles', 'id', '=', 'model_id')
+            ->where('role_id', '!=', 1)->get();
         $travel_agencies = TravelAgency::all();
         $previous_travel_agency = TravelAgency::find($client?->travel_agency_id);
-        return view('client.edit', ["id" => $id, 'client' => $client, "companies" => $companies,'salesPerson' => $salesPerson,'travel_agencies'=>$travel_agencies,'previous_travel_agency'=>$previous_travel_agency]);
+        return view('client.edit', ["id" => $id, 'client' => $client, "companies" => $companies, 'salesPerson' => $salesPerson, 'travel_agencies' => $travel_agencies, 'previous_travel_agency' => $previous_travel_agency]);
     }
 
     public function details($id): View
@@ -74,11 +84,11 @@ class ClientController extends Controller
             ["title" => "MD", "column" => "md", "file" => $client->md, "path" => "md"],
             ["title" => "ST", "column" => "st", "file" => $client->st, "path" => "st"],
             ["title" => "Labour Card", "column" => "labour_card", "file" => $client->labour_card, "path" => "labour_card"],
-            ["title" => "Medical ID", "column" => "medical_id", "file" =>$client->medical_id, "path" => "medical_id"],
-            ["title" => "Emirates ID", "column" => "emirates_id", "file" =>$client->emirates_id, "path" => "emirates_id"],
-            ["title" => "Degree", "column" => "degree", "file" =>$client->degree, "path" => "degree"],
-            ["title" => "Visa Stamping", "column" => "visa_stamping", "file" =>$client->visa_stamping, "path" => "visa_stamping"],
-            ["title" => "Visa Change Status", "column" => "visa_change_status", "file" =>$client->visa_change_status, "path" => "visa_change_status"],
+            ["title" => "Medical ID", "column" => "medical_id", "file" => $client->medical_id, "path" => "medical_id"],
+            ["title" => "Emirates ID", "column" => "emirates_id", "file" => $client->emirates_id, "path" => "emirates_id"],
+            ["title" => "Degree", "column" => "degree", "file" => $client->degree, "path" => "degree"],
+            ["title" => "Visa Stamping", "column" => "visa_stamping", "file" => $client->visa_stamping, "path" => "visa_stamping"],
+            ["title" => "Visa Change Status", "column" => "visa_change_status", "file" => $client->visa_change_status, "path" => "visa_change_status"],
         ];
         return view('client.details', ["id" => $id, 'client' => $client, "documents" => $documents]);
     }
@@ -86,7 +96,8 @@ class ClientController extends Controller
     public function update(Request $request, $id)
     {
         $client = Client::find($id);
-        if (!$client) $client = new  Client();
+        if (!$client)
+            $client = new Client();
 
         $client->name = $request->name;
         $client->gender = $request->gender;
@@ -102,6 +113,7 @@ class ClientController extends Controller
         $client->visa_expiry_date = $request->visa_expiry_date;
         $client->sales_person_id = $request->integer('sales_person');
         $client->travel_agency_id = $request->get("travel_agency_id");
+        $client->service_provider_id = auth()->user()->service_provider_id; // 🔐 Ensure tenant separation
         $client->save();
 
         $message = $id ? 'Client updated successfully!' : 'Client added successfully!';
@@ -139,7 +151,7 @@ class ClientController extends Controller
         if (!$client) {
             return "Client not found";
         }
-        $client = new  Client();
+        $client = new Client();
 
         if ($request->hasFile('passport')) {
             $file = $this->generateFileName();
@@ -222,5 +234,33 @@ class ClientController extends Controller
     {
         Client::destroy($id);
         return json_encode(['status' => true, 'message' => 'Client deleted successfully!']);
+    }
+
+    public function duePaymentTemplate($id): View
+    {
+        $client = Client::with(['travelAgency', 'invoices.payments'])->find($id);
+        
+        // Calculate due payment
+        $totalAmount = $client->invoices->sum('total_amount');
+        $totalPaid = $client->invoices->sum(function($invoice) {
+            return $invoice->payments->sum('amount');
+        });
+        $client->due_payment = $totalAmount - $totalPaid;
+        
+        return view('client.due_payment_template', ['client' => $client]);
+    }
+
+    public function emailTemplate($id): View
+    {
+        $client = Client::with(['travelAgency', 'invoices.payments'])->find($id);
+        
+        // Calculate due payment
+        $totalAmount = $client->invoices->sum('total_amount');
+        $totalPaid = $client->invoices->sum(function($invoice) {
+            return $invoice->payments->sum('amount');
+        });
+        $client->due_payment = $totalAmount - $totalPaid;
+        
+        return view('client.email_template', ['client' => $client]);
     }
 }

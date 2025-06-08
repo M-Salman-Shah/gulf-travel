@@ -24,6 +24,7 @@ class TravelAgencyController extends Controller
         ]);
         $p = new TravelAgency;
         $p->name = $request->get("name");
+        $p->service_provider_id = auth()->user()->service_provider_id;
         $p->save();
         return json_encode(['status'=>true,'message' => 'New agency Created successfully!']);
     }
@@ -47,13 +48,10 @@ class TravelAgencyController extends Controller
         ]);
         $p = TravelAgency::where('id', $id)->first();
         $p->name = $request->name;
+        $p->service_provider_id = auth()->user()->service_provider_id;
         $p->save();
 
         return json_encode(['status'=>true,'message' => 'agency updated successfully!']);
-        //return redirect("/agency/show");
-        //return redirect()->route('agency-listing');
-        //redirect("/agency/show")->withsuccess('agency Information Updated !!!!');
-        // return back()->withsuccess('agency Information Updated !!!!');
     }
 
     public function destroy($id): string

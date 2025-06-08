@@ -5,12 +5,32 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-use Spatie\Permission\Models\Role;
+use App\Models\Role;
 use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Traits\HasRoles;
 
 class RolesController extends Controller
 {
+    use HasRoles;
+
+    /**
+     * Check if user is super_admin or has access to the role
+     */
+    private function checkRoleAccess(?Role $role = null)
+    {
+        $isSuperAdmin = auth()->user()->roles->contains('name', 'super_admin');
+        
+        if (!$isSuperAdmin) {
+            if ($role && $role->service_provider_id !== auth()->user()->service_provider_id) {
+                abort(403, 'Unauthorized action.');
+            }
+            return false;
+        }
+        
+        return true;
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -28,8 +48,17 @@ class RolesController extends Controller
      */
     public function index(Request $request)
     {
-        $roles = Role::orderBy('id','DESC')->paginate(5);
-        return view('roles.index',compact('roles'))
+        $query = Role::with('serviceProvider')->orderBy('id', 'DESC');
+
+        // Only allow super_admin to see provider_admin and super_admin roles
+        if (!$this->checkRoleAccess()) {
+            $query->whereNotIn('name', ['super_admin', 'provider_admin', 'developer'])
+                  ->where('service_provider_id', auth()->user()->service_provider_id);
+        }
+
+        $roles = $query->paginate(10);
+
+        return view('roles.index', compact('roles'))
             ->with('i', ($request->input('page', 1) - 1) * 5);
     }
 
@@ -40,7 +69,7 @@ class RolesController extends Controller
      */
     public function create()
     {
-        $permissions = Permission::get();
+        $permissions = Permission::orderBy('name')->get();
         return view('roles.create', compact('permissions'));
     }
 
@@ -53,15 +82,20 @@ class RolesController extends Controller
     public function store(Request $request)
     {
         $this->validate($request, [
-            'name' => 'required|unique:roles,name',
+            'name' => 'required|unique:roles,name|not_in:super_admin',
             'permission' => 'required',
+        ], [
+            'name.not_in' => 'The role name "super_admin" is reserved and cannot be used.'
         ]);
 
-        $role = Role::create(['name' => $request->get('name')]);
+        $role = Role::create([
+            'name' => $request->get('name'),
+            'service_provider_id' => auth()->user()->service_provider_id // 🔐 Ensure tenant separation
+        ]);
         $role->syncPermissions($request->get('permission'));
 
         return redirect()->route('roles.index')
-            ->with('success','Role created successfully');
+            ->with('success', 'Role created successfully');
     }
 
     /**
@@ -71,9 +105,9 @@ class RolesController extends Controller
 
     public function show(Role $role)
     {
-        $role = $role;
-        $rolePermissions = $role->permissions;
+        $this->checkRoleAccess($role);
 
+        $rolePermissions = $role->permissions;
         return view('roles.show', compact('role', 'rolePermissions'));
     }
 
@@ -85,9 +119,10 @@ class RolesController extends Controller
      */
     public function edit(Role $role)
     {
-        $role = $role;
+        $this->checkRoleAccess($role);
+
         $rolePermissions = $role->permissions->pluck('name')->toArray();
-        $permissions = Permission::get();
+        $permissions = Permission::orderBy('name')->get();
 
         return view('roles.edit', compact('role', 'rolePermissions', 'permissions'));
     }
@@ -101,17 +136,28 @@ class RolesController extends Controller
      */
     public function update(Role $role, Request $request)
     {
+        $this->checkRoleAccess($role);
+
+        // Prevent renaming super_admin role
+        if ($role->name === 'super_admin' && $request->get('name') !== 'super_admin') {
+            return redirect()->route('roles.index')
+                ->with('error', 'The super_admin role is a system role and cannot be renamed.');
+        }
+
         $this->validate($request, [
             'name' => 'required',
             'permission' => 'required',
         ]);
 
-        $role->update($request->only('name'));
+        $role->update([
+            'name' => $request->get('name'),
+            'service_provider_id' => auth()->user()->service_provider_id // 🔐 Ensure tenant separation
+        ]);
 
         $role->syncPermissions($request->get('permission'));
 
         return redirect()->route('roles.index')
-            ->with('success','Role updated successfully');
+            ->with('success', 'Role updated successfully');
     }
 
     /**
@@ -122,9 +168,17 @@ class RolesController extends Controller
      */
     public function destroy(Role $role)
     {
+        $this->checkRoleAccess($role);
+
+        // Prevent deleting super_admin role
+        if ($role->name === 'super_admin') {
+            return redirect()->route('roles.index')
+                ->with('error', 'The super_admin role is a system role and cannot be deleted.');
+        }
+
         $role->delete();
 
         return redirect()->route('roles.index')
-            ->with('success','Role deleted successfully');
+            ->with('success', 'Role deleted successfully');
     }
 }

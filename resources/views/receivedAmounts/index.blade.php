@@ -3,17 +3,15 @@
 @section('content')
     <div class="content">
         <div class="card">
-            <div class="card-header">
-                <h5>Received Amount</h5>
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Received Amount</h5>
+                @can('receivedAmount.edit')
+                    <button onclick="editReceivedAmount(0,'/edit')" class="btn btn-primary">
+                        Add New Received Amounts
+                    </button>
+                @endcan
             </div>
-            <div class=" card-body">
-                <div class="text-end">
-                    @can('receivedAmount.edit')
-                        <button onclick="editReceivedAmount(0,'/edit')" class="btn btn-primary my-3" style="margin: 5px">
-                            Add New Received Amounts
-                        </button>
-                    @endcan
-                </div>
+            <div class="card-body">
                 <div class="container my-3">
                     <form id="searchForm" class="row g-3 align-items-end" action="{{ route('receivedAmounts.search') }}">
                         <div class="col-md-4">

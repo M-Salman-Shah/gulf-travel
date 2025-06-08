@@ -97,6 +97,7 @@ class InvoiceController extends Controller
         $invoice->total_amount = $request->get("total_amount");
         $invoice->invoice_date = $request->get("invoice_date");
         $invoice->created_by = $userId;
+        $invoice->service_provider_id = auth()->user()->service_provider_id;
         $invoice->save();
 
         return redirect(route('invoices'));
@@ -119,6 +120,7 @@ class InvoiceController extends Controller
             "total_amount" => $request->get("total_amount"),
             "invoice_date" => $request->get("invoice_date"),
             "created_by" => $userId,
+            "service_provider_id" => auth()->user()->service_provider_id 
         ]);
         Payment::create([
             "invoice_id" => $invoice->id,
@@ -126,6 +128,7 @@ class InvoiceController extends Controller
             "payment_mode_id" => $request->get("payment_method"),
             "transaction_id" => $request->get("transaction_id"),
             "created_by" => $userId,
+            "service_provider_id" => auth()->user()->service_provider_id 
         ]);
         return redirect(url("/invoice"));
     }

@@ -3,15 +3,13 @@
 @section('content')
     <div class="content">
         <div class="card">
-            <div class="card-header">
+            <div class="card-header d-flex justify-content-between align-items-center">
                 <h5>Clients</h5>
+                <button onclick="editClient(0)" class="btn btn-primary">
+                    Add New Client
+                </button>
             </div>
             <div class=" card-body">
-                <div class="text-end">
-                    <button onclick="editClient(0)" class="btn btn-primary my-3" style="margin: 5px">
-                        Add New Client
-                    </button>
-                </div>
                 <div class="d-flex justify-content-start align-items-center mb-3">
                     <form action="{{ route('clientSearch') }}" id="searchForm" class="d-flex align-items-center">
 
@@ -111,18 +109,60 @@
                                 {{$client->user?->name}} <br>
 
                                 <b>Travel Agency: </b>
-                                {{$client->travelAgency?->name}}
+                                {{$client->travelAgency?->name}} <br>
+
+                                <b>Payment Summary: </b><br>
+                                Total Invoice: {{number_format($client->invoices->sum('total_amount'), 2)}} AED<br>
+                                Total Paid: {{number_format($client->invoices->sum(function($invoice) { return $invoice->payments->sum('amount'); }), 2)}} AED<br>
+                                Due Payment: {{number_format($client->due_payment, 2)}} AED
                             </td>
 
                             <td>
-                                @can("invoice.create")
-                                    <a href="{{route("invoice.create",["client_id"=>$client->id])}}" class="btn btn-primary btn-sm m-1 rounded-pill">Generate Invoice</a>
-                                @endcan
-                                <button onclick="editClient({{$client->id}})" class="btn btn-primary btn-sm m-1 rounded-pill">Edit</button>
-
-                                <a href="{{route("clientDetails",["id"=>$client->id])}}" class="btn btn-info btn-sm m-1 rounded-pill">Details</a>
-
-                                <button onclick="deleteClient({{$client->id}})" class="btn btn-danger btn-sm rounded-pill">Delete</button>
+                                <div class="d-flex flex-column gap-2">
+                                    <div class="row g-2">
+                                        <div class="col-12">
+                                            @can("invoice.create")
+                                                <a href="{{route("invoice.create",["client_id"=>$client->id])}}" class="btn btn-primary btn-sm rounded-pill w-100">Generate Invoice</a>
+                                            @endcan
+                                        </div>
+                                        <div class="col-6">
+                                            <button onclick="editClient({{$client->id}})" class="btn btn-primary btn-sm rounded-pill w-100">Edit</button>
+                                        </div>
+                                    </div>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <a href="{{route("clientDetails",["id"=>$client->id])}}" class="btn btn-info btn-sm rounded-pill w-100">Details</a>
+                                        </div>
+                                        <div class="col-6">
+                                            <button onclick="deleteClient({{$client->id}})" class="btn btn-danger btn-sm rounded-pill w-100">Delete</button>
+                                        </div>
+                                    </div>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            @if($client->email)
+                                                <a href="mailto:{{$client->email}}?subject=Payment%20Reminder&body={{ urlencode(view('client.email_template', ['client' => $client])->render()) }}" target="_blank" class="btn btn-success btn-sm rounded-pill w-100">
+                                                    <i class="fas fa-envelope"></i> Email
+                                                </a>
+                                            @endif
+                                        </div>
+                                        <div class="col-6">
+                                            @if($client->phone)
+                                                <a href="https://wa.me/{{preg_replace('/[^0-9]/', '', $client->phone)}}?text={{ urlencode("Dear {$client->name},\n\nThis is a friendly reminder regarding your outstanding payment with our company. According to our records:\n\nTotal Invoice Amount: " . number_format($client->invoices->sum('total_amount'), 2) . " AED\nTotal Amount Paid: " . number_format($client->invoices->sum(function($invoice) { return $invoice->payments->sum('amount'); }), 2) . " AED\nOutstanding Balance: " . number_format($client->due_payment, 2) . " AED\n\nTo maintain our excellent service and avoid any inconvenience, we kindly request you to settle this payment at your earliest convenience.\n\nYou can make the payment through any of the following methods:\n- Bank Transfer\n- Cash Payment at our office\n- Online Payment\n\nIf you have any questions or need assistance, please don't hesitate to contact us:\nPhone: 042-544-511\nEmail: info@yourcompany.com\n\nThank you for your prompt attention to this matter.\n\nBest regards,\nYour Company Name") }}" target="_blank" class="btn btn-success btn-sm rounded-pill w-100">
+                                                    <i class="fab fa-whatsapp"></i> WhatsApp
+                                                </a>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    @if($client->due_payment > 0)
+                                        <div class="row g-2">
+                                            <div class="col-12">
+                                                <a href="{{ route('client.due.payment.template', ['id' => $client->id]) }}" target="_blank" class="btn btn-warning btn-sm rounded-pill w-100">
+                                                    <i class="fas fa-file-invoice-dollar"></i> Due Payment Template
+                                                </a>
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
                             </td>
                         </tr>
                     @endforeach

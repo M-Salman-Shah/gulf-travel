@@ -50,6 +50,7 @@ class PartnerController extends Controller
         $p->email = $request->email;
         $p->address = $request->address;
         $p->contact = $request->contact;
+        $p->service_provider_id = auth()->user()->service_provider_id;
         $p->save();
         return json_encode(['status'=>true,'message' => 'New Partner Created successfully!']);
     }
@@ -86,13 +87,10 @@ class PartnerController extends Controller
         $p->email = $request->email;
         $p->address = $request->address;
         $p->contact = $request->contact;
+        $p->service_provider_id = auth()->user()->service_provider_id;
         $p->save();
 
         return json_encode(['status'=>true,'message' => 'Partner updated successfully!']);
-        //return redirect("/partner/show");
-        //return redirect()->route('partner-listing');
-        //redirect("/partner/show")->withsuccess('Partner Information Updated !!!!');
-        // return back()->withsuccess('Partner Information Updated !!!!');
     }
 
     public function destroy($id): string

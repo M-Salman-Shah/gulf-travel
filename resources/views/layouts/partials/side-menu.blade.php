@@ -1,10 +1,11 @@
-<div class="side-menu ">
+<div class="side-menu">
     <ul class="p-0 m-0">
         <li>
-            <a href="{{route("home")}}" class="menu-link text-decoration-none text-black
-            {{ Request::is('home*') ? 'bg-success text-white' : '' }}">
-                <div class="test ">
-                    <div class="s-logo px-3 ">
+            <a href="{{ route('home') }}"
+                class="menu-link text-decoration-none text-black
+            {{ Request::is('/') ? 'bg-success text-white' : '' }}">
+                <div class="test">
+                    <div class="s-logo px-3">
                         <img src="/theme/1.svg" alt="">
                         <div class="s-title">
                             <div>Home</div>
@@ -12,60 +13,70 @@
                     </div>
                 </div>
                 <div class="icon d-none">
-                    <i class="fa fa-angle-right" style="font-size: 17px; color: #8890b5;"
-                       aria-hidden="true"></i>
+                    <i class="fa fa-angle-right" style="font-size: 17px; color: #8890b5;" aria-hidden="true"></i>
                 </div>
             </a>
-        </li>
-        <li>
-            <a href="#" class="menu-link text-decoration-none text-black d-none
-            {{ Request::is('#') ? 'bg-success text-white' : '' }}">
-                <div class="test">
-                    <div class="s-logo px-3">
-                        <img src="/theme/2.svg" alt="">
-                        <div class="s-title">
-                            <div>Pages</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="icon">
-                    <i class="fa fa-angle-right" style="font-size: 20px; color: #8890b5;"
-                       aria-hidden="true"></i>
-                </div>
-            </a>
-
-            <div class="submenu">
-                <div class="sub"><a href="#">Login</a></div>
-                <div class="sub"><a href="#">Register</a></div>
-                <div class="sub"><a href="#">Error404</a></div>
-                <div class="sub"><a href="#">Error500</a></div>
-                <div class="sub"><a href="#">Forgot Password</a></div>
-                <div class="sub"><a href="#">Gallery</a></div>
-            </div>
         </li>
         @php
             $menuItems = [
-                ['can' => null, 'route' => 'clients', 'is' => 'client*', 'img' => '/theme/5.svg', 'label' => 'Clients'],
-                ['can' => 'invoices', 'route' => 'invoices', 'is' => 'invoice*', 'img' => '/theme/6.svg', 'label' => 'Invoices'],
-                ['can' => null, 'route' => 'company', 'is' => 'company*', 'img' => '/theme/8.svg', 'label' => 'Company'],
-                ['can' => null, 'route' => 'partner', 'is' => 'partner*', 'img' => '/theme/9.svg', 'label' => 'Partner'],
-                ['can' => null, 'route' => 'travel-agency', 'is' => 'travel-agency*', 'img' => '/theme/10.svg', 'label' => 'Travel Agencies'],
-                ['can' => null, 'route' => null, 'href' => '/xyz', 'is' => 'xyz*', 'img' => '/theme/11.svg', 'label' => 'XYZ', 'class' => 'd-none'],
-                ['can' => 'users', 'route' => 'users', 'is' => 'user*', 'img' => '/theme/7.svg', 'label' => 'Users'],
-                ['can' => 'permissions.index', 'route' => 'permissions.index', 'is' => 'permissions*', 'img' => '/theme/3.svg', 'label' => 'Permissions'],
-                ['can' => 'roles.index', 'route' => 'roles.index', 'href' => '/roles', 'is' => 'roles*', 'img' => '/theme/4.svg', 'label' => 'Roles'],
-                ['can' => 'receivedAmounts', 'route' => null, 'href' => '/receivedAmounts', 'is' => 'received*', 'img' => '/theme/22.svg', 'label' => 'Received Amount'],
-                ['can' => null, 'route' => 'compare', 'is' => 'compare*', 'img' => '/theme/15.svg', 'label' => 'compare'],
-                ['can' => null, 'route' => 'logout', 'is' => 'logout*', 'img' => '/theme/12.svg', 'label' => 'Logout'],
-
+                ['route' => 'clients', 'is' => 'client*', 'img' => '/theme/5.svg', 'label' => 'Clients'],
+                ['route' => 'invoices', 'is' => 'invoice*', 'img' => '/theme/6.svg', 'label' => 'Invoices'],
+                [
+                    'route' => 'travel-agency',
+                    'is' => 'travel-agency*',
+                    'img' => '/theme/10.svg',
+                    'label' => 'Travel Agencies',
+                ],
+                ['route' => 'users', 'is' => 'user*', 'img' => '/theme/7.svg', 'label' => 'Users'],
+                [
+                    'route' => 'permissions.index',
+                    'is' => 'permissions*',
+                    'img' => '/theme/3.svg',
+                    'label' => 'Permissions',
+                ],
+                ['route' => 'roles.index', 'is' => 'roles*', 'img' => '/theme/4.svg', 'label' => 'Roles'],
+                ['route' => 'company', 'is' => 'company*', 'img' => '/theme/8.svg', 'label' => 'Company'],
+                ['route' => 'partner', 'is' => 'partner*', 'img' => '/theme/9.svg', 'label' => 'Partner'],
+                [
+                    'route' => 'payment.history',
+                    'is' => 'payment-history*',
+                    'img' => '/theme/14.svg',
+                    'label' => 'Payment History',
+                ],
+                [
+                    'route' => 'receivedAmounts',
+                    'is' => 'receivedAmounts*',
+                    'img' => '/theme/22.svg',
+                    'label' => 'Received Amount',
+                ],
+                ['route' => 'compare', 'is' => 'compare*', 'img' => '/theme/15.svg', 'label' => 'Compare'],
+                [
+                    'route' => 'service-providers.index',
+                    'is' => 'service-providers*',
+                    'img' => '/theme/13.svg',
+                    'label' => 'Service Providers',
+                ],
+                [
+                    'route' => 'service-types.index',
+                    'is' => 'service-types*',
+                    'img' => '/theme/13.svg',
+                    'label' => 'Service Types',
+                ],
             ];
         @endphp
 
-        @foreach($menuItems as $item)
-            @if(is_null($item['can']) || (isset($item['can']) && Gate::allows($item['can'])))
+        @foreach ($menuItems as $item)
+            @php
+                $hasAccess = auth()->user()->can($item['route']);
+                $isActive = Request::is($item['is']) ? 'bg-success text-white' : '';
+                $customClass = $item['class'] ?? '';
+                $url = route($item['route']);
+            @endphp
+
+            @if ($hasAccess)
                 <li>
-                    <a href="{{ isset($item['route']) ? route($item['route']) : $item['href'] }}" class="menu-link text-decoration-none text-black
-                        {{ isset($item['class']) ? $item['class'] : '' }} {{ Request::is($item['is']) ? 'bg-success text-white' : '' }}">
+                    <a href="{{ $url }}"
+                        class="menu-link text-decoration-none text-black {{ $customClass }} {{ $isActive }}">
                         <div class="s-logo px-3">
                             <img src="{{ $item['img'] }}" alt="">
                             <div class="s-title">
@@ -76,5 +87,17 @@
                 </li>
             @endif
         @endforeach
+
+        <li>
+            <a href="{{ route('logout') }}"
+                class="menu-link text-decoration-none text-black">
+                <div class="s-logo px-3">
+                    <img src="/theme/12.svg" alt="">
+                    <div class="s-title">
+                        <div>Logout</div>
+                    </div>
+                </div>
+            </a>
+        </li>
     </ul>
 </div>

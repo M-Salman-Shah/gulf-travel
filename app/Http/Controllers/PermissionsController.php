@@ -7,6 +7,7 @@ use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Permission;
+use Illuminate\Support\Facades\Route;
 
 class PermissionsController extends Controller
 {
@@ -17,7 +18,7 @@ class PermissionsController extends Controller
      */
     public function index(): View
     {
-        $permissions = Permission::all();
+        $permissions = Permission::orderBy('name')->get();
 
         return view('permissions.index', [
             'permissions' => $permissions
@@ -31,7 +32,30 @@ class PermissionsController extends Controller
      */
     public function create()
     {
-        return view('permissions.create');
+        // Get all named routes
+        $routes = collect(Route::getRoutes())->filter(function ($route) {
+            return $route->getName() !== null;
+        })->map(function ($route) {
+            return $route->getName();
+        })->sort()->values();
+
+        // Get existing permission names
+        $existingPermissions = Permission::pluck('name')->toArray();
+
+        // Filter out routes that already exist as permissions
+        $availableRoutes = $routes->filter(function ($route) use ($existingPermissions) {
+            return !in_array($route, $existingPermissions);
+        })->values();
+
+        // If no routes are available, redirect back with a message
+        if ($availableRoutes->isEmpty()) {
+            return redirect()->route('permissions.index')
+                ->with('info', 'All possible permissions have already been created.');
+        }
+
+        return view('permissions.create', [
+            'routes' => $availableRoutes
+        ]);
     }
 
     /**
@@ -42,8 +66,20 @@ class PermissionsController extends Controller
      */
     public function store(Request $request)
     {
+        // Get all valid route names
+        $validRoutes = collect(Route::getRoutes())->filter(function ($route) {
+            return $route->getName() !== null;
+        })->map(function ($route) {
+            return $route->getName();
+        })->values()->toArray();
+
         $request->validate([
-            'name' => 'required|unique:users,name'
+            'name' => [
+                'required',
+                'string',
+                'in:' . implode(',', $validRoutes),
+                'unique:permissions,name'
+            ]
         ]);
 
         Permission::create($request->only('name'));
@@ -53,41 +89,9 @@ class PermissionsController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  Permission  $post
-     * @return Application|Factory|View|\Illuminate\Foundation\Application
-     */
-    public function edit(Permission $permission)
-    {
-        return view('permissions.edit', [
-            'permission' => $permission
-        ]);
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  Permission  $permission
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Permission $permission)
-    {
-        $request->validate([
-            'name' => 'required|unique:permissions,name,'.$permission->id
-        ]);
-
-        $permission->update($request->only('name'));
-
-        return redirect()->route('permissions.index')
-            ->withSuccess(__('Permission updated successfully.'));
-    }
-
-    /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\Post  $post
+     * @param  Permission  $permission
      * @return \Illuminate\Http\Response
      */
     public function destroy(Permission $permission)
