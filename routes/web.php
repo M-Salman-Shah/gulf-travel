@@ -25,6 +25,7 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ServiceProviderController;
 use App\Http\Controllers\PaymentHistoryController;
+use App\Http\Controllers\ServiceTypeController;
 
 Route::post('/check-email', [PartnerController::class, 'checkEmail'])->name('checkPartnerEmail');
 
@@ -168,3 +169,5 @@ Route::middleware(['role:super_admin'])->prefix('admin')->group(function () {
         'destroy' => 'service-providers.destroy',
     ]);
 });
+
+Route::resource('service-types', ServiceTypeController::class);

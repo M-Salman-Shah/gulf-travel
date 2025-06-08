@@ -56,6 +56,12 @@
                     'img' => '/theme/13.svg',
                     'label' => 'Service Providers',
                 ],
+                [
+                    'route' => 'service-types.index',
+                    'is' => 'service-types*',
+                    'img' => '/theme/13.svg',
+                    'label' => 'Service Types',
+                ],
             ];
         @endphp
 
