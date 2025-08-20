@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
+use App\Traits\BelongsToServiceProvider;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Traits\BelongsToServiceProvider;
 
 class Client extends Model
 {
@@ -20,7 +20,7 @@ class Client extends Model
         "company_id",
         "passport",
         "passport_file",
-        "service_provider_id"
+        "traveler_id"
     ];
 
     /**
@@ -42,9 +42,9 @@ class Client extends Model
     {
         return $this->belongsTo(TravelAgency::class);
     }
-    public function serviceProvider()
+    public function traveler()
     {
-        return $this->belongsTo(ServiceProvider::class);
+        return $this->belongsTo(Traveler::class);
     }
 
     public function invoices()

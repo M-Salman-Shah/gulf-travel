@@ -75,7 +75,7 @@ class ReceivedAmountsController extends Controller
 
         $receivedAmount->amount = $request->integer('amount');
         $receivedAmount->date = $request->date('date');
-        $receivedAmount->service_provider_id = auth()->user()->service_provider_id;
+        $receivedAmount->traveler_id = auth()->user()->traveler_id;
         $receivedAmount->save();
 
         $message = $id?'Received Amount updated successfully!':'Received Amount added successfully!';

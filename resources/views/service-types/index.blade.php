@@ -25,7 +25,7 @@
                             <tr>
                                 <th>ID</th>
                                 <th>Name</th>
-                                <th>Service Provider</th>
+                                <th>Traveler</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -34,7 +34,7 @@
                                 <tr>
                                     <td>{{ $serviceType->id }}</td>
                                     <td>{{ $serviceType->name }}</td>
-                                    <td>{{ $serviceType->serviceProvider->name ?? 'N/A' }}</td>
+                                    <td>{{ $serviceType->traveler->name ?? 'N/A' }}</td>
                                     <td>
                                         <a href="{{ route('service-types.edit', $serviceType) }}" class="btn btn-info btn-sm">
                                             <i class="fas fa-edit"></i> Edit
@@ -56,4 +56,4 @@
         </div>
     </div>
 </div>
-@endsection 
+@endsection

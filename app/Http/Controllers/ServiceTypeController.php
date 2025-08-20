@@ -15,7 +15,7 @@ class ServiceTypeController extends Controller
     {
         $serviceTypes = ServiceType::query()
             ->when(!Auth::user()->hasRole('super_admin'), function ($query) {
-                $query->where('service_provider_id', Auth::user()->service_provider_id);
+                $query->where('traveler_id', Auth::user()->traveler_id);
             })
             ->get();
 
@@ -34,7 +34,7 @@ class ServiceTypeController extends Controller
         ]);
 
         $serviceType = new ServiceType($validated);
-        $serviceType->service_provider_id = Auth::user()->service_provider_id;
+        $serviceType->traveler_id = Auth::user()->traveler_id;
         $serviceType->save();
 
         return redirect()->route('service-types.index')
@@ -65,4 +65,4 @@ class ServiceTypeController extends Controller
         return redirect()->route('service-types.index')
             ->with('success', 'Service type deleted successfully.');
     }
-} 
+}

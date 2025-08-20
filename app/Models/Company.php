@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use app\Traits\BelongsToServiceProvider;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use app\Traits\BelongsToServiceProvider;
 
 /**
  * @method static where(string $string, $id)
@@ -20,15 +20,15 @@ class Company extends Model
             "partner",
             "license",
             "establishment_card",
-            "service_provider_id"
+            "traveler_id"
         ];
 
     public function partners()
     {
         return $this->belongsToMany(Partner::class, 'partner_company');
     }
-    public function serviceProvider()
+    public function traveler()
     {
-        return $this->belongsTo(ServiceProvider::class);
+        return $this->belongsTo(Traveler::class);
     }
 }

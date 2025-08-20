@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use App\Traits\BelongsToServiceProvider;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Traits\BelongsToServiceProvider;
 
 class TravelAgency extends Model
 {
@@ -12,11 +12,11 @@ class TravelAgency extends Model
 
     protected $fillable = [
         'name',
-        'service_provider_id'
+        'traveler_id'
     ];
 
-    public function serviceProvider()
+    public function traveler()
     {
-        return $this->belongsTo(ServiceProvider::class);
+        return $this->belongsTo(Traveler::class);
     }
 }

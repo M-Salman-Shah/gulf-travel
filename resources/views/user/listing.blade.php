@@ -11,7 +11,7 @@
         </td>
         @if(auth()->user()->roles->contains('name', 'super_admin'))
             <td>
-                {{ $user->serviceProvider ? $user->serviceProvider->name : 'No Service Provider' }}
+                {{ $user->traveler ? $user->traveler->name : '' }}
             </td>
         @endif
         <td>

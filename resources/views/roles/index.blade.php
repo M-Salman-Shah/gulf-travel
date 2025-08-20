@@ -28,7 +28,7 @@
              <th width="1%">No</th>
              <th>Name</th>
              @if(auth()->user()->roles->contains('name', 'super_admin'))
-                <th>Service Provider</th>
+                <th>Traveler</th>
              @endif
              <th width="3%" colspan="3">Action</th>
           </tr>
@@ -37,7 +37,7 @@
                 <td>{{ $key+1 }}</td>
                 <td>{{ $role->name }}</td>
                 @if(auth()->user()->roles->contains('name', 'super_admin'))
-                    <td>{{ $role->serviceProvider ? $role->serviceProvider->name : 'System Role' }}</td>
+                    <td>{{ $role->traveler ? $role->traveler->name : 'System Role' }}</td>
                 @endif
                 <td>
                     <a class="btn btn-info btn-sm" href="{{ route('roles.show', $role->id) }}">Show</a>
@@ -46,9 +46,14 @@
                     <a class="btn btn-primary btn-sm" href="{{ route('roles.edit', $role->id) }}">Edit</a>
                 </td>
                 <td>
-                    {!! Form::open(['method' => 'DELETE','route' => ['roles.destroy', $role->id],'style'=>'display:inline']) !!}
-                    {!! Form::submit('Delete', ['class' => 'btn btn-danger btn-sm']) !!}
-                    {!! Form::close() !!}
+                    <form action="{{ route('roles.destroy', $role->id) }}" method="POST" style="display:inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Are you sure you want to delete this role?')">
+                            Delete
+                        </button>
+                    </form>
                 </td>
             </tr>
             @endforeach

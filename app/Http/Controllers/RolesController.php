@@ -1,15 +1,22 @@
 <?php
-
+declare(strict_types = 1);
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Http\Request;
 use App\Models\Role;
-use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Traits\HasRoles;
 
+/**
+ * Class RolesController
+ *
+ * @package   App\Http\Controllers
+ *
+ * @author    Faisal Shah <faisalshah4004@gmail.com>
+ *
+ * @copyright 2025 CodeFlexTech.com
+ * @version   1.0
+ */
 class RolesController extends Controller
 {
     use HasRoles;
@@ -20,14 +27,14 @@ class RolesController extends Controller
     private function checkRoleAccess(?Role $role = null)
     {
         $isSuperAdmin = auth()->user()->roles->contains('name', 'super_admin');
-        
+
         if (!$isSuperAdmin) {
-            if ($role && $role->service_provider_id !== auth()->user()->service_provider_id) {
+            if ($role && $role->traveler_id !== auth()->user()->traveler_id) {
                 abort(403, 'Unauthorized action.');
             }
             return false;
         }
-        
+
         return true;
     }
 
@@ -48,12 +55,12 @@ class RolesController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Role::with('serviceProvider')->orderBy('id', 'DESC');
+        $query = Role::with('traveler')->orderBy('id', 'DESC');
 
         // Only allow super_admin to see provider_admin and super_admin roles
         if (!$this->checkRoleAccess()) {
             $query->whereNotIn('name', ['super_admin', 'provider_admin', 'developer'])
-                  ->where('service_provider_id', auth()->user()->service_provider_id);
+                  ->where('traveler_id', auth()->user()->traveler_id);
         }
 
         $roles = $query->paginate(10);
@@ -90,7 +97,7 @@ class RolesController extends Controller
 
         $role = Role::create([
             'name' => $request->get('name'),
-            'service_provider_id' => auth()->user()->service_provider_id // 🔐 Ensure tenant separation
+            'traveler_id' => auth()->user()->traveler_id // 🔐 Ensure tenant separation
         ]);
         $role->syncPermissions($request->get('permission'));
 
@@ -151,7 +158,7 @@ class RolesController extends Controller
 
         $role->update([
             'name' => $request->get('name'),
-            'service_provider_id' => auth()->user()->service_provider_id // 🔐 Ensure tenant separation
+            'traveler_id' => auth()->user()->traveler_id // 🔐 Ensure tenant separation
         ]);
 
         $role->syncPermissions($request->get('permission'));

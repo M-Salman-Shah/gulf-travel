@@ -130,10 +130,8 @@
             });
         }
 
-
         $(document).ready(function () {
             getListing();
-            $('.select2').select2();
         })
     </script>
 @endsection

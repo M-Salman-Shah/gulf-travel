@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use App\Traits\BelongsToServiceProvider;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Traits\BelongsToServiceProvider;
 
 class Payment extends Model
 {
@@ -16,16 +16,16 @@ class Payment extends Model
         "payment_mode_id",
         "transaction_id",
         "created_by",
-        "service_provider_id"
+        "traveler_id"
     ];
 
     public function paymentMode()
     {
         return $this->belongsTo(PaymentMode::class);
     }
-    public function serviceProvider()
+    public function traveler()
     {
-        return $this->belongsTo(ServiceProvider::class);
+        return $this->belongsTo(Traveler::class);
     }
 
     public function user()

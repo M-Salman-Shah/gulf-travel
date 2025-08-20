@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use App\Traits\BelongsToServiceProvider;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Traits\BelongsToServiceProvider;
 
 class Invoice extends Model
 {
@@ -17,7 +17,7 @@ class Invoice extends Model
         "total_amount",
         "invoice_date",
         "created_by",
-        "service_provider_id"
+        "traveler_id"
     ];
 
     public function client()
@@ -36,8 +36,8 @@ class Invoice extends Model
     {
         return $this->hasMany(Payment::class);
     }
-    public function serviceProvider()
+    public function traveler()
     {
-        return $this->belongsTo(ServiceProvider::class);
+        return $this->belongsTo(Traveler::class);
     }
 }

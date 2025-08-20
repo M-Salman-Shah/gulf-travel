@@ -1,21 +1,49 @@
 <?php
-
+declare(strict_types = 1);
 namespace App\Models;
 
 
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Spatie\Permission\Traits\HasRoles;
 use App\Traits\BelongsToServiceProvider;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Foundation\Auth\User as Authentication;
+use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable
+/**
+ * Class User
+ *
+ * @package   App\Models
+ *
+ * @author    Faisal Shah <faisalshah4004@gmail.com>
+ *
+ * @copyright 2025 CodeFlexTech.com
+ * @version   1.0
+ * @method static whereNull(string $string)
+ * @method static where(string $string, mixed $user_id)
+ * @method static whereHas(string $string, \Closure $param)
+ */
+class User extends Authentication
 {
-    use HasRoles, HasFactory, Notifiable, BelongsToServiceProvider;
+    use BelongsToServiceProvider;
+    use HasFactory;
+    use HasRoles;
+    use Notifiable;
 
-    protected $fillable = ["name", "email", "password", "service_provider_id"];
-    public function serviceProvider()
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = ['name', 'email', 'password', 'traveler_id'];
+
+    /**
+     * Function traveler
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function traveler(): BelongsTo
     {
-        return $this->belongsTo(ServiceProvider::class);
+        return $this->belongsTo(Traveler::class);
     }
 }

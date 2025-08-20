@@ -18,7 +18,7 @@ class ClientController extends Controller
     public function index(): View
     {
         $clients = Client::with(["company", "travelAgency", "user", "invoices.payments"])->paginate(30);
-        
+
         // Calculate due payment for each client
         foreach ($clients as $client) {
             $totalAmount = $client->invoices->sum('total_amount');
@@ -27,7 +27,7 @@ class ClientController extends Controller
             });
             $client->due_payment = $totalAmount - $totalPaid;
         }
-        
+
         return view('client.index', ['clients' => $clients]);
     }
 
@@ -113,7 +113,7 @@ class ClientController extends Controller
         $client->visa_expiry_date = $request->visa_expiry_date;
         $client->sales_person_id = $request->integer('sales_person');
         $client->travel_agency_id = $request->get("travel_agency_id");
-        $client->service_provider_id = auth()->user()->service_provider_id; // 🔐 Ensure tenant separation
+        $client->traveler_id = auth()->user()->traveler_id; // 🔐 Ensure tenant separation
         $client->save();
 
         $message = $id ? 'Client updated successfully!' : 'Client added successfully!';
@@ -239,28 +239,28 @@ class ClientController extends Controller
     public function duePaymentTemplate($id): View
     {
         $client = Client::with(['travelAgency', 'invoices.payments'])->find($id);
-        
+
         // Calculate due payment
         $totalAmount = $client->invoices->sum('total_amount');
         $totalPaid = $client->invoices->sum(function($invoice) {
             return $invoice->payments->sum('amount');
         });
         $client->due_payment = $totalAmount - $totalPaid;
-        
+
         return view('client.due_payment_template', ['client' => $client]);
     }
 
     public function emailTemplate($id): View
     {
         $client = Client::with(['travelAgency', 'invoices.payments'])->find($id);
-        
+
         // Calculate due payment
         $totalAmount = $client->invoices->sum('total_amount');
         $totalPaid = $client->invoices->sum(function($invoice) {
             return $invoice->payments->sum('amount');
         });
         $client->due_payment = $totalAmount - $totalPaid;
-        
+
         return view('client.email_template', ['client' => $client]);
     }
 }
