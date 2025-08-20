@@ -2,10 +2,10 @@
 
 @section('content')
     <div class="container">
-        <h2>{{ isset($traveler) ? 'Edit' : 'Add' }} Traveler</h2>
+        <h2>{{ isset($traveler) ? 'Edit' : 'Add' }} Traveler Profile</h2>
 
         <form method="POST"
-              action="{{ isset($traveler) ? route('travelers.update', $traveler) : route('travelers.store') }}"
+              action="{{ $formAction }}"
               enctype="multipart/form-data">
             @csrf
             @if(isset($traveler))
@@ -53,18 +53,20 @@
                     <div class="text-danger">{{ $message }}</div> @enderror
                 </div>
 
-                <div class="col-md-6 col-sm-12 mt-3">
-                    <label for="user_id">Admin</label>
-                    <select id="user_id" name="user_id" class="form-control select2">
-                        <option value="">Select Admin</option>
-                        @foreach($users as $user)
+                @can('travelers.create')
+                    <div class="col-md-6 col-sm-12 mt-3">
+                        <label for="user_id">Admin</label>
+                        <select id="user_id" name="user_id" class="form-control select2">
+                            <option value="">Select Admin</option>
+                            @foreach($users as $user)
                                 <option value="{{ $user->id }}" {{($traveler->id??'') == $user->traveler_id ? 'selected' : ''}}>{{ $user->name }} ({{ $user->email }})</option>
-                        @endforeach
-                    </select>
-                    @error('user_id')
+                            @endforeach
+                        </select>
+                        @error('user_id')
                         <div class="text-danger">{{ $message }}</div>
-                    @enderror
-                </div>
+                        @enderror
+                    </div>
+                @endcan
 
                 <div class="col-md-6 col-sm-12 mt-3">
                     <label>Logo</label><br>

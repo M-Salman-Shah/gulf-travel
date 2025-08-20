@@ -34,7 +34,7 @@
                             Current User: {{ auth()->user()?->name ?? 'Guest' }}
                         </div>
                         <div>
-                            Traveler: {{ auth()->user()?->traveler?->name ?? 'N/A' }}
+                            Traveler: {{ auth()->user()?->traveler?->name ?? '' }}
                         </div>
                     </div>
                     @include('layouts.partials.side-menu')

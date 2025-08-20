@@ -80,6 +80,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::delete('/traveler-profile', [ProfileController::class, 'destroy'])->name('traveler.profile');
 });
 Route::group(['middleware' => ['auth', 'permission']], function () {
     Route::get('/invoice', [InvoiceController::class, 'index'])->name('invoices');
@@ -132,5 +133,10 @@ Route::group(['middleware' => ['auth', 'permission']], function () {
                                                                            'destroy' => 'travelers.destroy',
                                                                        ]);
     });
+    Route::middleware(['role:admin|super_admin'])->group(function () {
+        Route::get('/traveler-profile', [TravelerController::class, 'profile'])->name('traveler.profile');
+        Route::put('/traveler-profile', [TravelerController::class, 'updateProfile'])->name('traveler.profile.update');
+    });
+
 });
 Route::resource('service-types', ServiceTypeController::class);

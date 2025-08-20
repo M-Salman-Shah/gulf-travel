@@ -42,13 +42,12 @@ class TravelerController extends Controller
      */
     public function create(): View
     {
-        $users = User::whereHas('roles', function ($q) {
+        $users      = User::whereHas('roles', function ($q) {
             $q->where('name', 'admin');
-        })
-                     ->whereNull('traveler_id')
-                     ->get();
+        })->whereNull('traveler_id')->get();
+        $formAction = route('travelers.store');
 
-        return view('travelers.form', compact('users'));
+        return view('travelers.form', compact('users', 'formAction'));
     }
 
     /**
@@ -60,16 +59,14 @@ class TravelerController extends Controller
      */
     public function edit(Traveler $traveler): View
     {
-        $users = User::whereHas('roles', function ($q) {
+        $users      = User::whereHas('roles', function ($q) {
             $q->where('name', 'admin');
-        })
-                     ->where(function ($q) use ($traveler) {
-                         $q->whereNull('traveler_id')
-                           ->orWhere('traveler_id', $traveler->id);
-                     })
-                     ->get();
+        })->where(function ($q) use ($traveler) {
+            $q->whereNull('traveler_id')->orWhere('traveler_id', $traveler->id);
+        })->get();
+        $formAction = route('travelers.update', $traveler);
 
-        return view('travelers.form', compact('traveler', 'users'));
+        return view('travelers.form', compact('traveler', 'users', 'formAction'));
     }
 
     /**
@@ -174,5 +171,54 @@ class TravelerController extends Controller
                                         'message' => 'An error occurred while deleting the Traveler. Please try again.'
                                     ], 500);
         }
+    }
+
+    /**
+     * Function profile
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function profile(): View
+    {
+        $users      = [];
+        $traveler   = auth()->user()->traveler;
+        $formAction = route('traveler.store');
+
+        return view('travelers.form', compact('traveler', 'users', 'formAction'));
+    }
+
+    /**
+     * Function updateProfile
+     *
+     * @param \Illuminate\Http\Request $request
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function updateProfile(Request $request): RedirectResponse
+    {
+        $traveler   = auth()->user()->traveler;
+        $request->validate([
+                               'name'       => 'required|string|max:255',
+                               'email'      => 'required|email|unique:travelers,email,' . $traveler->id,
+                               'logo'       => 'nullable|image|max:2048',
+                               'signature'  => 'nullable|image|max:2048',
+                               'stamp'      => 'nullable|image|max:2048',
+                               'address'    => 'required|string',
+                               'contact_no' => 'required|string',
+                               'website'    => 'nullable|string',
+                           ]);
+        $data = $request->only(['name', 'email', 'address', 'contact_no', 'website']);
+        if ($request->hasFile('logo')) {
+            $data['logo'] = uploadFile($request->file('logo'));
+        }
+        if ($request->hasFile('signature')) {
+            $data['signature'] = uploadFile($request->file('signature'));
+        }
+        if ($request->hasFile('stamp')) {
+            $data['stamp'] = uploadFile($request->file('stamp'));
+        }
+        $traveler->update($data);
+
+        return redirect()->route('traveler.profile')->with('success', 'Traveler Info updated successfully.');
     }
 }
