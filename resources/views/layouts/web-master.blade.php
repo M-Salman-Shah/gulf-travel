@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,54 +14,51 @@
         href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Open+Sans:wght@300;400&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+          integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css"/>
     <link rel="stylesheet" href="{{url('assets/css/web.css')}}">
 </head>
-
 <body>
-    <div class="container-fluid" style="font-size: 14px">
-        <div class="row">
-            <div class="sidebar-menu pl-0" id="sidebar_column">
-                <div class="side-bar">
-                    <div class="main-logo">
-                        <img src="{{url('/theme/logo-mega.png')}}" alt="logo-mega">
-                    </div>
-                    <div class="main-logo">
-                        <div>
-                            Current User: {{ auth()->user()?->name ?? 'Guest' }}
-                        </div>
-                        <div>
-                            Traveler: {{ auth()->user()?->traveler?->name ?? '' }}
-                        </div>
-                    </div>
-                    @include('layouts.partials.side-menu')
 
+<div class="container-fluid" style="font-size: 14px">
+    <div class="row">
+        <div class="sidebar-menu pl-0" id="sidebar_column">
+            <div class="side-bar">
+                <div class="main-logo">
+                    <img src="{{url('/theme/logo-mega.png')}}" alt="logo-mega">
                 </div>
-            </div>
+                <div class="main-logo">
+                    <div>
+                        Current User: {{ auth()->user()?->name ?? 'Guest' }}
+                    </div>
+                    <div>
+                        Traveler: {{ auth()->user()?->traveler?->name ?? '' }}
+                    </div>
+                </div>
+                @include('layouts.partials.side-menu')
 
-            <div class="main-content-section" id="main_column">
-                <div class="content position-relative">
-                    <div id="toastContainer" class="p-3" style="position:fixed; top:0; right:0;z-index: 1;"></div>
-                    @yield('content')
-                </div>
-                <footer>
-                    <!-- footer content goes here -->
-                </footer>
             </div>
         </div>
+        <div class="main-content-section" id="main_column">
+            <div class="content position-relative">
+                <div id="toastContainer" class="p-3" style="position:fixed; top:0; right:0;z-index: 1;"></div>
+                @yield('content')
+            </div>
+            <footer>
+                <!-- footer content goes here -->
+            </footer>
+        </div>
     </div>
-
-    <script src="{{url('assets/jquery/jquery.3.5.1.min.js')}}"></script>
-    <script src="{{url('assets/bootstrap/js/popper.min.js')}}"></script>
-    <script src="{{url('assets/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
-    <script src="{{url('assets/js/select2.js')}}"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
-    <script src="{{url('assets/js/main.js')}}"></script>
-    @section('scripts')
-    @show
+</div>
+<script src="{{url('assets/jquery/jquery.3.5.1.min.js')}}"></script>
+<script src="{{url('assets/bootstrap/js/popper.min.js')}}"></script>
+<script src="{{url('assets/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+<script src="{{url('assets/js/select2.js')}}"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+<script src="{{url('assets/js/main.js')}}"></script>
+@section('scripts')
+@show
 </body>
-
 </html>

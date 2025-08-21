@@ -44,7 +44,6 @@
                 $customClass = $item['class'] ?? '';
                 $url = route($item['route']);
             @endphp
-
             @if ($hasAccess)
                 <li>
                     <a href="{{ $url }}"
@@ -59,10 +58,9 @@
                 </li>
             @endif
         @endforeach
-
         <li>
             <a href="{{ route('logout') }}"
-                class="menu-link text-decoration-none text-black">
+               class="menu-link text-decoration-none text-black">
                 <div class="s-logo px-3">
                     <img src="/theme/12.svg" alt="">
                     <div class="s-title">

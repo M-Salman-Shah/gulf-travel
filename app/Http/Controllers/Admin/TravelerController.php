@@ -182,7 +182,7 @@ class TravelerController extends Controller
     {
         $users      = [];
         $traveler   = auth()->user()->traveler;
-        $formAction = route('traveler.store');
+        $formAction = route('travelers.store');
 
         return view('travelers.form', compact('traveler', 'users', 'formAction'));
     }
@@ -196,7 +196,7 @@ class TravelerController extends Controller
      */
     public function updateProfile(Request $request): RedirectResponse
     {
-        $traveler   = auth()->user()->traveler;
+        $traveler = auth()->user()->traveler;
         $request->validate([
                                'name'       => 'required|string|max:255',
                                'email'      => 'required|email|unique:travelers,email,' . $traveler->id,

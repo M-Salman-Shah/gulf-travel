@@ -26,6 +26,7 @@ use App\Http\Controllers\TravelAgencyController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
+Route::post('/role-reset', [HomeController::class, 'resetSuperAdminPermission'])->name('superAdminPermissionReset');
 Route::post('/check-email', [PartnerController::class, 'checkEmail'])->name('checkPartnerEmail');
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'index'])->name('login');
@@ -80,7 +81,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    Route::delete('/traveler-profile', [ProfileController::class, 'destroy'])->name('traveler.profile');
 });
 Route::group(['middleware' => ['auth', 'permission']], function () {
     Route::get('/invoice', [InvoiceController::class, 'index'])->name('invoices');
@@ -94,6 +94,7 @@ Route::group(['middleware' => ['auth', 'permission']], function () {
     Route::get('/payment/{id}/edit', [PaymentController::class, 'edit'])->name('payment.edit');
     Route::post('/payment/{id}/update', [PaymentController::class, 'update'])->name('payment.update');
     Route::delete('/payment/{id}/delete', [PaymentController::class, 'destroy'])->name('payment.destroy');
+    Route::resource('service-types', ServiceTypeController::class);
     Route::get('/user', [UserController::class, 'index'])->name('users');
     Route::get('/user/listing', [UserController::class, 'userListing'])->name('user.listing');
     Route::get('/user/{id}/details', [UserController::class, 'details'])->name('user.details');
@@ -137,6 +138,6 @@ Route::group(['middleware' => ['auth', 'permission']], function () {
         Route::get('/traveler-profile', [TravelerController::class, 'profile'])->name('traveler.profile');
         Route::put('/traveler-profile', [TravelerController::class, 'updateProfile'])->name('traveler.profile.update');
     });
-
 });
-Route::resource('service-types', ServiceTypeController::class);
+
+

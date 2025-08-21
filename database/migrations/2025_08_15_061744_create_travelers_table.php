@@ -81,9 +81,6 @@ return new class extends Migration {
         Schema::table('travel_agencies', function (Blueprint $table) {
             $table->foreignId('traveler_id')->nullable()->after('id')->constrained('travelers')->onDelete('restrict');
         });
-        Schema::table('roles', function (Blueprint $table) {
-            $table->foreignId('traveler_id')->nullable()->after('id')->constrained('travelers')->onDelete('restrict');
-        });
         Schema::table('received_amounts', function (Blueprint $table) {
             $table->foreignId('traveler_id')->nullable()->after('id')->constrained('travelers')->onDelete('restrict');
         });
@@ -125,10 +122,6 @@ return new class extends Migration {
             $table->dropColumn('traveler_id');
         });
         Schema::table('travel_agencies', function (Blueprint $table) {
-            $table->dropForeign(['service_provider_id']);
-            $table->dropColumn('traveler_id');
-        });
-        Schema::table('roles', function (Blueprint $table) {
             $table->dropForeign(['service_provider_id']);
             $table->dropColumn('traveler_id');
         });
