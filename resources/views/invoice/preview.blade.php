@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visa-Portal-Invoice-{{$invoice->id}}</title>
+    <title>Gulf-Travel-Invoice-{{$invoice->id}}</title>
     <link href="{!! url('assets/bootstrap/css/bootstrap.min.css') !!}" rel="stylesheet">
     <link rel="stylesheet" href="{{url('assets/css/web.css')}}">
 </head>
 <body>
 <div class="container">
     <div style="width: 400px; margin: auto;">
-        <img class="my-5 w-100" src="{{url("theme/logo-mdc.jpg")}}" alt="mcd-image">
+        <img class="my-5 w-100" src="{{$logo}}" alt="mcd-image">
     </div>
 
     <div class="mt-4 d-flex justify-content-between">

@@ -1,8 +1,7 @@
 <?php
 declare(strict_types = 1);
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\Traveler;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
@@ -43,7 +42,7 @@ class TravelerController extends Controller
     public function create(): View
     {
         $users      = User::whereHas('roles', function ($q) {
-            $q->where('name', 'admin');
+            $q->whereIn('name', ['admin','super_admin']);
         })->whereNull('traveler_id')->get();
         $formAction = route('travelers.store');
 
@@ -60,7 +59,7 @@ class TravelerController extends Controller
     public function edit(Traveler $traveler): View
     {
         $users      = User::whereHas('roles', function ($q) {
-            $q->where('name', 'admin');
+            $q->whereIn('name', ['admin','super_admin']);
         })->where(function ($q) use ($traveler) {
             $q->whereNull('traveler_id')->orWhere('traveler_id', $traveler->id);
         })->get();
@@ -130,13 +129,13 @@ class TravelerController extends Controller
                            ]);
         $data = $request->only(['name', 'email', 'address', 'contact_no', 'website']);
         if ($request->hasFile('logo')) {
-            $data['logo'] = uploadFile($request->file('logo'));
+            $data['logo'] = uploadFile($request->file('logo'), $traveler->logo);
         }
         if ($request->hasFile('signature')) {
-            $data['signature'] = uploadFile($request->file('signature'));
+            $data['signature'] = uploadFile($request->file('signature'), $traveler->signature);
         }
         if ($request->hasFile('stamp')) {
-            $data['stamp'] = uploadFile($request->file('stamp'));
+            $data['stamp'] = uploadFile($request->file('stamp'), $traveler->stamp);
         }
         $traveler->update($data);
         User::where('traveler_id', $traveler->id)->update(['traveler_id' => null]);
@@ -182,7 +181,7 @@ class TravelerController extends Controller
     {
         $users      = [];
         $traveler   = auth()->user()->traveler;
-        $formAction = route('travelers.store');
+        $formAction = route('traveler.profile.update');
 
         return view('travelers.form', compact('traveler', 'users', 'formAction'));
     }
@@ -209,13 +208,13 @@ class TravelerController extends Controller
                            ]);
         $data = $request->only(['name', 'email', 'address', 'contact_no', 'website']);
         if ($request->hasFile('logo')) {
-            $data['logo'] = uploadFile($request->file('logo'));
+            $data['logo'] = uploadFile($request->file('logo'), $traveler->logo);
         }
         if ($request->hasFile('signature')) {
-            $data['signature'] = uploadFile($request->file('signature'));
+            $data['signature'] = uploadFile($request->file('signature'), $traveler->signature);
         }
         if ($request->hasFile('stamp')) {
-            $data['stamp'] = uploadFile($request->file('stamp'));
+            $data['stamp'] = uploadFile($request->file('stamp'), $traveler->stamp);
         }
         $traveler->update($data);
 

@@ -26,7 +26,7 @@
         <div class="sidebar-menu pl-0" id="sidebar_column">
             <div class="side-bar">
                 <div class="main-logo">
-                    <img src="{{url('/theme/logo-mega.png')}}" alt="logo-mega">
+                    <img src="{{url(LOGO_PATH)}}" alt="logo-gulf-traveler">
                 </div>
                 <div class="main-logo">
                     <div>

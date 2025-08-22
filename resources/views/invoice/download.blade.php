@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visa-Portal-Invoice-{{$invoice->id}}</title>
+    <title>Gulf-Travel-Invoice-{{$invoice->id}}</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -109,7 +109,7 @@
 
 <div class="container">
     <div style="width: 300px; margin: auto;">
-        <img src="data:image/jpg;base64,<?=base64_encode(file_get_contents(public_path('theme/logo-mdc.jpg')))?>"
+        <img src="data:image/jpg;base64,<?=base64_encode(file_get_contents($logo))?>"
              style="width: 300px;" alt="logo">
     </div>
     <div class="mt-4">
@@ -191,7 +191,7 @@
         <div class="col-33">
             <div style="width: 125px; margin: auto;">
                 <img class="w-100"
-                     src="data:image/jpg;base64,<?=base64_encode(file_get_contents(public_path('theme/logo-mdc.jpg')))?>"
+                     src="data:image/jpg;base64,<?=base64_encode(file_get_contents($stamp))?>"
                      alt="mcd-image">
             </div>
         </div>

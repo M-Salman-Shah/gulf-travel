@@ -1,7 +1,6 @@
 <?php
 declare(strict_types = 1);
 
-use App\Http\Controllers\Admin\TravelerController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
@@ -23,6 +22,7 @@ use App\Http\Controllers\ReceivedAmountsController;
 use App\Http\Controllers\RolesController;
 use App\Http\Controllers\ServiceTypeController;
 use App\Http\Controllers\TravelAgencyController;
+use App\Http\Controllers\TravelerController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
