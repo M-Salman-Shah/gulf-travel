@@ -27,7 +27,14 @@ class Traveler extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'name', 'email', 'logo','signature','stamp', 'address', 'contact_no', 'website'
+        'name',
+        'email',
+        'logo',
+        'signature',
+        'stamp',
+        'address',
+        'contact_no',
+        'website'
     ];
 
     /**
@@ -78,5 +85,20 @@ class Traveler extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
+    }
+
+    /**
+     * Perform any actions required after the model boots.
+     *
+     * @return void
+     * @noinspection PhpMissingParentCallCommonInspection
+     */
+    protected static function booted(): void
+    {
+        static::deleting(function ($traveler) {
+            deleteFile($traveler->logo);
+            deleteFile($traveler->signature);
+            deleteFile($traveler->stamp);
+        });
     }
 }

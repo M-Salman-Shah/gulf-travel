@@ -1,22 +1,22 @@
 @extends('layouts.web-master')
 @section('title','Traveler')
 @section('content')
-<div class="container">
-    <div class="card">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h2 class="mb-0">Travelers</h2>
-            <a href="{{ route('travelers.create') }}" class="btn btn-primary">Add New Traveler</a>
-        </div>
-        <div class="card-body">
-            @if(session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
-            @endif
-            @if(session('error'))
-                <div class="alert alert-danger">{{ session('error') }}</div>
-            @endif
+    <div class="container">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="mb-0">Travelers</h2>
+                <a href="{{ route('travelers.create') }}" class="btn btn-primary">Add New Traveler</a>
+            </div>
+            <div class="card-body">
+                @if(session('success'))
+                    <div class="alert alert-success">{{ session('success') }}</div>
+                @endif
+                @if(session('error'))
+                    <div class="alert alert-danger">{{ session('error') }}</div>
+                @endif
 
-            <table class="table table-bordered">
-                <thead>
+                <table class="table table-bordered">
+                    <thead>
                     <tr>
                         <th>Name</th>
                         <th>Email</th>
@@ -29,8 +29,8 @@
                         <th>Stamp</th>
                         <th>Actions</th>
                     </tr>
-                </thead>
-                <tbody>
+                    </thead>
+                    <tbody>
                     @foreach($travelers as $traveler)
                         <tr>
                             <td>{{ $traveler->name }}</td>
@@ -57,17 +57,17 @@
                             </td>
                             <td>
                                 @if($traveler->logo)
-                                    <img src="{{ asset('storage/' . $traveler->logo) }}" width="60" />
+                                    <img src="{{ asset(STORAGE . $traveler->logo) }}" width="60"/>
                                 @endif
                             </td>
                             <td>
                                 @if($traveler->signature)
-                                    <img src="{{ asset('storage/' . $traveler->signature) }}" width="60" />
+                                    <img src="{{ asset(STORAGE . $traveler->signature) }}" width="60"/>
                                 @endif
                             </td>
                             <td>
                                 @if($traveler->stamp)
-                                    <img src="{{ asset('storage/' . $traveler->stamp) }}" width="60" />
+                                    <img src="{{ asset(STORAGE . $traveler->stamp) }}" width="60"/>
                                 @endif
                             </td>
                             <td>
@@ -80,109 +80,109 @@
                             </td>
                         </tr>
                     @endforeach
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
-</div>
 
-<!-- Delete Confirmation Modal -->
-<div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="deleteConfirmModalLabel">Confirm Delete</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                Are you sure you want to delete this Traveler?
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteConfirmModalLabel">Confirm Delete</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to delete this Traveler?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Error Modal -->
-<div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="errorModalLabel">Error</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <p id="errorMessage"></p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    <!-- Error Modal -->
+    <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="errorModalLabel">Error</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="errorMessage"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Success Modal -->
-<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="successModalLabel">Success</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <p id="successMessage"></p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-success" data-bs-dismiss="modal">OK</button>
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="successModalLabel">Success</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="successMessage"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">OK</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 @endsection
 
 @section('scripts')
-<script>
-    $(document).ready(function() {
-        let formToSubmit = null;
+    <script>
+        $(document).ready(function () {
+            let formToSubmit = null;
 
-        $('.delete-form').on('submit', function(e) {
-            e.preventDefault();
-            formToSubmit = this;
-            $('#deleteConfirmModal').modal('show');
-        });
+            $(".delete-form").on("submit", function (e) {
+                e.preventDefault();
+                formToSubmit = this;
+                $("#deleteConfirmModal").modal("show");
+            });
 
-        $('#confirmDeleteBtn').on('click', function() {
-            if (formToSubmit) {
-                $.ajax({
-                    url: $(formToSubmit).attr('action'),
-                    type: 'POST',
-                    data: $(formToSubmit).serialize(),
-                    success: function(response) {
-                        $('#deleteConfirmModal').modal('hide');
-                        $('#successMessage').text('Traveler deleted successfully.');
-                        $('#successModal').modal('show');
+            $("#confirmDeleteBtn").on("click", function () {
+                if (formToSubmit) {
+                    $.ajax({
+                        url     : $(formToSubmit).attr("action"),
+                        type    : "POST",
+                        data    : $(formToSubmit).serialize(),
+                        success : function (response) {
+                            $("#deleteConfirmModal").modal("hide");
+                            $("#successMessage").text("Traveler deleted successfully.");
+                            $("#successModal").modal("show");
 
-                        // Reload the page after the success modal is closed
-                        $('#successModal').on('hidden.bs.modal', function () {
-                            location.reload();
-                        });
-                    },
-                    error: function(xhr) {
-                        $('#deleteConfirmModal').modal('hide');
-                        let errorMessage = 'An error occurred while deleting the Traveler. Please try again.';
+                            // Reload the page after the success modal is closed
+                            $("#successModal").on("hidden.bs.modal", function () {
+                                location.reload();
+                            });
+                        },
+                        error   : function (xhr) {
+                            $("#deleteConfirmModal").modal("hide");
+                            let errorMessage = "An error occurred while deleting the Traveler. Please try again.";
 
-                        if (xhr.status === 409) {
-                            errorMessage = xhr.responseJSON.message;
+                            if (xhr.status === 409) {
+                                errorMessage = xhr.responseJSON.message;
+                            }
+
+                            $("#errorMessage").text(errorMessage);
+                            $("#errorModal").modal("show");
                         }
-
-                        $('#errorMessage').text(errorMessage);
-                        $('#errorModal').modal('show');
-                    }
-                });
-            }
+                    });
+                }
+            });
         });
-    });
-</script>
+    </script>
 @endsection

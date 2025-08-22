@@ -2,7 +2,7 @@
 declare(strict_types = 1);
 namespace App\Models;
 
-use App\Traits\BelongsToServiceProvider;
+use App\Traits\BelongsToTraveler;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  */
 class Partner extends Model
 {
-    use BelongsToServiceProvider;
+    use BelongsToTraveler;
     use HasFactory;
 
     /**

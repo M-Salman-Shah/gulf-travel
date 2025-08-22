@@ -60,7 +60,7 @@
             <div class="mb-3">
                 <label>Logo</label><br>
                 @if(!empty($service_provider?->logo))
-                    <img src="{{ asset('storage/' . $service_provider->logo) }}" width="60" class="mb-2"><br>
+                    <img src="{{ asset(STORAGE . $service_provider->logo) }}" width="60" class="mb-2"><br>
                 @endif
                 <input type="file" name="logo" class="form-control">
                 @error('logo') <div class="text-danger">{{ $message }}</div> @enderror

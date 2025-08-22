@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
-use App\Traits\BelongsToServiceProvider;
+use App\Traits\BelongsToTraveler;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class TravelAgency extends Model
 {
-    use HasFactory, BelongsToServiceProvider;
+    use HasFactory, BelongsToTraveler;
 
     protected $fillable = [
         'name',

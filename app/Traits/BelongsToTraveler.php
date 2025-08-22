@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Spatie\Permission\Traits\HasRoles;
 
 /**
- * Trait BelongsToServiceProvider
+ * Trait BelongsToTraveler
  *
  * @package   App\Traits
  *
@@ -14,18 +14,22 @@ use Spatie\Permission\Traits\HasRoles;
  *
  * @copyright 2025 CodeFlexTech.com
  * @version   1.0
+ * @method static addGlobalScope(string $string, \Closure $param)
  */
-trait BelongsToServiceProvider
+trait BelongsToTraveler
 {
     use HasRoles;
 
-    public static function bootBelongsToServiceProvider()
+    /**
+     * Function bootBelongsToTraveler
+     */
+    public static function bootBelongsToTraveler(): void
     {
         if (app()->runningInConsole() || !auth()->check()) {
             return;
         }
 
-        static::addGlobalScope('provider', function (Builder $builder) {
+        static::addGlobalScope('Traveler', function (Builder $builder) {
             $user = auth()->user();
 
             if ($user && !$user->roles->contains('name', 'super_admin')) {

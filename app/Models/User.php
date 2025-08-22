@@ -3,7 +3,7 @@ declare(strict_types = 1);
 namespace App\Models;
 
 
-use App\Traits\BelongsToServiceProvider;
+use App\Traits\BelongsToTraveler;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authentication;
@@ -25,7 +25,7 @@ use Spatie\Permission\Traits\HasRoles;
  */
 class User extends Authentication
 {
-    use BelongsToServiceProvider;
+    use BelongsToTraveler;
     use HasFactory;
     use HasRoles;
     use Notifiable;

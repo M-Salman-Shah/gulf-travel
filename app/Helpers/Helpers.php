@@ -29,8 +29,24 @@ function uploadFile(UploadedFile $file, string $oldFilePath = null): string
     if ($oldFilePath && Storage::disk(DISK)->exists($oldFilePath)) {
         Storage::disk(DISK)->delete($oldFilePath);
     }
-    $path     = BASE_FOLDER . '/' . date('Y') . '/' . date('m');
+    $year  = date('Y');
+    $month = date('m');
+    $week  = 'week-' . date('W');
+
+    $path     = BASE_FOLDER . '/' . $year . '/' . $month . '/' . $week;
     $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
 
     return $file->storeAs($path, $filename, DISK);
+}
+
+/**
+ * Function deleteFile
+ *
+ * @param string|null $filePath
+ */
+function deleteFile(?string $filePath): void
+{
+    if ($filePath && Storage::disk(DISK)->exists($filePath)) {
+        Storage::disk(DISK)->delete($filePath);
+    }
 }

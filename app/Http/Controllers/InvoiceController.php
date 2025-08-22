@@ -182,10 +182,10 @@ class InvoiceController extends Controller
         $traveler = auth()->user()->traveler;
         $logo     = $stamp = public_path(LOGO_PATH);
         if ($traveler && $traveler->logo) {
-            $logo = public_path('storage/' . $traveler->logo);
+            $logo = public_path(STORAGE . $traveler->logo);
         }
         if ($traveler && $traveler->stamp) {
-            $stamp = public_path('storage/' . $traveler->stamp);
+            $stamp = public_path(STORAGE . $traveler->stamp);
         }
 
         return view('invoice.download', compact('invoice', 'prefix', 'logo', 'stamp'));
@@ -205,10 +205,10 @@ class InvoiceController extends Controller
         $traveler = auth()->user()->traveler;
         $logo     = $stamp = public_path(LOGO_PATH);
         if ($traveler && $traveler->logo) {
-            $logo = public_path('storage/' . $traveler->logo);
+            $logo = public_path(STORAGE . $traveler->logo);
         }
         if ($traveler && $traveler->stamp) {
-            $stamp = public_path('storage/' . $traveler->stamp);
+            $stamp = public_path(STORAGE . $traveler->stamp);
         }
         $pdf = Pdf::loadView('invoice.download', ['invoice' => $invoice, 'prefix' => $prefix, 'logo' => $logo, 'stamp' => $stamp]);
 

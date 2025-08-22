@@ -12,5 +12,6 @@ declare(strict_types = 1);
  */
 const DISK        = 'public';
 const BASE_FOLDER = 'uploads';
+const STORAGE = 'storage/';
 const LOGO_PATH        = 'theme/logo.png';
 

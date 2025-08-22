@@ -32,7 +32,7 @@
                             <td>{{ $provider->email }}</td>
                             <td>
                                 @if($provider->logo)
-                                    <img src="{{ asset('storage/' . $provider->logo) }}" width="60" />
+                                    <img src="{{ asset(STORAGE . $provider->logo) }}" width="60" />
                                 @endif
                             </td>
                             <td>
@@ -139,7 +139,7 @@
                         $('#deleteConfirmModal').modal('hide');
                         $('#successMessage').text('Service Provider deleted successfully.');
                         $('#successModal').modal('show');
-                        
+
                         // Reload the page after the success modal is closed
                         $('#successModal').on('hidden.bs.modal', function () {
                             location.reload();
@@ -148,11 +148,11 @@
                     error: function(xhr) {
                         $('#deleteConfirmModal').modal('hide');
                         let errorMessage = 'An error occurred while deleting the service provider. Please try again.';
-                        
+
                         if (xhr.status === 409) {
                             errorMessage = xhr.responseJSON.message;
                         }
-                        
+
                         $('#errorMessage').text(errorMessage);
                         $('#errorModal').modal('show');
                     }

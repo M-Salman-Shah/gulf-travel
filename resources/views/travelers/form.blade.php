@@ -71,7 +71,7 @@
                 <div class="col-md-6 col-sm-12 mt-3">
                     <label>Logo</label><br>
                     @if(!empty($traveler?->logo))
-                        <img src="{{ asset('storage/' . $traveler->logo) }}" width="60" class="mb-2" alt="logo_img"><br>
+                        <img src="{{ asset(STORAGE . $traveler->logo) }}" width="60" class="mb-2" alt="logo_img"><br>
                     @endif
                     <input type="file" name="logo" class="form-control">
                     @error('logo')
@@ -82,7 +82,7 @@
                 <div class="col-md-6 col-sm-12 mt-3">
                     <label>Signature</label><br>
                     @if(!empty($traveler?->signature))
-                        <img src="{{ asset('storage/' . $traveler->signature) }}" width="60" class="mb-2"><br>
+                        <img src="{{ asset(STORAGE . $traveler->signature) }}" width="60" class="mb-2"><br>
                     @endif
                     <input type="file" name="signature" class="form-control">
                     @error('signature')
@@ -92,7 +92,7 @@
                 <div class="col-md-6 col-sm-12 mt-3">
                     <label>Stamp</label><br>
                     @if(!empty($traveler?->stamp))
-                        <img src="{{ asset('storage/' . $traveler->stamp) }}" width="60" class="mb-2"><br>
+                        <img src="{{ asset(STORAGE . $traveler->stamp) }}" width="60" class="mb-2"><br>
                     @endif
                     <input type="file" name="stamp" class="form-control">
                     @error('stamp')
