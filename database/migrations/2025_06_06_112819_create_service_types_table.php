@@ -10,8 +10,12 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->foreignId('service_provider_id')->nullable()->after('id')->constrained('service_providers')->onDelete('cascade');
+        Schema::dropIfExists('service_types');
+        Schema::create('service_types', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->foreignId('traveler_id')->nullable()->constrained('travelers')->nullOnDelete();
+            $table->timestamps();
         });
     }
 
@@ -20,8 +24,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            //
-        });
+        Schema::dropIfExists('service_types');
     }
 };

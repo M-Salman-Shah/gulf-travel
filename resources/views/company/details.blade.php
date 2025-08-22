@@ -29,12 +29,12 @@
                             </div>
                             <div class="card-body">
                                 @if (in_array(pathinfo($document["file"], PATHINFO_EXTENSION), ['jpg', 'jpeg', 'png', 'gif', 'webp','PNG']))
-                                    <a href="{{ asset('uploads/company/' . $document["file"]) }}" target="_blank">
-                                        <img src="{{ asset('uploads/company/' . $document["file"]) }}" alt="Image"
+                                    <a href="{{ asset(STORAGE  . $document["file"]) }}" target="_blank">
+                                        <img src="{{ asset(STORAGE . $document["file"]) }}" alt="Image"
                                              class="img-fluid max-hw-200px"/>
                                     </a>
                                 @elseif($document["file"])
-                                    <a href="{{ asset('uploads/company/' . $document["file"]) }}" target="_blank">
+                                    <a href="{{ asset(STORAGE  . $document["file"]) }}" target="_blank">
                                         <i class="fa-solid fa-file fa-8x text-info"></i>
                                     </a>
                                 @else
@@ -43,7 +43,7 @@
                             </div>
                             <div class="card-footer bg-secondary">
                                 <button
-                                    onclick="showForm('{{$document["column"]}}', '{{$document["title"]}}', '{{$document["path"]}}')"
+                                    onclick="showForm('{{$document["column"]}}', '{{$document["title"]}}')"
                                     class="btn btn-warning" title="Edit"><i class="fas fa-edit"></i></button>
                             </div>
                         </div>
@@ -63,7 +63,6 @@
                   enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" id="column-name" name="column_name" value="">
-                <input type="hidden" id="file-path" name="file_path" value="">
                 <div id="data" class="row p-5">
                     <div class="col-md-4 col-sm-12 form-group my-1 text-end">
                         <label id="file-label" for="file-input" class="">Label Name</label>
@@ -101,11 +100,9 @@
     </div>
 </div>
 <script>
-    function showForm(column, label, path = '') {
+    function showForm(column, label) {
         // column-name
         document.getElementById("column-name").setAttribute("value", column);
-        // file-path
-        document.getElementById("file-path").setAttribute("value", path);
         // label
         document.getElementById("file-label").innerText = label;
         // Show the modal
@@ -113,19 +110,19 @@
     }
 
     const uploadFile = (id) => {
-        let form = document.getElementById("uploadFileForm");
+        let form     = document.getElementById("uploadFileForm");
         // let form = $("#uploadFileForm");
         let formData = new FormData(form);
         $.ajax({
-            type: "post",
-            url: "{{ url('/')}}/client/" + id + "/file-upload",
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function (resp) {
-                resp = JSON.parse(resp)
+            type        : "post",
+            url         : "{{ url('/')}}/client/" + id + "/file-upload",
+            data        : formData,
+            processData : false,
+            contentType : false,
+            success     : function (resp) {
+                resp = JSON.parse(resp);
                 displayMessages(resp.message);
-            },
-        })
+            }
+        });
     };
 </script>

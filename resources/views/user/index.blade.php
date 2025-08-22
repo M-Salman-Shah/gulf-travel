@@ -18,7 +18,7 @@
                         <th>Email</th>
                         <th>Role</th>
                         @if(auth()->user()->roles->contains('name', 'super_admin'))
-                            <th>Service Provider</th>
+                            <th>Traveler</th>
                         @endif
                         <th>Action</th>
                     </tr>

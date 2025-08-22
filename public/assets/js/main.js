@@ -50,4 +50,22 @@ const displayMessages = (message, type) => {
     toast.addEventListener('hidden.bs.toast', function () {
         document.getElementById('toastContainer').removeChild(toast);
     });
-}
+};
+
+$(document).ready(function () {
+    $("#toggle_bars").on("click", function () {
+        $('#sidebar_column').toggleClass('mini-sidebar');
+
+        $('#main_column').toggleClass('max-main-section');
+    });
+
+    $(document).on('click', '.menu-link', function () {
+        $(this).next('.submenu').toggle();
+        $('.submenu').not($(this).next('.submenu')).hide();
+    });
+
+    $('.select2').select2({
+        placeholder: 'Select an option',
+        allowClear: true
+    });
+});

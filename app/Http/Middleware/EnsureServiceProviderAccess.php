@@ -15,7 +15,7 @@ class EnsureServiceProviderAccess
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->user()->role !== 'super_admin' && !$request->user()->service_provider_id) {
+        if (auth()->user()->role !== 'super_admin' && !$request->user()->traveler_id) {
         abort(403);
     }
         return $next($request);

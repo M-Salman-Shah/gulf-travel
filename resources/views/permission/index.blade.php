@@ -27,10 +27,16 @@
                         <td>{{ $permission->guard_name }}</td>
 {{--                        <td><a href="{{ route('permissions.edit', $permission->id) }}" class="btn btn-info btn-sm">Edit</a></td>--}}
                         <td>
-                            {!! Form::open(['method' => 'DELETE','route' => ['permissions.destroy', $permission->id],'style'=>'display:inline']) !!}
-                            {!! Form::submit('Delete', ['class' => 'btn btn-danger btn-sm']) !!}
-                            {!! Form::close() !!}
+                            <form action="{{ route('permissions.destroy', $permission->id) }}" method="POST" style="display:inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Are you sure you want to delete this permission?')">
+                                    Delete
+                                </button>
+                            </form>
                         </td>
+
                     </tr>
                 @endforeach
             </tbody>

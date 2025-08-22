@@ -24,7 +24,7 @@ class TravelAgencyController extends Controller
         ]);
         $p = new TravelAgency;
         $p->name = $request->get("name");
-        $p->service_provider_id = auth()->user()->service_provider_id;
+        $p->traveler_id = auth()->user()->traveler_id;
         $p->save();
         return json_encode(['status'=>true,'message' => 'New agency Created successfully!']);
     }
@@ -48,7 +48,7 @@ class TravelAgencyController extends Controller
         ]);
         $p = TravelAgency::where('id', $id)->first();
         $p->name = $request->name;
-        $p->service_provider_id = auth()->user()->service_provider_id;
+        $p->traveler_id = auth()->user()->traveler_id;
         $p->save();
 
         return json_encode(['status'=>true,'message' => 'agency updated successfully!']);

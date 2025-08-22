@@ -1,14 +1,24 @@
 <?php
-
+declare(strict_types = 1);
 namespace App\Http\Controllers;
 
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
-use Spatie\Permission\Models\Permission;
 use Illuminate\Support\Facades\Route;
+use Spatie\Permission\Models\Permission;
 
+/**
+ * Class PermissionsController
+ *
+ * @package   App\Http\Controllers
+ *
+ * @author    Faisal Shah <faisalshah4004@gmail.com>
+ *
+ * @copyright 2025 CodeFlexTech.com
+ * @version   1.0
+ */
 class PermissionsController extends Controller
 {
     /**

@@ -1,109 +1,110 @@
 * {
-    box-sizing: border-box;
-}
-body{
-    overflow-y: scroll;
-}
-body::-webkit-scrollbar {
-    display: none;
-}
-.header{
-    padding: 0px 8px;
-    height: 72px;
-}
-/* side-bar border */
-.side-bar {
-    border-right: 6px solid #f8dbdd;
+    box-sizing : border-box;
 }
 
+body {
+    overflow-y : scroll;
+}
+
+body::-webkit-scrollbar {
+    display : none;
+}
+
+.header {
+    padding : 0px 8px;
+    height  : 72px;
+}
+
+/* side-bar border */
 .side-bar {
-    width: 270px;
-    padding-left: 0;
-    padding-right: 0;
+    border-right  : 6px solid #f8dbdd;
+    min-height    : 100vh;
+    width         : 270px;
+    padding-left  : 0;
+    padding-right : 0;
 }
 
 .side-bar .side-menu ul {
-    padding-left: 25px;
+    padding-left : 25px;
 }
 
 .s-logo {
-    display: inline-block;
+    display : inline-block;
 }
 
 .s-title {
-    display: inline-block;
+    display : inline-block;
 }
 
 .side-bar .main-logo {
-    height: 72px;
-    background-color: #f3f6f9;
-    padding: 24px;
-    margin-bottom: 20px;
+    height           : 72px;
+    background-color : #f3f6f9;
+    padding          : 24px;
+    margin-bottom    : 20px;
 }
 
 .side-bar .side-menu .s-title {
-    font-size: 15px;
-    font-weight: 400;
-    align-items: center;
+    font-size   : 15px;
+    font-weight : 400;
+    align-items : center;
 
-    font-family: mulish, sans-serif;
-    padding: 10px 0px 10px 29px;
+    font-family : mulish, sans-serif;
+    padding     : 10px 0px 10px 29px;
 }
 
 .side-bar .side-menu .s-title a {
-    color: #144339;
-    text-decoration: none;
+    color           : #144339;
+    text-decoration : none;
 }
 
 .side-bar .side-menu ul li .menu-link {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display         : flex;
+    justify-content : space-between;
+    align-items     : center;
 }
 
 .side-bar .side-menu ul .menu-link {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display         : flex;
+    justify-content : space-between;
+    align-items     : center;
 }
 
 .side-bar .side-menu ul li .menu-link:hover {
-    background-color: #f6f7fb;
-    border-radius: 10px;
+    background-color : #f6f7fb;
+    border-radius    : 10px;
 }
 
 .side-bar .side-menu ul {
-    width: 250px;
-    list-style: none;
+    width      : 250px;
+    list-style : none;
 }
 
 .side-bar .side-menu .submenu a {
-    text-decoration: none;
+    text-decoration : none;
 }
 
 .side-bar .side-menu .submenu {
-    padding-left: 40px;
+    padding-left : 40px;
 }
 
 .side-bar .side-menu .sub {
-    padding: 10px 0px 10px 8px;
+    padding : 10px 0px 10px 8px;
 }
 
 .side-bar .side-menu .sub a {
-    color: #8890b5;
-    font-size: 14px;
-    font-weight: 400;
+    color       : #8890b5;
+    font-size   : 14px;
+    font-weight : 400;
 }
 
 /* scroll bar setting */
 .side-bar {
-    overflow-y: scroll;
+    overflow-y : scroll;
 }
 
 .side-bar::-webkit-scrollbar {
-    display: none;
+    display : none;
 }
-
 
 /* hover effect */
 /* .sidebar-menu .side-bar .menu-link:hover{
@@ -112,154 +113,173 @@ body::-webkit-scrollbar {
 /* search bar */
 
 .header button {
-    background-color: #f45b0f;
-    color: #ffff;
-    background: 0 0;
-    border: 0;
-    width: 32px;
-    height: 32px;
-    background: #f45b0f;
-    line-height: 25px;
-    border-radius: 4px;
-    margin-top: 16px;
+    background-color : #f45b0f;
+    color            : #ffff;
+    background       : 0 0;
+    border           : 0;
+    width            : 32px;
+    height           : 32px;
+    background       : #f45b0f;
+    line-height      : 25px;
+    border-radius    : 4px;
+    margin-top       : 16px;
 }
 
 /* navbar section */
 .header .menu-logo {
-    display: inline-block;
+    display : inline-block;
 }
 
 #main_column {
-    background-color: #f6f7fb;
+    background-color : #f6f7fb;
 }
 
 .header .search {
-    display: inline-block;
+    display : inline-block;
 }
 
 .header .search button {
-    position: absolute;
-    margin-left: -32px;
+    position    : absolute;
+    margin-left : -32px;
 }
 
 .header .search input {
-    margin-top: 15px;
-    margin-left: 30px;
-    width: 250px;
-    border: none;
-    padding: 8px 0px 10px 8px;
-    border-radius: 5px;
-    font-size: 11px;
+    margin-top    : 15px;
+    margin-left   : 30px;
+    width         : 250px;
+    border        : none;
+    padding       : 8px 0px 10px 8px;
+    border-radius : 5px;
+    font-size     : 11px;
 }
 
 .header .profile span {
-    width: 22px;
-    text-align: center;
-    color: #fff;
-    display: inline-block;
-    background: #fff;
-    font-size: 11px;
-    border-radius: 50%;
-    background: #f45b0f;
-    line-height: 22px;
+    width         : 22px;
+    text-align    : center;
+    color         : #ffffff;
+    display       : inline-block;
+    background    : #ffffff;
+    font-size     : 11px;
+    border-radius : 50%;
+    background    : #f45b0f;
+    line-height   : 22px;
 }
 
 .header .profile {
-    float: right;
-    margin-top: 16px;
+    float      : right;
+    margin-top : 16px;
 }
 
- .header .profile .bell {
-    position: relative;
+.header .profile .bell {
+    position : relative;
 }
 
 .header .profile .bell span {
-    position: absolute;
-    top: -7px;
-    right: -10px;
+    position : absolute;
+    top      : -7px;
+    right    : -10px;
 }
 
 .header .profile .sms {
-    position: relative;
+    position : relative;
 }
 
 .header .profile .sms span {
-    position: absolute;
-    top: -7px;
-    right: -10px;
+    position : absolute;
+    top      : -7px;
+    right    : -10px;
 }
 
 .header .profile .pic img {
-    margin-left: 30px;
-    border: 2px solid #94c0d4;
-    border-radius: 50%;
+    margin-left   : 30px;
+    border        : 2px solid #94c0d4;
+    border-radius : 50%;
 }
 
 .header .profile .sms {
-    margin-left: 30px;
+    margin-left : 30px;
 }
 
-.header{
-    padding: 9px 18px;
+.header {
+    padding : 9px 18px;
 }
-
 
 .submenu {
-    display: none;
+    display : none;
 }
 
 /* width setting */
 
 .col-md-3 {
-    -webkit-box-flex: 0;
-    -ms-flex: 0 0 270px;
-    flex: 0 0 270px;
-    max-width: 270px;
+    -webkit-box-flex : 0;
+    -ms-flex         : 0 0 270px;
+    flex             : 0 0 270px;
+    max-width        : 270px;
 }
 
 .col-md-9 {
-    -webkit-box-flex: 0;
-    -ms-flex: 0 0 78%;
-    flex: 0 0 78%;
-    max-width: 78%;
-    width: calc(100% - 270px);
-    padding: 10px;
+    -webkit-box-flex : 0;
+    -ms-flex         : 0 0 78%;
+    flex             : 0 0 78%;
+    max-width        : 78%;
+    width            : calc(100% - 270px);
+    padding          : 10px;
 }
 
 .sidebar-menu {
-    max-width: 270px;
-    /* background: pink; */
-    box-shadow: 2px black;
+    max-width  : 270px;
+    box-shadow : black 2px 2px 2px;
 }
 
 .main-content-section {
-    max-width: calc(100% - 270px);
-    width: 100%;
+    max-width : calc(100% - 270px);
+    width     : 100%;
 }
 
 .mini-sidebar {
-    max-width: 65px;
+    max-width : 65px;
 }
 
 .max-main-section {
-    max-width: calc(100% - 65px)
+    max-width : calc(100% - 65px)
 }
 
 .mini-sidebar:hover {
-    max-width: calc(100% - 65px);
-    transition: 2.0s;
+    max-width  : calc(100% - 65px);
+    transition : 2.0s;
 }
+
 .mini-sidebar:hover ~ .main-content-section {
-    max-width: calc(100% - 270px);
+    max-width : calc(100% - 270px);
 }
-.btn-primary , .btn-primary:hover{
-    background: #ff681e;
-    border-color: #ff681e;
+
+.btn-primary, .btn-primary:hover {
+    background   : #ff681e;
+    border-color : #ff681e;
 }
+
 .select2-container {
-    width: 100% !important;
+    width : 100% !important;
 }
+
 .max-hw-200px {
-    max-height: 200px;
-    max-width: 200px;
+    max-height : 200px;
+    max-width  : 200px;
+}
+
+.select2-container .select2-selection--single {
+    height : 36px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height : 36px !important;
+}
+
+.active {
+    background-color : #ffb4c7;
+    font-weight      : bold;
+}
+
+.select2-container.select2-container--default {
+    z-index : 2222
 }

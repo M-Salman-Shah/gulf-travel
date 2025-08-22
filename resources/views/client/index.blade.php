@@ -131,7 +131,7 @@
                                     </div>
                                     <div class="row g-2">
                                         <div class="col-6">
-                                            <a href="{{route("clientDetails",["id"=>$client->id])}}" class="btn btn-info btn-sm rounded-pill w-100">Details</a>
+                                            <a href="{{route("clientDetails",["id"=>$client->id])}}" class="btn btn-info btn-sm rounded-pill w-100">Documents</a>
                                         </div>
                                         <div class="col-6">
                                             <button onclick="deleteClient({{$client->id}})" class="btn btn-danger btn-sm rounded-pill w-100">Delete</button>

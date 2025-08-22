@@ -195,24 +195,24 @@
     <script>
         $(function () {
 
-            var start = moment().subtract(29, 'days');
-            var end = moment();
+            var start = moment().subtract(29, "days");
+            var end   = moment();
 
             function cb(start, end) {
-                $('#invoiceDateRange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
-                $('#invoiceDate').val(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+                $("#invoiceDateRange span").html(start.format("MMMM D, YYYY") + " - " + end.format("MMMM D, YYYY"));
+                $("#invoiceDate").val(start.format("MMMM D, YYYY") + " - " + end.format("MMMM D, YYYY"));
             }
 
-            $('#invoiceDateRange').daterangepicker({
-                startDate: start,
-                endDate: end,
-                ranges: {
-                    'Today': [moment(), moment()],
-                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-                    'This Month': [moment().startOf('month'), moment().endOf('month')],
-                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+            $("#invoiceDateRange").daterangepicker({
+                startDate : start,
+                endDate   : end,
+                ranges    : {
+                    "Today"        : [moment(), moment()],
+                    "Yesterday"    : [moment().subtract(1, "days"), moment().subtract(1, "days")],
+                    "Last 7 Days"  : [moment().subtract(6, "days"), moment()],
+                    "Last 30 Days" : [moment().subtract(29, "days"), moment()],
+                    "This Month"   : [moment().startOf("month"), moment().endOf("month")],
+                    "Last Month"   : [moment().subtract(1, "month").startOf("month"), moment().subtract(1, "month").endOf("month")]
                 }
             }, cb);
 
@@ -222,24 +222,24 @@
 
         $(function () {
 
-            var start = moment().subtract(29, 'days');
-            var end = moment();
+            var start = moment().subtract(29, "days");
+            var end   = moment();
 
             function cb(start, end) {
-                $('#createdDateRange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
-                $('#createdDate').val(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+                $("#createdDateRange span").html(start.format("MMMM D, YYYY") + " - " + end.format("MMMM D, YYYY"));
+                $("#createdDate").val(start.format("MMMM D, YYYY") + " - " + end.format("MMMM D, YYYY"));
             }
 
-            $('#createdDateRange').daterangepicker({
-                startDate: start,
-                endDate: end,
-                ranges: {
-                    'Today': [moment(), moment()],
-                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-                    'This Month': [moment().startOf('month'), moment().endOf('month')],
-                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+            $("#createdDateRange").daterangepicker({
+                startDate : start,
+                endDate   : end,
+                ranges    : {
+                    "Today"        : [moment(), moment()],
+                    "Yesterday"    : [moment().subtract(1, "days"), moment().subtract(1, "days")],
+                    "Last 7 Days"  : [moment().subtract(6, "days"), moment()],
+                    "Last 30 Days" : [moment().subtract(29, "days"), moment()],
+                    "This Month"   : [moment().startOf("month"), moment().endOf("month")],
+                    "Last Month"   : [moment().subtract(1, "month").startOf("month"), moment().subtract(1, "month").endOf("month")]
                 }
             }, cb);
 
@@ -249,58 +249,56 @@
 
         const editInvoice = (id) => {
             $.ajax({
-                type: "GET",
-                url: "{{ url('/')}}/invoice/" + id + "/edit",
-                success: function (resp) {
+                type    : "GET",
+                url     : "{{ url('/')}}/invoice/" + id + "/edit",
+                success : function (resp) {
                     $("#updateInvoiceModal .modal-content").html(resp);
                     $("#updateInvoiceModal").modal("show");
-                },
+                }
             });
-        }
+        };
 
         const updateInvoice = (id) => {
-            let form = $("#updateInvoiceForm");
+            let form     = $("#updateInvoiceForm");
             let formData = new FormData(form[0]);
             $.ajax({
-                type: "post",
-                url: "{{ url('/')}}/invoice/" + id + "/update",
-                data: formData,
-                processData: false,
-                contentType: false,
-                success: function (resp) {
-                    resp = JSON.parse(resp)
+                type        : "post",
+                url         : "{{ url('/')}}/invoice/" + id + "/update",
+                data        : formData,
+                processData : false,
+                contentType : false,
+                success     : function (resp) {
+                    resp = JSON.parse(resp);
                     displayMessages(resp.message);
                     $("#updateInvoiceModal").modal("hide");
                     // getListing();
-                },
+                }
             });
-        }
+        };
 
-        const deleteInvoice = (id) => {
+        const deleteInvoice        = (id) => {
             $("#confirmDeleteModal #confirmDeleteBtn").val(id);
             $("#confirmDeleteModal").modal("show");
-        }
+        };
         const confirmDeletePartner = (id) => {
             $.ajax({
-                type: "DELETE",
-                url: "{{ url('/') }}/invoice/" + id + "/delete",
-                data: {
-                    _token: "{{ csrf_token() }}"
+                type     : "DELETE",
+                url      : "{{ url('/') }}/invoice/" + id + "/delete",
+                data     : {
+                    _token : "{{ csrf_token() }}"
                 },
-                dataType: 'json',
-                success: function (resp) {
+                dataType : "json",
+                success  : function (resp) {
                     $("#confirmDeleteModal").modal("hide");
                     displayMessages(resp.message);
                     // Refresh the page after deletion
                     window.location.reload();
-                },
+                }
             });
-        }
-
+        };
 
         $(document).ready(function () {
-            // getListing();
-            $('.select2').select2();
-        })
+            getListing();
+        });
     </script>
 @endsection
