@@ -49,7 +49,8 @@
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
                     <label for="company_id">Company</label>
-                    <select class="form-control" id="company_id" name="company_id" required>
+                    <select class="form-control" id="company_id" name="company_id">
+                        <option value="">Select Company</option>
                         @foreach($companies as $company)
                             <option {{$company->id==($client->company_id??0)?'selected':''}} value="{{$company->id}}">{{$company->name}}</option>
                         @endforeach
@@ -76,7 +77,7 @@
                         <option value="inside" {{ ($client->passport_type??'') == 'inside' ? 'selected' : '' }}>In Side</option>
                         <option value="outside" {{ ($client->passport_type??'') == 'outside' ? 'selected' : '' }}>Out Side</option>
                     </select>
-                 </div>
+                </div>
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
@@ -95,7 +96,7 @@
                     <label for="sales_person">Sales Person</label>
                     <select name="sales_person" id="sales_person" class="form-control" required>
                         <option value="">Select a Sales Person</option>
-                    @foreach($salesPerson as $person)
+                        @foreach($salesPerson as $person)
                             <option value="{{ $person->id }}"
                                     @if($person->id === $client?->sales_person_id ) selected @endif
                             >{{ $person->name }}</option>
@@ -108,14 +109,14 @@
                     <label for="travel_agency">Travel Agency</label>
                     <select class="form-control" name="travel_agency_id" id="travel_agency" required>
                         <option value="">Select Travel Agency</option>
-                        @foreach($travel_agencies as $travel_agency)
+                        @foreach($travel_agencies as $travelAgency)
                             <option
-                                @if($previous_travel_agency?->id == $travel_agency->id)
+                                @if($previous_travel_agency?->id == $travelAgency->id)
                                     selected
                                 @endif
-                                value="{{$travel_agency->id}}"
+                                value="{{$travelAgency->id}}"
                             >
-                                {{$travel_agency->name}}</option>
+                                {{$travelAgency->name}}</option>
                         @endforeach
                     </select>
                 </div>
