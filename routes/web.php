@@ -26,7 +26,7 @@ use App\Http\Controllers\TravelerController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('/role-reset', [HomeController::class, 'resetSuperAdminPermission'])->name('superAdminPermissionReset');
+Route::get('/role-reset', [HomeController::class, 'resetSuperAdminPermission'])->name('superAdminPermissionReset');
 Route::post('/check-email', [PartnerController::class, 'checkEmail'])->name('checkPartnerEmail');
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'index'])->name('login');
