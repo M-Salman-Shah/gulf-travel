@@ -33,7 +33,7 @@
                 ['route' => 'travelers.index','is' => 'travelers*','img' => '/theme/13.svg','label' => 'Travelers',],
                 ['route' => 'service-types.index','is' => 'service-types*','img' => '/theme/13.svg','label' => 'Service Types',],
                 ['route' => 'profile.edit','is' => 'profile*','img' => '/theme/7.svg','label' => 'Profile',],
-                ['route' => 'traveler.profile','is' => 'travelers.profile','img' => '/theme/15.svg','label' => 'My Travelers',],
+                ['route' => 'traveler.profile','is' => 'traveler-profile','img' => '/theme/15.svg','label' => 'My Travelers',],
             ];
         @endphp
 

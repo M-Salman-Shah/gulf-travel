@@ -1,35 +1,35 @@
-@extends('layouts.app')
-
+@extends('layouts.web-master')
+@section('title','Service Types')
 @section('content')
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title">Service Types</h3>
-                    <div class="card-tools">
-                        <a href="{{ route('service-types.create') }}" class="btn btn-primary btn-sm">
-                            <i class="fas fa-plus"></i> Add New Service Type
-                        </a>
-                    </div>
-                </div>
-                <div class="card-body">
-                    @if(session('success'))
-                        <div class="alert alert-success">
-                            {{ session('success') }}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Service Types</h3>
+                        <div class="card-tools">
+                            <a href="{{ route('service-types.create') }}" class="btn btn-primary btn-sm">
+                                <i class="fas fa-plus"></i> Add New Service Type
+                            </a>
                         </div>
-                    @endif
+                    </div>
+                    <div class="card-body">
+                        @if(session('success'))
+                            <div class="alert alert-success">
+                                {{ session('success') }}
+                            </div>
+                        @endif
 
-                    <table class="table table-bordered table-striped">
-                        <thead>
+                        <table class="table table-bordered table-striped">
+                            <thead>
                             <tr>
                                 <th>ID</th>
                                 <th>Name</th>
                                 <th>Traveler</th>
                                 <th>Actions</th>
                             </tr>
-                        </thead>
-                        <tbody>
+                            </thead>
+                            <tbody>
                             @foreach($serviceTypes as $serviceType)
                                 <tr>
                                     <td>{{ $serviceType->id }}</td>
@@ -49,11 +49,11 @@
                                     </td>
                                 </tr>
                             @endforeach
-                        </tbody>
-                    </table>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 @endsection
