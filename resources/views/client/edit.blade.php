@@ -59,8 +59,8 @@
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <label for="id_card">Id Card</label>
-                    <input type="text" id="id_card" name="id_card" class="form-control" value="{{$client->id_card??''}}" required>
+                    <label for="id_card">ID Card</label>
+                    <input type="text" id="id_card" name="id_card" class="form-control" value="{{$client->id_card??''}}">
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">

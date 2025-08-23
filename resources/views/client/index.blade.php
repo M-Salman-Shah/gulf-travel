@@ -78,6 +78,9 @@
                                 <b>F Name: </b>
                                 {{$client->father_name}} <br>
 
+                                <b>ID Card: </b>
+                                {{$client->id_card}} <br>
+
                                 <b>Gender: </b>
                                 {{$client->gender}} <br>
 
