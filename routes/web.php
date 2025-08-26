@@ -82,6 +82,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+Route::post('/payment/{id?}/update', [PaymentController::class, 'update'])
+     ->name('payment.update')
+     ->middleware('auth');
 Route::group(['middleware' => ['auth', 'permission']], function () {
     Route::get('/invoice', [InvoiceController::class, 'index'])->name('invoices');
     Route::get('/invoice/search', [InvoiceController::class, 'search'])->name('searchInvoices');
@@ -92,7 +95,6 @@ Route::group(['middleware' => ['auth', 'permission']], function () {
     Route::delete('/invoice/{id}/delete', [InvoiceController::class, 'delete'])->name('invoice.delete');
     Route::get('/payment/{id}/create', [PaymentController::class, 'edit'])->name('payment.create');
     Route::get('/payment/{id}/edit', [PaymentController::class, 'edit'])->name('payment.edit');
-    Route::post('/payment/{id}/update', [PaymentController::class, 'update'])->name('payment.update');
     Route::delete('/payment/{id}/delete', [PaymentController::class, 'destroy'])->name('payment.destroy');
     Route::resource('service-types', ServiceTypeController::class);
     Route::get('/user', [UserController::class, 'index'])->name('users');
