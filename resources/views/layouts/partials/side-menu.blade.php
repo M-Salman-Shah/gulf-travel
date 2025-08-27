@@ -1,7 +1,7 @@
 <div class="side-menu">
     <ul class="p-0 m-0">
         <li>
-            <a href="{{ route('home') }}"
+            <a href="{{ route('dashboard') }}"
                class="menu-link text-decoration-none text-black
             {{ Request::is('/') ? 'bg-success text-white' : '' }}">
                 <div class="test">
@@ -59,15 +59,17 @@
             @endif
         @endforeach
         <li>
-            <a href="{{ route('logout') }}"
-               class="menu-link text-decoration-none text-black">
-                <div class="s-logo px-3">
-                    <img src="/theme/12.svg" alt="">
-                    <div class="s-title">
-                        <div>Logout</div>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="menu-link text-decoration-none text-black border-0 bg-transparent">
+                    <div class="s-logo px-3">
+                        <img src="/theme/12.svg" alt="">
+                        <div class="s-title">
+                            <div>Logout</div>
+                        </div>
                     </div>
-                </div>
-            </a>
+                </button>
+            </form>
         </li>
     </ul>
 </div>
