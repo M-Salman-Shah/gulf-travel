@@ -8,6 +8,7 @@ use App\Models\Payment;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Models\Permission;
@@ -29,16 +30,74 @@ class HomeController extends Controller
     use HasRoles;
 
     /**
-     * Function index
+     * Function home
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function home(): View
+    {
+        return view('home.home');
+    }
+
+    /**
+     * Function pricing
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function pricing(): View
+    {
+        return view('home.pricing');
+    }
+
+    /**
+     * Function about
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function about(): View
+    {
+        return view('home.about');
+    }
+
+    /**
+     * Function contact
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function contact(): View
+    {
+        return view('home.contact');
+    }
+
+    /**
+     * Function contactSubmit
+     *
+     * @param \Illuminate\Http\Request $request
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function contactSubmit(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+                                            'name'    => ['required', 'string', 'max:255'],
+                                            'email'   => ['required', 'email', 'max:255'],
+                                            'message' => ['required', 'string', 'max:5000'],
+                                        ]);
+        // TODO: Replace with your real recipient or store in DB/Slack/etc.
+        // Mail::to(config('mail.from.address'))->send(new \App\Mail\PublicContact($validated));
+        return back()->with('success', 'Thanks! We received your message and will get back to you shortly.');
+    }
+
+    /**
+     * Function dashboard
      *
      * @param \Illuminate\Http\Request $request
      *
      * @return \Illuminate\Contracts\View\View
      */
-    public function index(Request $request): View
+    public function dashboard(Request $request): View
     {
         $welcomeMessage = $request->session()->get('welcome_message_shown', false);
-        // If not shown, set it to true
         if (! $welcomeMessage) {
             $request->session()->put('welcome_message_shown', true);
             $showWelcomeMessage = true;
@@ -77,7 +136,7 @@ class HomeController extends Controller
             ['title' => 'Degrees', 'count' => Client::whereNull('degree')->count(), 'bgColor' => '#ffb6b9'],
         ];
 
-        return view('home.index', compact('showWelcomeMessage', 'cards'));
+        return view('home.dashboard', compact('showWelcomeMessage', 'cards'));
     }
 
     /**
