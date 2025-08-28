@@ -22,7 +22,7 @@
                         <th>Action</th>
                     </tr>
                     </thead>
-                    <tbody id="listing">
+                    <tbody id="listing" url="{{ route('companyListing') }}">>
 
                     </tbody>
                 </table>
@@ -57,82 +57,4 @@
     </div>
 
 @endsection
-@section('scripts')
-    <script>
-
-        const getListing = () => {
-            $.ajax({
-                type    : "GET",
-                url     : "{{ route('companyListing') }}",
-                data    : {},
-                success : function (resp) {
-                    $("#listing").html(resp);
-                }
-            });
-        };
-
-        const editCompany      = (id) => {
-            $.ajax({
-                type    : "GET",
-                url     : "{{ url('/')}}/company/" + id + "/edit",
-                success : function (resp) {
-                    $("#updateCompanyModal .modal-content").html(resp);
-                    $("#updateCompanyModal").modal("show");
-                    $(".select2").select2();
-                }
-            });
-        };
-        const companyDocuments = (id) => {
-            $.ajax({
-                type    : "GET",
-                url     : "{{ url('/')}}/company/" + id + "/documents",
-                success : function (resp) {
-                    $("#updateCompanyModal .modal-content").html(resp);
-                    $("#updateCompanyModal").modal("show");
-                }
-            });
-        };
-
-        const updateCompany = (id) => {
-            let form     = $("#updateCompanyForm");
-            let formData = new FormData(form[0]);
-            $.ajax({
-                type        : "post",
-                url         : "{{ url('/')}}/company/" + id + "/update",
-                data        : formData,
-                processData : false,
-                contentType : false,
-                success     : function (resp) {
-                    resp = JSON.parse(resp);
-                    displayMessages(resp.message);
-                    $("#updateCompanyModal").modal("hide");
-                    getListing();
-                }
-            });
-        };
-
-        const deleteCompany        = (id) => {
-            $("#confirmDeleteModal #confirmDeleteBtn").val(id);
-            $("#confirmDeleteModal").modal("show");
-        };
-        const confirmDeletePartner = (id) => {
-            $.ajax({
-                type     : "DELETE",
-                url      : "{{ url('/') }}/company/" + id + "/delete",
-                data     : {
-                    _token : "{{ csrf_token() }}"
-                },
-                dataType : "json",
-                success  : function (resp) {
-                    $("#confirmDeleteModal").modal("hide");
-                    displayMessages(resp.message);
-                    getListing();
-                }
-            });
-        };
-
-        $(document).ready(function () {
-            getListing();
-        });
-    </script>
-@endsection
+@vite(['resources/js/dashboard/company.js'])
