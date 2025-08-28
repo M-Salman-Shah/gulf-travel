@@ -8,7 +8,7 @@
                     <h1 class="fw-bold">Built for Gulf travel agencies</h1>
                     <p class="text-muted">Gulf Travelers is crafted to solve real back-office problems—document chaos, scattered payments, and slow reporting. We unify your operations so your team focuses on service, not spreadsheets.</p>
                     <ul class="text-muted">
-                        <li>Multi-role access (admin, super_admin)</li>
+                        <li>Multi-role access (admin, Managers, Accountants, Agents)</li>
                         <li>Traveler profiles, documents, stamping & signatures</li>
                         <li>Invoices, received amounts, and history</li>
                         <li>Fast onboarding and clean UI</li>

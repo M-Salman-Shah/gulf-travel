@@ -66,8 +66,8 @@
             <div class="col-md-3">
                 <h6 class="fw-bold">Contact</h6>
                 <ul class="list-unstyled text-muted">
-                    <li>support@gulftravelers.com</li>
-                    <li>+971 55 000 0000</li>
+                    <li>faisalshah4004@gmail.com</li>
+                    <li>+92 300 0313404</li>
                 </ul>
             </div>
             <div class="col-md-3">
