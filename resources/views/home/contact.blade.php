@@ -36,7 +36,7 @@
                     <div class="border rounded-3 p-4 bg-light h-100">
                         <h5 class="fw-semibold">Contact Details</h5>
                         <p class="text-muted mb-1">faisalshah4004@gmail.com</p>
-                        <p class="text-muted">+92 300 0313404</p>
+                        <p class="text-muted">+971 54 3738307</p>
                         <hr>
                         <h6 class="fw-semibold">Office</h6>
                         <p class="text-muted">Dubai, UAE</p>

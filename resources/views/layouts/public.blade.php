@@ -67,7 +67,7 @@
                 <h6 class="fw-bold">Contact</h6>
                 <ul class="list-unstyled text-muted">
                     <li>faisalshah4004@gmail.com</li>
-                    <li>+92 300 0313404</li>
+                    <li>+971 54 3738307</li>
                 </ul>
             </div>
             <div class="col-md-3">
