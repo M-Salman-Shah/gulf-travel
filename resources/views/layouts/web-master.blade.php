@@ -28,16 +28,7 @@
                 <div class="main-logo">
                     <img src="{{url(LOGO_PATH)}}" alt="logo-gulf-traveler">
                 </div>
-                <div class="main-logo">
-                    <div>
-                        Current User: {{ auth()->user()?->name ?? 'Guest' }}
-                    </div>
-                    <div>
-                        Traveler: {{ auth()->user()?->traveler?->name ?? '' }}
-                    </div>
-                </div>
                 @include('layouts.partials.side-menu')
-
             </div>
         </div>
         <div class="main-content-section" id="main_column">

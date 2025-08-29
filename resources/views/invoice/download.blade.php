@@ -109,8 +109,7 @@
 
 <div class="container">
     <div style="width: 300px; margin: auto;">
-        <img src="data:image/jpg;base64,<?=base64_encode(file_get_contents($logo))?>"
-             style="width: 300px;" alt="logo">
+        <img src="data:image/jpg;base64,<?=base64_encode(file_get_contents($logo))?>" style="width: 300px;" alt="logo">
     </div>
     <div class="mt-4">
         <div class="col-50">
@@ -191,7 +190,7 @@
         <div class="col-33">
             <div style="width: 125px; margin: auto;">
                 <img class="w-100"
-                     src="data:image/jpg;base64,<?=base64_encode(file_get_contents($stamp))?>"
+                     src="data:image/jpg;base64,<?=base64_encode(file_get_contents($logo))?>"
                      alt="mcd-image">
             </div>
         </div>
