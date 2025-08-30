@@ -199,10 +199,12 @@ class InvoiceController extends Controller
         if ($traveler && $traveler->signature) {
             $signature = 'data:image/jpg;base64,' . base64_encode(file_get_contents(public_path(STORAGE . $traveler->signature)));
         }
+        $downloadBtn = true;
         if (Route::currentRouteName() == 'previewInvoice') {
-            return view('invoice.download', compact('invoice', 'traveler', 'prefix', 'logo', 'stamp', 'signature'));
+            return view('invoice.download', compact('invoice', 'traveler', 'prefix', 'logo', 'stamp', 'signature', 'downloadBtn'));
         }
-        $pdf = Pdf::loadView('invoice.download', compact('invoice', 'traveler', 'prefix', 'logo', 'stamp', 'signature'));
+        $downloadBtn = false;
+        $pdf         = Pdf::loadView('invoice.download', compact('invoice', 'traveler', 'prefix', 'logo', 'stamp', 'signature', 'downloadBtn'));
 
         return $pdf->download("invoice-$invoice_id.pdf");
     }
