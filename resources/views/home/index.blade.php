@@ -7,7 +7,6 @@
                 <h5 class="mb-0">Welcome Home</h5>
             </div>
             <div class="card-body">
-                <p class="mb-3">You are logged in as: <span class="text-info">{{ auth()->user()->name }}</span></p>
                 @if ($showWelcomeMessage)
                     <div class="alert alert-primary d-flex align-items-center" role="alert">
                         <i class="bi bi-check-circle-fill me-2"></i>

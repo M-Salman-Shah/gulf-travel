@@ -57,7 +57,7 @@ Route::middleware('auth')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     Route::put('password', [PasswordController::class, 'update'])->name('password.update');
     Route::get('/dashboard', [HomeController::class, 'dashboard'])->name('dashboard');
-    Route::get('/invoice/{invoice_id}/preview', [InvoiceController::class, 'preview'])->name('previewInvoice');
+    Route::get('/invoice/{invoice_id}/preview', [InvoiceController::class, 'download'])->name('previewInvoice');
     Route::get('/invoice/{invoice_id}/download', [InvoiceController::class, 'download'])->name('downloadInvoice');
     Route::get('/payment', [PaymentController::class, 'index'])->name('payments');
     Route::get('/payment/listing', [PaymentController::class, 'listing'])->name('paymentListing');

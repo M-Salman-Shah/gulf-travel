@@ -9,10 +9,14 @@ use App\Models\PaymentMode;
 use App\Models\TravelAgency;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
+use Illuminate\Contracts\Routing\ResponseFactory;
+use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
+use Illuminate\Foundation\Application;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Route;
 
 /**
  * Class InvoiceController
@@ -149,12 +153,12 @@ class InvoiceController extends Controller
         $userId  = auth()->user()->id;
         $client  = Client::find($clint_id);
         $invoice = Invoice::create([
-                                       "client_id"        => $clint_id,
-                                       "travel_agency_id" => $client->travel_agency_id,
-                                       "total_amount"     => $request->get("total_amount"),
-                                       "invoice_date"     => $request->get("invoice_date"),
-                                       "created_by"       => $userId,
-                                       "traveler_id"      => auth()->user()->traveler_id
+                                       'client_id'        => $clint_id,
+                                       'travel_agency_id' => $client->travel_agency_id,
+                                       'total_amount'     => $request->get('total_amount'),
+                                       'invoice_date'     => $request->get('invoice_date'),
+                                       'created_by'       => $userId,
+                                       'traveler_id'      => auth()->user()->traveler_id
                                    ]);
         Payment::create([
                             "invoice_id"      => $invoice->id,
@@ -169,48 +173,36 @@ class InvoiceController extends Controller
     }
 
     /**
-     * Function preview
-     *
-     * @param $invoice_id
-     *
-     * @return \Illuminate\Contracts\View\View
-     */
-    public function preview($invoice_id): View
-    {
-        $invoice  = Invoice::with(['client', 'travelAgency', 'payments.paymentMode'])->find($invoice_id);
-        $prefix   = Invoice::PREFIX;
-        $traveler = auth()->user()->traveler;
-        $logo     = $stamp = public_path(LOGO_PATH);
-        if ($traveler && $traveler->logo) {
-            $logo = public_path(STORAGE . $traveler->logo);
-        }
-        if ($traveler && $traveler->stamp) {
-            $stamp = public_path(STORAGE . $traveler->stamp);
-        }
-
-        return view('invoice.download', compact('invoice', 'prefix', 'logo', 'stamp'));
-    }
-
-    /**
      * Function download
      *
+     * this function will generate pdf and download the invoice and also show in the browser based on the route
+     *
      * @param $invoice_id
      *
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Foundation\Application|\Illuminate\Contracts\View\View|\Illuminate\Contracts\View\Factory|\Illuminate\Http\Response|\Illuminate\Contracts\Routing\ResponseFactory
      */
-    public function download($invoice_id): Response
+    public function download($invoice_id): Application | View | Factory | Response | ResponseFactory
     {
-        $prefix   = Invoice::PREFIX;
-        $invoice  = Invoice::with(['client', 'travelAgency', 'payments.paymentMode'])->find($invoice_id);
+        $prefix  = Invoice::PREFIX;
+        $invoice = Invoice::with(['client', 'travelAgency', 'payments.paymentMode', 'user'])->find($invoice_id);
+        if (! $invoice) {
+            return response('Invoice not found', 404);
+        }
         $traveler = auth()->user()->traveler;
-        $logo     = $stamp = public_path(LOGO_PATH);
+        $logo     = $stamp = $signature = '';
         if ($traveler && $traveler->logo) {
-            $logo = public_path(STORAGE . $traveler->logo);
+            $logo = 'data:image/jpg;base64,' . base64_encode(file_get_contents(public_path(STORAGE . $traveler->logo)));
         }
         if ($traveler && $traveler->stamp) {
-            $stamp = public_path(STORAGE . $traveler->stamp);
+            $stamp = 'data:image/jpg;base64,' . base64_encode(file_get_contents(public_path(STORAGE . $traveler->stamp)));
         }
-        $pdf = Pdf::loadView('invoice.download', ['invoice' => $invoice, 'prefix' => $prefix, 'logo' => $logo, 'stamp' => $stamp]);
+        if ($traveler && $traveler->signature) {
+            $signature = 'data:image/jpg;base64,' . base64_encode(file_get_contents(public_path(STORAGE . $traveler->signature)));
+        }
+        if (Route::currentRouteName() == 'previewInvoice') {
+            return view('invoice.download', compact('invoice', 'traveler', 'prefix', 'logo', 'stamp', 'signature'));
+        }
+        $pdf = Pdf::loadView('invoice.download', compact('invoice', 'traveler', 'prefix', 'logo', 'stamp', 'signature'));
 
         return $pdf->download("invoice-$invoice_id.pdf");
     }

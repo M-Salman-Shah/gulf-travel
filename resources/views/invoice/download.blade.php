@@ -6,132 +6,158 @@
     <title>Gulf-Travel-Invoice-{{$invoice->id}}</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            font-size: small;
-            margin: 0;
-            padding: 0;
-            background-color: #fff
+            font-family      : Arial, sans-serif;
+            font-size        : small;
+            margin           : 0;
+            padding          : 0;
+            background-color : #fff
         }
 
         .container {
-            width: 100%;
-            max-width: 1000px;
-            margin: auto;
-            padding: 0 ;
+            width     : 100%;
+            max-width : 1000px;
+            margin    : auto;
+            padding   : 0;
         }
 
         .header-img, .footer-img {
-            width: 100%;
-            display: block;
-            margin: 20px auto;
+            width   : 100%;
+            display : block;
+            margin  : 20px auto;
         }
 
         .text-center {
-            text-align: center;
+            text-align : center;
         }
 
         .text-right {
-            text-align: right;
+            text-align : right;
         }
 
         .text-left {
-            text-align: left;
+            text-align : left;
+        }
+
+        .mt-3 {
+            margin-top : 1rem;
         }
 
         .mt-4 {
-            margin-top: 1.5rem;
+            margin-top : 1.5rem;
         }
 
         .mt-5 {
-            margin-top: 3rem;
+            margin-top : 3rem;
         }
 
         .mb-0 {
-            margin-bottom: 0;
+            margin-bottom : 0;
         }
 
         .w-100 {
-            width: 100%;
+            width : 100%;
         }
 
         .d-flex {
-            display: flex;
+            display : flex;
         }
 
         .border-light-subtle {
-            border-color: #e0d9ce;
+            border-color : #e0d9ce;
         }
 
         .rounded {
-            border-radius: 5px;
+            border-radius : 5px;
         }
 
         .border-dark {
-            border-color: #000;
+            border-color : #000;
         }
 
         .table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 3rem;
+            width           : 100%;
+            border-collapse : collapse;
+            margin-top      : 1rem;
         }
 
-        .table-bordered th, .table-bordered td {
-            border: 1px solid #000;
-            padding: 8px;
+        .table th, .table td {
+            border  : 1px solid #000;
+            padding : 8px;
         }
 
         .table-dark th {
-            background-color: #343a40;
-            color: #fff;
+            background-color : #343a40;
+            color            : #fff;
         }
 
         .opacity-0 {
-            opacity: 0;
+            opacity : 0;
         }
 
         .col-50 {
-            float: left;
-            width: 50%;
+            float : left;
+            width : 50%;
         }
 
         .col-33 {
-            float: left;
-            width: 33.333333%;
+            float : left;
+            width : 33.333333%;
         }
 
         .clearfix {
-            clear: both;
+            clear : both;
+        }
+
+        .signature-container {
+            margin-bottom : 15px;
+            width         : 150px;
+            position      : relative;
+            z-index       : 2;
+        }
+
+        .stamp-container {
+            margin-bottom : 15px;
+            width         : 125px;
+            position      : absolute;
+            top           : 20px;
+            left          : 10px;
+            z-index       : 1;
+        }
+
+        .signature-area {
+            position : relative;
+            height   : 60px;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <div style="width: 300px; margin: auto;">
-        <img src="data:image/jpg;base64,<?=base64_encode(file_get_contents($logo))?>" style="width: 300px;" alt="logo">
+    <div style="width: 200px; margin: auto;">
+        @if(!empty($logo))
+            <img src="{{$logo}}" style="width: 200px; max-height: 100px;" alt="">
+        @endif
     </div>
-    <div class="mt-4">
+    <div>
         <div class="col-50">
             <p><b>Invoice No: </b>{{$prefix . $invoice->id}}</p>
             <p><b>Invoice Date: </b>{{date('d-m-Y',strtotime($invoice->invoice_date))}}</p>
         </div>
         <div class="col-50">
-            <p class="text-right"><b>Total Due: {{$invoice->total_amount}} AED</b></p>
+            <p class="text-right"><b>Total Due: @currency($invoice->total_amount)</b></p>
         </div>
     </div>
     <div class="clearfix">
-        <h1 style="margin-top: 15px;" class="text-center"><b>INVOICE</b></h1>
+        <h1 class="text-center"><b>INVOICE</b></h1>
     </div>
     <div style="border: 4px solid #e0d9ce;" class="rounded border-light-subtle"></div>
     <div class="mt-3 .clearfix">
         <div class="col-50">
             <p class="mb-0"><b>Bill to:</b> {{$invoice->travelAgency?->name}}</p>
         </div>
-        <div class="col-50 text-right">
-            <p class="mb-0">301-5, AL BABTEIN BUILDING</p>
-            <p>26TH st, AL KHABISI DUBAI.UAE</p>
-            <p>TELL: 042-544-511</p>
+        <div class="col-50">
+            <div class="mb-0" style="max-width: 250px; line-height: 1.7">{{$traveler->address}}</div>
+            <p>TELL: {{$traveler->contact_no}}</p>
         </div>
     </div>
     <div class="clearfix">
@@ -167,7 +193,7 @@
                 <td class="border-1 pt-3 "> {{ $totalAmount }} </td>
             </tr>
             <tr>
-                <td class="border-1 pt-3 text-left" colspan="3"> Tax :</td>
+                <td class="border-1 pt-3 text-left" colspan="3"> VAT :</td>
                 <td class="border-1 pt-3 "> 0</td>
             </tr>
             <tr>
@@ -178,20 +204,29 @@
         </table>
     </div>
     <br>
-    <br>
-    <br>
-    <br>
-    <footer class="mt-5">
+    <footer>
         <div class="col-33">
+            <div class="signature-area">
+                <div class="stamp-container">
+                    @if(!empty($stamp))
+                        <img class="w-100" src="{{$stamp}}" alt="stamp-image">
+                    @endif
+                </div>
+                <div class="signature-container">
+                    @if(!empty($signature))
+                        <img class="w-100" src="{{$signature}}" alt="signature-image">
+                    @endif
+                </div>
+            </div>
             <hr>
-            <p class="text-center">Accountant</p>
+            <p class="text-center">{{$invoice->user?->name}}</p>
         </div>
         <div class="col-33 opacity-0">blank</div>
         <div class="col-33">
             <div style="width: 125px; margin: auto;">
-                <img class="w-100"
-                     src="data:image/jpg;base64,<?=base64_encode(file_get_contents($logo))?>"
-                     alt="mcd-image">
+                @if(!empty($logo))
+                    <img class="w-100" src="{{$logo}}" alt="mcd-image">
+                @endif
             </div>
         </div>
     </footer>
