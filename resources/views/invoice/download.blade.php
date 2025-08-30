@@ -117,7 +117,7 @@
 
         .stamp-container {
             margin-bottom : 15px;
-            width         : 125px;
+            width         : 150px;
             position      : absolute;
             top           : 20px;
             left          : 10px;
@@ -126,7 +126,7 @@
 
         .signature-area {
             position : relative;
-            height   : 60px;
+            height   : 65px;
         }
     </style>
 </head>
@@ -155,14 +155,20 @@
         <div class="col-50">
             <p class="mb-0"><b>Bill to:</b> {{$invoice->travelAgency?->name}}</p>
         </div>
-        <div class="col-50">
-            <div class="mb-0" style="max-width: 250px; line-height: 1.7">{{$traveler->address}}</div>
-            <p>TELL: {{$traveler->contact_no}}</p>
+        <div class="col-50 text-center">
+            <table>
+                <tr>
+                    <th>Client Name:</th>
+                    <td>{{$invoice->client?->name}}</td>
+                </tr>
+                <tr>
+                    <th>CLIENT Passport #:</th>
+                    <td>{{$invoice->client?->passport}}</td>
+                </tr>
+            </table>
         </div>
     </div>
     <div class="clearfix">
-        <p class="mb-0 pb-2 px-4"><b>Client Name:</b> {{$invoice->client?->name}}</p>
-        <p class="mb-0 pb-2 px-4"><b>CLIENT Passport #:</b> {{$invoice->client?->passport}}</p>
     </div>
     <div>
         <table class="table table-bordered text-center border-dark">
@@ -223,13 +229,18 @@
         </div>
         <div class="col-33 opacity-0">blank</div>
         <div class="col-33">
-            <div style="width: 125px; margin: auto;">
-                @if(!empty($logo))
-                    <img class="w-100" src="{{$logo}}" alt="mcd-image">
-                @endif
-            </div>
+            <div class="mb-0" style="max-width: 250px; line-height: 1.7">{{$traveler->address}}</div>
         </div>
     </footer>
+    <footer class="text-center mt-4 p-3 clearfix"
+            style="background-color: #f8f9fa; color: #333; font-size: 14px; border-top: 1px solid #ddd;">
+        <p>
+            <b>Email:</b> {{ $traveler->email }} &nbsp;&nbsp;&nbsp;
+            <b>Tel:</b> {{ $traveler->contact_no }} &nbsp;&nbsp;&nbsp;
+            <b>Website:</b> {{ $traveler->website }}
+        </p>
+    </footer>
+
 </div>
 </body>
 </html>
