@@ -1,35 +1,76 @@
 <?php
+declare(strict_types = 1);
 namespace App\Http\Controllers;
 
 use App\Models\Payment;
 use App\Models\PaymentMode;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
+/**
+ * Class PaymentController
+ *
+ * @package   App\Http\Controllers
+ *
+ * @author    Faisal Shah <faisalshah4004@gmail.com>
+ *
+ * @copyright 2025 CodeFlexTech.com
+ * @version   1.0
+ */
 class PaymentController extends Controller
 {
-    public function index(Request $request)
+    /**
+     * Function index
+     *
+     * @param \Illuminate\Http\Request $request
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function index(Request $request): View
     {
         return view('Payment.index', ['invoiceId' => $request->invoice_id]);
     }
 
-    public function listing(Request $request)
+    /**
+     * Function listing
+     *
+     * @param \Illuminate\Http\Request $request
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function listing(Request $request): View
     {
-        $invoiceId = $request->get("invoiceId");
-        $payments  = Payment::with("paymentMode")->where("invoice_id", $invoiceId)->get();
+        $invoiceId = $request->get('invoiceId');
+        $payments  = Payment::with('paymentMode')->where('invoice_id', $invoiceId)->get();
 
         //        $paymentModes = PaymentMode::all();
         return view('Payment.listing', ['payments' => $payments]);
     }
 
-    public function edit($id)
+    /**
+     * Function edit
+     *
+     * @param $id
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function edit($id): View
     {
         $payment      = Payment::where('id', $id)->first();
         $paymentModes = PaymentMode::all();
 
-        return view('Payment.edit', ["id" => $id, 'payment' => $payment, 'paymentModes' => $paymentModes]);
+        return view('Payment.edit', ['id' => $id, 'payment' => $payment, 'paymentModes' => $paymentModes]);
     }
 
-    public function update(Request $request, $id)
+    /**
+     * Function update
+     *
+     * @param \Illuminate\Http\Request $request
+     * @param                          $id
+     *
+     * @return false|string
+     */
+    public function update(Request $request, $id): bool | string
     {
         $payment = Payment::find($id);
         if ($payment) {
@@ -54,6 +95,13 @@ class PaymentController extends Controller
         return json_encode(['status' => true, 'message' => $message]);
     }
 
+    /**
+     * Function destroy
+     *
+     * @param $id
+     *
+     * @return string
+     */
     public function destroy($id): string
     {
         Payment::destroy($id);

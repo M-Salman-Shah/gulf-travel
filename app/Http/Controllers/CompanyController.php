@@ -22,14 +22,24 @@ use Illuminate\Routing\Redirector;
  */
 class CompanyController extends Controller
 {
+    /**
+     * Function index
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
     public function index(): View
     {
         return view('company.index');
     }
 
+    /**
+     * Function companyListing
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
     public function companyListing(): View
     {
-        $company = Company::with("partners")->get();
+        $company = Company::with('partners')->get();
 
         return view('company.listing', ['companies' => $company]);
     }
@@ -48,7 +58,7 @@ class CompanyController extends Controller
         }
         $partners = Partner::all();
 
-        return view('company.edit', ["id" => $id, 'company' => $company, "partners" => $partners, "partnerIds" => $partnerIds]);
+        return view('company.edit', ['id' => $id, 'company' => $company, 'partners' => $partners, 'partnerIds' => $partnerIds]);
     }
 
     /**
@@ -147,6 +157,13 @@ class CompanyController extends Controller
         return redirect('/company')->with(['message' => $message]);
     }
 
+    /**
+     * Function destroy
+     *
+     * @param $id
+     *
+     * @return string
+     */
     public function destroy($id): string
     {
         Company::destroy($id);

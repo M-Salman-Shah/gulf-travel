@@ -16,6 +16,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\Route;
 
 /**
@@ -121,7 +122,7 @@ class InvoiceController extends Controller
      * @param \Illuminate\Http\Request $request
      * @param                          $invoice_id
      *
-     * @return \Illuminate\Routing\Redirector|\Illuminate\Http\RedirectResponse|\Illuminate\Contracts\Foundation\Application
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function update(Request $request, $invoice_id): RedirectResponse
     {
@@ -142,7 +143,15 @@ class InvoiceController extends Controller
         return redirect(route('invoices'));
     }
 
-    public function store($clint_id, Request $request)
+    /**
+     * Function store
+     *
+     * @param                          $clint_id
+     * @param \Illuminate\Http\Request $request
+     *
+     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Foundation\Application|\Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
+     */
+    public function store($clint_id, Request $request): Application | Redirector | RedirectResponse | \Illuminate\Contracts\Foundation\Application
     {
         $request->validate([
                                'invoice_date'   => 'required',
@@ -161,15 +170,15 @@ class InvoiceController extends Controller
                                        'traveler_id'      => auth()->user()->traveler_id
                                    ]);
         Payment::create([
-                            "invoice_id"      => $invoice->id,
-                            "amount"          => $request->get("paid_amount"),
-                            "payment_mode_id" => $request->get("payment_method"),
-                            "transaction_id"  => $request->get("transaction_id"),
-                            "created_by"      => $userId,
-                            "traveler_id"     => auth()->user()->traveler_id
+                            'invoice_id'      => $invoice->id,
+                            'amount'          => $request->get('paid_amount'),
+                            'payment_mode_id' => $request->get('payment_method'),
+                            'transaction_id'  => $request->get('transaction_id'),
+                            'created_by'      => $userId,
+                            'traveler_id'     => auth()->user()->traveler_id
                         ]);
 
-        return redirect(url("/invoice"));
+        return redirect(url('/invoice'));
     }
 
     /**

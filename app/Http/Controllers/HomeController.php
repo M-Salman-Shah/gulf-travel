@@ -78,11 +78,11 @@ class HomeController extends Controller
      */
     public function contactSubmit(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
-                                            'name'    => ['required', 'string', 'max:255'],
-                                            'email'   => ['required', 'email', 'max:255'],
-                                            'message' => ['required', 'string', 'max:5000'],
-                                        ]);
+        //        $validated = $request->validate([
+        //                                            'name'    => ['required', 'string', 'max:255'],
+        //                                            'email'   => ['required', 'email', 'max:255'],
+        //                                            'message' => ['required', 'string', 'max:5000'],
+        //                                        ]);
         // TODO: Replace with your real recipient or store in DB/Slack/etc.
         // Mail::to(config('mail.from.address'))->send(new \App\Mail\PublicContact($validated));
         return back()->with('success', 'Thanks! We received your message and will get back to you shortly.');

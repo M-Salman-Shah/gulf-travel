@@ -1,15 +1,61 @@
 <?php
+declare(strict_types = 1);
 namespace App\Models;
 
 use App\Traits\BelongsToTraveler;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Invoice extends Model
+/**
+ * @property int                                                                                      $id
+ * @property int|null                                                                                 $traveler_id
+ * @property int                                                                                      $client_id
+ * @property int                                                                                      $travel_agency_id
+ * @property float                                                                                    $total_amount
+ * @property string                                                                                   $invoice_date
+ * @property int                                                                                      $created_by
+ * @property \Illuminate\Support\Carbon|null                                                          $created_at
+ * @property \Illuminate\Support\Carbon|null                                                          $updated_at
+ * @property-read \App\Models\Client                                                                  $client
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Payment>                  $payments
+ * @property-read int|null                                                                            $payments_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Permission> $permissions
+ * @property-read int|null                                                                            $permissions_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Role>       $roles
+ * @property-read int|null                                                                            $roles_count
+ * @property-read \App\Models\TravelAgency                                                            $travelAgency
+ * @property-read \App\Models\Traveler|null                                                           $traveler
+ * @property-read \App\Models\User                                                                    $user
+ * @method static Builder|Invoice newModelQuery()
+ * @method static Builder|Invoice newQuery()
+ * @method static Builder|Invoice permission($permissions, $without = false)
+ * @method static Builder|Invoice query()
+ * @method static Builder|Invoice role($roles, $guard = null, $without = false)
+ * @method static Builder|Invoice whereClientId($value)
+ * @method static Builder|Invoice whereCreatedAt($value)
+ * @method static Builder|Invoice whereCreatedBy($value)
+ * @method static Builder|Invoice whereId($value)
+ * @method static Builder|Invoice whereInvoiceDate($value)
+ * @method static Builder|Invoice whereTotalAmount($value)
+ * @method static Builder|Invoice whereTravelAgencyId($value)
+ * @method static Builder|Invoice whereTravelerId($value)
+ * @method static Builder|Invoice whereUpdatedAt($value)
+ * @method static Builder|Invoice withoutPermission($permissions)
+ * @method static Builder|Invoice withoutRole($roles, $guard = null)
+ */
+class Invoice extends BaseModel
 {
-    use HasFactory, BelongsToTraveler;
+    use BelongsToTraveler;
+    use HasFactory;
 
     public const PREFIX = 'INV00';
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
     protected $fillable = [
         'client_id',
         'travel_agency_id',
@@ -19,27 +65,52 @@ class Invoice extends Model
         'traveler_id'
     ];
 
-    public function client()
+    /**
+     * Function client
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function client(): BelongsTo
     {
         return $this->belongsTo(Client::class);
     }
 
-    public function travelAgency()
+    /**
+     * Function travelAgency
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function travelAgency(): BelongsTo
     {
         return $this->belongsTo(TravelAgency::class);
     }
 
-    public function user()
+    /**
+     * Function user
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function payments()
+    /**
+     * Function payments
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
     }
 
-    public function traveler()
+    /**
+     * Function traveler
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function traveler(): BelongsTo
     {
         return $this->belongsTo(Traveler::class);
     }

@@ -7,7 +7,10 @@ use App\Models\Company;
 use App\Models\TravelAgency;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
+use Illuminate\Foundation\Application;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -58,7 +61,7 @@ class ClientController extends Controller
             $endDate   = Carbon::parse(trim($dates[1]))->endOfDay(); // Set to end of day
             $query->where('created_at', '>=', $startDate)->where('created_at', '<=', $endDate);
         }
-        $clients = $query->with("company")->paginate(30);
+        $clients = $query->with('company')->paginate(30);
 
         return view('client.index', ['clients' => $clients]);
     }
@@ -70,13 +73,13 @@ class ClientController extends Controller
      */
     public function edit($id): View
     {
-        $client                 = Client::where('id', $id)->first();
-        $companies              = Company::all();
-        $salesPerson            = DB::table('users')->join('model_has_roles', 'id', '=', 'model_id')->where('role_id', '!=', 1)->get();
-        $travel_agencies        = TravelAgency::all();
-        $previous_travel_agency = TravelAgency::find($client?->travel_agency_id);
+        $client               = Client::where('id', $id)->first();
+        $companies            = Company::all();
+        $salesPerson          = DB::table('users')->join('model_has_roles', 'id', '=', 'model_id')->where('role_id', '!=', 1)->get();
+        $travelAgencies       = TravelAgency::all();
+        $previousTravelAgency = TravelAgency::find($client?->travel_agency_id);
 
-        return view('client.edit', ["id" => $id, 'client' => $client, "companies" => $companies, 'salesPerson' => $salesPerson, 'travel_agencies' => $travel_agencies, 'previous_travel_agency' => $previous_travel_agency]);
+        return view('client.edit', ['id' => $id, 'client' => $client, 'companies' => $companies, 'salesPerson' => $salesPerson, 'travel_agencies' => $travelAgencies, 'previous_travel_agency' => $previousTravelAgency]);
     }
 
     /**
@@ -116,7 +119,7 @@ class ClientController extends Controller
      *
      * @return false|string
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, $id): bool | string
     {
         $client = Client::find($id);
         if (! $client) {
@@ -135,7 +138,7 @@ class ClientController extends Controller
         $client->nationality      = $request->nationality;
         $client->visa_expiry_date = $request->visa_expiry_date;
         $client->sales_person_id  = $request->integer('sales_person');
-        $client->travel_agency_id = $request->get("travel_agency_id");
+        $client->travel_agency_id = $request->get('travel_agency_id');
         $client->traveler_id      = auth()->user()->traveler_id; // 🔐 Ensure tenant separation
         $client->save();
         $message = $id ? 'Client updated successfully!' : 'Client added successfully!';
@@ -149,9 +152,9 @@ class ClientController extends Controller
      * @param \Illuminate\Http\Request $request
      * @param int                      $id
      *
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Foundation\Application|\Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
+     * @return \Illuminate\Foundation\Application|\Illuminate\Routing\Redirector|\Illuminate\Http\RedirectResponse
      */
-    public function fileUpload(Request $request, int $id)
+    public function fileUpload(Request $request, int $id): Application | Redirector | RedirectResponse
     {
         $client = Client::find($id);
         if ($request->hasFile('file')) {
@@ -171,90 +174,13 @@ class ClientController extends Controller
         return redirect("/client/$id/details")->with(['message' => $message]);
     }
 
-    public function updateFiles(Request $request, $id)
-    {
-        $client = Client::find($id);
-        if (! $client) {
-            return "Client not found";
-        }
-        $client = new Client();
-        if ($request->hasFile('passport')) {
-            $file = $this->generateFileName();
-            $file = $file . '.' . $request->file('passport')->getClientOriginalExtension();
-            $request->file('passport')->move(public_path('uploads'), $file);
-            $client->passport = $file;
-        }
-        if ($request->hasFile('id_card')) {
-            $file = $this->generateFileName();
-            $file = $file . '.' . $request->file('passport')->getClientOriginalExtension();
-            $request->file('passport')->move(public_path('uploads'), $file);
-            $client->passport = $file;
-        }
-        if ($request->hasFile('image')) {
-            $file = $this->generateFileName();
-            $file = $file . '.' . $request->file('passport')->getClientOriginalExtension();
-            $request->file('passport')->move(public_path('uploads'), $file);
-            $client->passport = $file;
-        }
-        if ($request->hasFile('e_visa')) {
-            $file = $this->generateFileName();
-            $file = $file . '.' . $request->file('passport')->getClientOriginalExtension();
-            $request->file('passport')->move(public_path('uploads'), $file);
-            $client->passport = $file;
-        }
-        if ($request->hasFile('md')) {
-            $file = $this->generateFileName();
-            $file = $file . '.' . $request->file('passport')->getClientOriginalExtension();
-            $request->file('passport')->move(public_path('uploads'), $file);
-            $client->passport = $file;
-        }
-        if ($request->hasFile('st')) {
-            $file = $this->generateFileName();
-            $file = $file . '.' . $request->file('passport')->getClientOriginalExtension();
-            $request->file('passport')->move(public_path('uploads'), $file);
-            $client->passport = $file;
-        }
-        if ($request->hasFile('labour_card')) {
-            $file = $this->generateFileName();
-            $file = $file . '.' . $request->file('passport')->getClientOriginalExtension();
-            $request->file('passport')->move(public_path('uploads'), $file);
-            $client->passport = $file;
-        }
-        if ($request->hasFile('e_visa_file')) {
-            $file = $this->generateFileName();
-            $file = $file . '.' . $request->file('passport')->getClientOriginalExtension();
-            $request->file('passport')->move(public_path('uploads'), $file);
-            $client->passport = $file;
-        }
-        if ($request->hasFile('medical_id')) {
-            $file = $this->generateFileName();
-            $file = $file . '.' . $request->file('passport')->getClientOriginalExtension();
-            $request->file('passport')->move(public_path('uploads'), $file);
-            $client->passport = $file;
-        }
-        if ($request->hasFile('emirates_id')) {
-            $file = $this->generateFileName();
-            $file = $file . '.' . $request->file('passport')->getClientOriginalExtension();
-            $request->file('passport')->move(public_path('uploads'), $file);
-            $client->passport = $file;
-        }
-        if ($request->hasFile('degree')) {
-            $file = $this->generateFileName();
-            $file = $file . '.' . $request->file('passport')->getClientOriginalExtension();
-            $request->file('passport')->move(public_path('uploads'), $file);
-            $client->passport = $file;
-        }
-        $client->save();
-        $message = $id ? 'Client updated successfully!' : 'Client added successfully!';
-
-        return json_encode(['status' => true, 'message' => $message]);
-    }
-
-    public function generateFileName(): string
-    {
-        return time() . '-' . str_pad((string)rand(0, 99999), 5, '0', STR_PAD_LEFT);
-    }
-
+    /**
+     * Function destroy
+     *
+     * @param $id
+     *
+     * @return string
+     */
     public function destroy($id): string
     {
         Client::destroy($id);
@@ -262,6 +188,13 @@ class ClientController extends Controller
         return json_encode(['status' => true, 'message' => 'Client deleted successfully!']);
     }
 
+    /**
+     * Function duePaymentTemplate
+     *
+     * @param $id
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
     public function duePaymentTemplate($id): View
     {
         $client = Client::with(['travelAgency', 'invoices.payments'])->find($id);
@@ -275,6 +208,13 @@ class ClientController extends Controller
         return view('client.due_payment_template', ['client' => $client]);
     }
 
+    /**
+     * Function emailTemplate
+     *
+     * @param $id
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
     public function emailTemplate($id): View
     {
         $client = Client::with(['travelAgency', 'invoices.payments'])->find($id);
