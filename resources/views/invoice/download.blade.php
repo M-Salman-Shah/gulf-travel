@@ -93,6 +93,11 @@
             color            : #fff;
         }
 
+        .table-content th, .table-content td {
+            text-align : left;
+            padding    : 5px 15px 5px 1px;
+        }
+
         .opacity-0 {
             opacity : 0;
         }
@@ -207,11 +212,19 @@
         </div>
         <div>
             <div class="col-50">
-                <p><b>Invoice No: </b>{{$prefix . $invoice->id}}</p>
-                <p><b>Invoice Date: </b>{{date('d-m-Y',strtotime($invoice->invoice_date))}}</p>
+                <table class="table-content">
+                    <tr>
+                        <th>Invoice No:</th>
+                        <td class="p-5_30">{{$prefix . $invoice->id}}</td>
+                    </tr>
+                    <tr>
+                        <th>Invoice Date:</th>
+                        <td class="p-5_30">{{date('d-m-Y',strtotime($invoice->invoice_date))}}</td>
+                    </tr>
+                </table>
             </div>
             <div class="col-50">
-                <p class="text-right"><b>Total Due: @currency($invoice->total_amount)</b></p>
+                <p class="text-right"><b>Total Due: </b>@currency($invoice->total_amount)</p>
             </div>
         </div>
         <div class="clearfix">
@@ -220,19 +233,22 @@
         <div style="border: 4px solid #e0d9ce;" class="rounded border-light-subtle"></div>
         <div class="mt-3 .clearfix">
             <div class="col-50">
-                <p class="mb-0"><b>Bill to:</b> {{$invoice->travelAgency?->name}}</p>
-            </div>
-            <div class="col-50 text-center">
-                <table>
+                <table class="table-content">
+                    <tr>
+                        <th>Bill to:</th>
+                        <td class="p-5_30">{{$invoice->travelAgency?->name}}</td>
+                    </tr>
                     <tr>
                         <th>Client Name:</th>
-                        <td>{{$invoice->client?->name}}</td>
+                        <td class="p-5_30">{{$invoice->client?->name}}</td>
                     </tr>
                     <tr>
                         <th>CLIENT Passport #:</th>
-                        <td>{{$invoice->client?->passport}}</td>
+                        <td class="p-5_30">{{$invoice->client?->passport}}</td>
                     </tr>
                 </table>
+            </div>
+            <div class="col-50">
             </div>
         </div>
         <div class="clearfix">
