@@ -1,63 +1,121 @@
 <?php
-
+declare(strict_types = 1);
 namespace App\Http\Controllers;
 
 use App\Models\TravelAgency;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
+/**
+ * Class TravelAgencyController
+ *
+ * @package   App\Http\Controllers
+ *
+ * @author    Faisal Shah <faisalshah4004@gmail.com>
+ *
+ * @copyright 2025 CodeFlexTech.com
+ * @version   1.0
+ */
 class TravelAgencyController extends Controller
 {
-    public function index()
+    /**
+     * Function index
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function index(): View
     {
         return view('travel-agency.index');
     }
 
-    public function create()
+    /**
+     * Function create
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function create(): View
     {
         return view('travel-agency.create');
     }
 
-    public function store(Request $request)
+    /**
+     * Function store
+     *
+     * @param \Illuminate\Http\Request $request
+     *
+     * @return false|string
+     */
+    public function store(Request $request): bool | string
     {
         $request->validate([
-            'name' => 'required',
-        ]);
-        $p = new TravelAgency;
-        $p->name = $request->get("name");
+                               'name' => 'required',
+                           ]);
+        $p              = new TravelAgency();
+        $p->name        = $request->get('name');
         $p->traveler_id = auth()->user()->traveler_id;
         $p->save();
-        return json_encode(['status'=>true,'message' => 'New agency Created successfully!']);
+
+        return json_encode(['status' => true, 'message' => 'New agency Created successfully!']);
     }
 
-    public function listing()
+    /**
+     * Function listing
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function listing(): View
     {
         $agencies = TravelAgency::all();
+
         return view('travel-agency.listing', ['agencies' => $agencies]);
     }
 
-    public function edit($id)
+    /**
+     * Function edit
+     *
+     * @param $id
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function edit($id): View
     {
         $agency = TravelAgency::where('id', $id)->first();
+
         return view('travel-agency.edit', ['agency' => $agency]);
     }
 
-    public function update(Request $request, $id)
+    /**
+     * Function update
+     *
+     * @param \Illuminate\Http\Request $request
+     * @param                          $id
+     *
+     * @return false|string
+     */
+    public function update(Request $request, $id): bool | string
     {
         $request->validate([
-            'name' => 'required',
-        ]);
-        $p = TravelAgency::where('id', $id)->first();
-        $p->name = $request->name;
-        $p->traveler_id = auth()->user()->traveler_id;
-        $p->save();
+                               'name' => 'required',
+                           ]);
+        $travelAgency              = TravelAgency::where('id', $id)->first();
+        $travelAgency->name        = $request->name;
+        $travelAgency->traveler_id = auth()->user()->traveler_id;
+        $travelAgency->save();
 
-        return json_encode(['status'=>true,'message' => 'agency updated successfully!']);
+        return json_encode(['status' => true, 'message' => 'agency updated successfully!']);
     }
 
+    /**
+     * Function destroy
+     *
+     * @param $id
+     *
+     * @return string
+     */
     public function destroy($id): string
     {
         TravelAgency::destroy($id);
-        return json_encode(['status'=>true,'message' => 'agency deleted successfully!']);
-    }
 
+        return json_encode(['status' => true, 'message' => 'agency deleted successfully!']);
+    }
 }

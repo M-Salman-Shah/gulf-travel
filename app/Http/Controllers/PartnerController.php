@@ -68,7 +68,7 @@ class PartnerController extends Controller
             return response()->json(['exists' => $exists]);
         }
 
-        $email = Partner::where("email" ,$request->email)
+        $email = Partner::where('email', $request->email)
             ->first();
         if ($email) {
             $message = 'This email already exist!';

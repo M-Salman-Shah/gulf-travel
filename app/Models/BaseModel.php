@@ -55,6 +55,8 @@ use Illuminate\Support\Collection;
  * @method static Builder create(array $attributes = [])
  * @method static Model update(array $values)
  * @method static int delete()
+ *
+ * @method static paginate(int $int)
  */
 class BaseModel extends Model
 {

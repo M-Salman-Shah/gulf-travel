@@ -1,17 +1,34 @@
 <?php
-
+declare(strict_types = 1);
 namespace App\Http\Controllers;
 
 use App\Models\ServiceType;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\Traits\HasRoles;
 
+/**
+ * Class ServiceTypeController
+ *
+ * @package   App\Http\Controllers
+ *
+ * @author    Faisal Shah <faisalshah4004@gmail.com>
+ *
+ * @copyright 2025 CodeFlexTech.com
+ * @version   1.0
+ */
 class ServiceTypeController extends Controller
 {
     use HasRoles;
 
-    public function index()
+    /**
+     * Function index
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function index():  View
     {
         $serviceTypes = ServiceType::query()
             ->when(!Auth::user()->hasRole('super_admin'), function ($query) {
@@ -22,12 +39,24 @@ class ServiceTypeController extends Controller
         return view('service-types.index', compact('serviceTypes'));
     }
 
-    public function create()
+    /**
+     * Function create
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function create():  View
     {
         return view('service-types.create');
     }
 
-    public function store(Request $request)
+    /**
+     * Function store
+     *
+     * @param \Illuminate\Http\Request $request
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
@@ -41,12 +70,27 @@ class ServiceTypeController extends Controller
             ->with('success', 'Service type created successfully.');
     }
 
-    public function edit(ServiceType $serviceType)
+    /**
+     * Function edit
+     *
+     * @param \App\Models\ServiceType $serviceType
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function edit(ServiceType $serviceType):  View
     {
         return view('service-types.edit', compact('serviceType'));
     }
 
-    public function update(Request $request, ServiceType $serviceType)
+    /**
+     * Function update
+     *
+     * @param \Illuminate\Http\Request $request
+     * @param \App\Models\ServiceType  $serviceType
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function update(Request $request, ServiceType $serviceType): RedirectResponse
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
@@ -58,7 +102,14 @@ class ServiceTypeController extends Controller
             ->with('success', 'Service type updated successfully.');
     }
 
-    public function destroy(ServiceType $serviceType)
+    /**
+     * Function destroy
+     *
+     * @param \App\Models\ServiceType $serviceType
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function destroy(ServiceType $serviceType): RedirectResponse
     {
         $serviceType->delete();
 

@@ -2,10 +2,10 @@
 declare(strict_types = 1);
 namespace App\Http\Controllers;
 
-use Illuminate\Contracts\Foundation\Application;
-use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Models\Permission;
 
@@ -38,9 +38,9 @@ class PermissionsController extends Controller
     /**
      * Show form for creating permissions
      *
-     * @return Application|Factory|View|\Illuminate\Foundation\Application
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Contracts\View\View
      */
-    public function create()
+    public function create(): RedirectResponse | View
     {
         // Get all named routes
         $routes = collect(Route::getRoutes())->filter(function ($route) {
@@ -48,19 +48,15 @@ class PermissionsController extends Controller
         })->map(function ($route) {
             return $route->getName();
         })->sort()->values();
-
         // Get existing permission names
         $existingPermissions = Permission::pluck('name')->toArray();
-
         // Filter out routes that already exist as permissions
         $availableRoutes = $routes->filter(function ($route) use ($existingPermissions) {
-            return !in_array($route, $existingPermissions);
+            return ! in_array($route, $existingPermissions);
         })->values();
-
         // If no routes are available, redirect back with a message
         if ($availableRoutes->isEmpty()) {
-            return redirect()->route('permissions.index')
-                ->with('info', 'All possible permissions have already been created.');
+            return redirect()->route('permissions.index')->with('info', 'All possible permissions have already been created.');
         }
 
         return view('permissions.create', [
@@ -71,10 +67,11 @@ class PermissionsController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param \Illuminate\Http\Request $request
+     *
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(Request $request): Response
     {
         // Get all valid route names
         $validRoutes = collect(Route::getRoutes())->filter(function ($route) {
@@ -82,33 +79,30 @@ class PermissionsController extends Controller
         })->map(function ($route) {
             return $route->getName();
         })->values()->toArray();
-
         $request->validate([
-            'name' => [
-                'required',
-                'string',
-                'in:' . implode(',', $validRoutes),
-                'unique:permissions,name'
-            ]
-        ]);
-
+                               'name' => [
+                                   'required',
+                                   'string',
+                                   'in:' . implode(',', $validRoutes),
+                                   'unique:permissions,name'
+                               ]
+                           ]);
         Permission::create($request->only('name'));
 
-        return redirect()->route('permissions.index')
-            ->withSuccess(__('Permission created successfully.'));
+        return redirect()->route('permissions.index')->withSuccess(__('Permission created successfully.'));
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  Permission  $permission
+     * @param Permission $permission
+     *
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Permission $permission)
+    public function destroy(Permission $permission): Response
     {
         $permission->delete();
 
-        return redirect()->route('permissions.index')
-            ->withSuccess(__('Permission deleted successfully.'));
+        return redirect()->route('permissions.index')->withSuccess(__('Permission deleted successfully.'));
     }
 }

@@ -26,6 +26,7 @@ use Spatie\Permission\Models\Role as SpatieRole;
  * @method static Builder|Role whereName($value)
  * @method static Builder|Role whereUpdatedAt($value)
  * @method static Builder|Role withoutPermission($permissions)
+ * @method static orderBy(string $column, string $order)
  */
 class Role extends SpatieRole
 {
