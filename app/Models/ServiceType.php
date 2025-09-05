@@ -8,16 +8,16 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property int                                                                                      $id
- * @property string                                                                                   $name
- * @property int|null                                                                                 $traveler_id
- * @property \Illuminate\Support\Carbon|null                                                          $created_at
- * @property \Illuminate\Support\Carbon|null                                                          $updated_at
+ * @property int $id
+ * @property string $name
+ * @property int|null $traveler_id
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Permission> $permissions
- * @property-read int|null                                                                            $permissions_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Role>       $roles
- * @property-read int|null                                                                            $roles_count
- * @property-read \App\Models\Traveler|null                                                           $traveler
+ * @property-read int|null $permissions_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Role> $roles
+ * @property-read int|null $roles_count
+ * @property-read \App\Models\Traveler|null $traveler
  * @method static Builder|ServiceType newModelQuery()
  * @method static Builder|ServiceType newQuery()
  * @method static Builder|ServiceType permission($permissions, $without = false)
@@ -30,6 +30,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @method static Builder|ServiceType whereUpdatedAt($value)
  * @method static Builder|ServiceType withoutPermission($permissions)
  * @method static Builder|ServiceType withoutRole($roles, $guard = null)
+ * @mixin \Eloquent
  */
 class ServiceType extends BaseModel
 {

@@ -1,12 +1,35 @@
 @extends('layouts.web-master')
 @section('title','Home')
 @section('content')
+    <style>
+        .dashboard-menu-color {
+            color : #3f5d83 !important;
+        }
+    </style>
     <div class="content">
         <div class="card border-0 shadow-sm mb-4" style="background-color: #f8f9fa;">
-            <div class="card-header bg-secondary text-light">
+            <div class="card-header bg-secondary text-light d-flex justify-content-between align-items-center">
                 <h5 class="mb-0">Welcome Home</h5>
+                <div>
+                    <div class="dropdown d-inline">
+                        <button class="btn btn-light btn-sm dropdown-toggle fw-bolder dashboard-menu-color" type="button" id="serviceTypeDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            Service Type
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="serviceTypeDropdown">
+                            @foreach($serviceTypes as $serviceType)
+                                <li>
+                                    <a class="dropdown-item fw-bolder dashboard-menu-color  {{ $serviceTypeId == $serviceType->id ? 'bg-info' : '' }}"
+                                       href="{{ route('dashboard', ['service_type_id' => $serviceType->id]) }}">
+                                        {{ $serviceType->name }}
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    <a href="{{ route('profile.edit') }}" class="btn btn-light btn-sm ms-3 fw-bolder dashboard-menu-color">Profile</a>
+                </div>
             </div>
-            <div class="card-body">
+            <div class="card-body p-0">
                 @if ($showWelcomeMessage)
                     <div class="alert alert-primary d-flex align-items-center" role="alert">
                         <i class="bi bi-check-circle-fill me-2"></i>
@@ -20,7 +43,7 @@
                 @if($card['count'] === 'line')
         </div>
         <div class="col-12 mb-4">
-            <h3 class="text-dark border-bottom pb-2">{{ $card['title'] }}</h3>
+            <h3 class="text-dark border-bottom pb-2 text-center">{{ $card['title'] }}</h3>
         </div>
         <div class="row text-center">
             @else

@@ -6,9 +6,9 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
- * @property int         $id
- * @property string      $name
- * @property string      $guard_name
+ * @property int $id
+ * @property string $name
+ * @property string $guard_name
  * @property string|null $created_at
  * @property string|null $updated_at
  * @method static Builder|Permission newModelQuery()
@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @method static Builder|Permission whereId($value)
  * @method static Builder|Permission whereName($value)
  * @method static Builder|Permission whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class Permission extends BaseModel
 {

@@ -8,17 +8,17 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property int                                                                                      $id
- * @property int|null                                                                                 $traveler_id
- * @property int                                                                                      $amount
- * @property string                                                                                   $date
- * @property \Illuminate\Support\Carbon|null                                                          $created_at
- * @property \Illuminate\Support\Carbon|null                                                          $updated_at
+ * @property int $id
+ * @property int|null $traveler_id
+ * @property int $amount
+ * @property string $date
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Permission> $permissions
- * @property-read int|null                                                                            $permissions_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Role>       $roles
- * @property-read int|null                                                                            $roles_count
- * @property-read \App\Models\Traveler|null                                                           $traveler
+ * @property-read int|null $permissions_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Role> $roles
+ * @property-read int|null $roles_count
+ * @property-read \App\Models\Traveler|null $traveler
  * @method static Builder|ReceivedAmounts newModelQuery()
  * @method static Builder|ReceivedAmounts newQuery()
  * @method static Builder|ReceivedAmounts permission($permissions, $without = false)
@@ -32,6 +32,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @method static Builder|ReceivedAmounts whereUpdatedAt($value)
  * @method static Builder|ReceivedAmounts withoutPermission($permissions)
  * @method static Builder|ReceivedAmounts withoutRole($roles, $guard = null)
+ * @mixin \Eloquent
  */
 class ReceivedAmounts extends BaseModel
 {

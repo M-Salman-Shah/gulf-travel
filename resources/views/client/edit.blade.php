@@ -109,14 +109,27 @@
                     <label for="travel_agency">Travel Agency</label>
                     <select class="form-control" name="travel_agency_id" id="travel_agency" required>
                         <option value="">Select Travel Agency</option>
-                        @foreach($travel_agencies as $travelAgency)
+                        @foreach($travelAgencies as $travelAgency)
                             <option
-                                @if($previous_travel_agency?->id == $travelAgency->id)
+                                @if($previousTravelAgency?->id == $travelAgency->id)
                                     selected
                                 @endif
                                 value="{{$travelAgency->id}}"
                             >
                                 {{$travelAgency->name}}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+                <div class="form-group">
+                    <label for="service_type_id">Service Type</label>
+                    <select name="service_type_id" id="service_type_id" class="form-control">
+                        <option value="">Select Service Type</option>
+                        @foreach($serviceTypes as $serviceType)
+                            <option value="{{ $serviceType->id }}" {{ $serviceType->id == ($client->service_type_id ?? '') ? 'selected' : '' }}>
+                                {{ $serviceType->name }}
+                            </option>
                         @endforeach
                     </select>
                 </div>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use App\Models\Company;
+use App\Models\ServiceType;
 use App\Models\TravelAgency;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
@@ -61,6 +62,9 @@ class ClientController extends Controller
             $endDate   = Carbon::parse(trim($dates[1]))->endOfDay(); // Set to end of day
             $query->where('created_at', '>=', $startDate)->where('created_at', '<=', $endDate);
         }
+        if ($request->filled('service_type_id')) {
+            $query->where('service_type_id', $request->input('service_type_id'));
+        }
         $clients = $query->with('company')->paginate(30);
 
         return view('client.index', ['clients' => $clients]);
@@ -78,8 +82,9 @@ class ClientController extends Controller
         $salesPerson          = DB::table('users')->join('model_has_roles', 'id', '=', 'model_id')->where('role_id', '!=', 1)->get();
         $travelAgencies       = TravelAgency::all();
         $previousTravelAgency = TravelAgency::find($client?->travel_agency_id);
+        $serviceTypes         = ServiceType::all();
 
-        return view('client.edit', ['id' => $id, 'client' => $client, 'companies' => $companies, 'salesPerson' => $salesPerson, 'travel_agencies' => $travelAgencies, 'previous_travel_agency' => $previousTravelAgency]);
+        return view('client.edit', compact('client', 'id', 'serviceTypes', 'companies', 'salesPerson', 'travelAgencies', 'previousTravelAgency'));
     }
 
     /**
@@ -139,6 +144,7 @@ class ClientController extends Controller
         $client->visa_expiry_date = $request->visa_expiry_date;
         $client->sales_person_id  = $request->integer('sales_person');
         $client->travel_agency_id = $request->get('travel_agency_id');
+        $client->service_type_id  = $request->get('service_type_id');
         $client->traveler_id      = auth()->user()->traveler_id; // 🔐 Ensure tenant separation
         $client->save();
         $message = $id ? 'Client updated successfully!' : 'Client added successfully!';

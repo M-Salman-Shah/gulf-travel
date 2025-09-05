@@ -31,6 +31,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @method static Builder|TravelAgency whereUpdatedAt($value)
  * @method static Builder|TravelAgency withoutPermission($permissions)
  * @method static Builder|TravelAgency withoutRole($roles, $guard = null)
+ * @mixin \Eloquent
  */
 class TravelAgency extends BaseModel
 {

@@ -32,17 +32,17 @@
                         <input type="hidden" id="dateRange" name="dateRange" value="">
 
 
-{{--                        <div class="me-3">--}}
-{{--                            <label for="reportRange" class="form-label">Date Range:</label>--}}
-{{--                            <div id="reportRange"--}}
-{{--                                 style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">--}}
+                        {{--                        <div class="me-3">--}}
+                        {{--                            <label for="reportRange" class="form-label">Date Range:</label>--}}
+                        {{--                            <div id="reportRange"--}}
+                        {{--                                 style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 100%">--}}
 
-{{--                                <i class="fa fa-calendar"></i>&nbsp;--}}
-{{--                                <span></span> <i class="fa fa-caret-down"></i>--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
+                        {{--                                <i class="fa fa-calendar"></i>&nbsp;--}}
+                        {{--                                <span></span> <i class="fa fa-caret-down"></i>--}}
+                        {{--                            </div>--}}
+                        {{--                        </div>--}}
 
-{{--                        <input type="hidden" id="dateRange" name="dateRange" value="">--}}
+                        {{--                        <input type="hidden" id="dateRange" name="dateRange" value="">--}}
 
                         <div>
                             <button type="submit" class="btn btn-primary mt-4">
@@ -56,11 +56,11 @@
                     <tr>
                         <th>Sr#</th>
 
-                        <th> Client  </th>
+                        <th> Client</th>
 
-                        <th> Details </th>
+                        <th> Details</th>
 
-                        <th> Other </th>
+                        <th> Other</th>
 
                         <th>Action</th>
                     </tr>
@@ -85,7 +85,10 @@
                                 {{$client->gender}} <br>
 
                                 <b>D.O.B: </b>
-                                {{$client->dob}}
+                                {{$client->dob}} <br>
+
+                                <b>Service Type:</b>
+                                {{ $client->serviceType?->name ?? '' }}
                             </td>
 
 
@@ -114,10 +117,21 @@
                                 <b>Travel Agency: </b>
                                 {{$client->travelAgency?->name}} <br>
 
-                                <b>Payment Summary: </b><br>
-                                Total Invoice: {{number_format($client->invoices->sum('total_amount'), 2)}} AED<br>
-                                Total Paid: {{number_format($client->invoices->sum(function($invoice) { return $invoice->payments->sum('amount'); }), 2)}} AED<br>
-                                Due Payment: {{number_format($client->due_payment, 2)}} AED
+                                <b class="text-danger">Payment Summary: </b><br>
+                                <table>
+                                    <tr>
+                                        <th>Total Invoice:</th>
+                                        <td>{{number_format($client->invoices->sum('total_amount'), 2)}} AED</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Total Paid:</th>
+                                        <td>{{number_format($client->invoices->sum(function($invoice) { return $invoice->payments->sum('amount'); }), 2)}} AED</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Due Payment:</th>
+                                        <td>{{number_format($client->due_payment, 2)}} AED</td>
+                                    </tr>
+                                </table>
                             </td>
 
                             <td>
@@ -150,7 +164,8 @@
                                         </div>
                                         <div class="col-6">
                                             @if($client->phone)
-                                                <a href="https://wa.me/{{preg_replace('/[^0-9]/', '', $client->phone)}}?text={{ urlencode("Dear {$client->name},\n\nThis is a friendly reminder regarding your outstanding payment with our company. According to our records:\n\nTotal Invoice Amount: " . number_format($client->invoices->sum('total_amount'), 2) . " AED\nTotal Amount Paid: " . number_format($client->invoices->sum(function($invoice) { return $invoice->payments->sum('amount'); }), 2) . " AED\nOutstanding Balance: " . number_format($client->due_payment, 2) . " AED\n\nTo maintain our excellent service and avoid any inconvenience, we kindly request you to settle this payment at your earliest convenience.\n\nYou can make the payment through any of the following methods:\n- Bank Transfer\n- Cash Payment at our office\n- Online Payment\n\nIf you have any questions or need assistance, please don't hesitate to contact us:\nPhone: 042-544-511\nEmail: info@yourcompany.com\n\nThank you for your prompt attention to this matter.\n\nBest regards,\nYour Company Name") }}" target="_blank" class="btn btn-success btn-sm rounded-pill w-100">
+                                                <a href="https://wa.me/{{preg_replace('/[^0-9]/', '', $client->phone)}}?text={{ urlencode("Dear {$client->name},\n\nThis is a friendly reminder regarding your outstanding payment with our company. According to our records:\n\nTotal Invoice Amount: " . number_format($client->invoices->sum('total_amount'), 2) . " AED\nTotal Amount Paid: " . number_format($client->invoices->sum(function($invoice) { return $invoice->payments->sum('amount'); }), 2) . " AED\nOutstanding Balance: " . number_format($client->due_payment, 2) . " AED\n\nTo maintain our excellent service and avoid any inconvenience, we kindly request you to settle this payment at your earliest convenience.\n\nYou can make the payment through any of the following methods:\n- Bank Transfer\n- Cash Payment at our office\n- Online Payment\n\nIf you have any questions or need assistance, please don't hesitate to contact us:\nPhone: 042-544-511\nEmail: info@yourcompany.com\n\nThank you for your prompt attention to this matter.\n\nBest regards,\nYour Company Name") }}"
+                                                   target="_blank" class="btn btn-success btn-sm rounded-pill w-100">
                                                     <i class="fab fa-whatsapp"></i> WhatsApp
                                                 </a>
                                             @endif
@@ -211,24 +226,24 @@
     <script>
         $(function () {
 
-             var start = moment().subtract(29, 'days');
-            var end = moment();
+            var start = moment().subtract(29, "days");
+            var end   = moment();
 
             function cb(start, end) {
-                $('#reportRange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
-                $('#dateRange').val(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
+                $("#reportRange span").html(start.format("MMMM D, YYYY") + " - " + end.format("MMMM D, YYYY"));
+                $("#dateRange").val(start.format("MMMM D, YYYY") + " - " + end.format("MMMM D, YYYY"));
             }
 
-            $('#reportRange').daterangepicker({
-                startDate: start,
-                endDate: end,
-                ranges: {
-                    'Today': [moment(), moment()],
-                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-                    'This Month': [moment().startOf('month'), moment().endOf('month')],
-                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+            $("#reportRange").daterangepicker({
+                startDate : start,
+                endDate   : end,
+                ranges    : {
+                    "Today"        : [moment(), moment()],
+                    "Yesterday"    : [moment().subtract(1, "days"), moment().subtract(1, "days")],
+                    "Last 7 Days"  : [moment().subtract(6, "days"), moment()],
+                    "Last 30 Days" : [moment().subtract(29, "days"), moment()],
+                    "This Month"   : [moment().startOf("month"), moment().endOf("month")],
+                    "Last Month"   : [moment().subtract(1, "month").startOf("month"), moment().subtract(1, "month").endOf("month")]
                 }
             }, cb);
 
@@ -236,25 +251,25 @@
 
         });
 
-        const getListing = () => {
+        const getListing   = () => {
             $.ajax({
-                type: "GET",
-                url: "{{ route('clientListing') }}",
-                data: {},
-                success: function (resp) {
+                type    : "GET",
+                url     : "{{ route('clientListing') }}",
+                data    : {},
+                success : function (resp) {
                     $("#listing").html(resp);
-                },
+                }
             });
-        }
+        };
         const clientSearch = () => {
             $.ajax({
-                type: "GET",
-                url: "{{ route('clientSearch') }}",
-                data: {
-                    client_name: $("#client_name").val(),
-                    father_name: $("#father_name").val()
+                type    : "GET",
+                url     : "{{ route('clientSearch') }}",
+                data    : {
+                    client_name : $("#client_name").val(),
+                    father_name : $("#father_name").val()
                 },
-                success: function (resp) {
+                success : function (resp) {
                     $("#listing").html(resp);
                 }
             });
@@ -263,52 +278,52 @@
         const editClient = (id) => {
             console.log(id);
             $.ajax({
-                type: "GET",
-                url: "{{ url('/')}}/client/" + id + "/edit",
-                success: function (resp) {
+                type    : "GET",
+                url     : "{{ url('/')}}/client/" + id + "/edit",
+                success : function (resp) {
                     $("#updateClientModal .modal-content").html(resp);
                     $("#updateClientModal").modal("show");
-                },
+                }
             });
-        }
+        };
 
         const updateClient = (id) => {
-            let form = $("#updateClientForm");
+            let form     = $("#updateClientForm");
             let formData = new FormData(form[0]);
             $.ajax({
-                type: "post",
-                url: "{{ url('/')}}/client/" + id + "/update",
-                data: formData,
-                processData: false,
-                contentType: false,
-                success: function (resp) {
+                type        : "post",
+                url         : "{{ url('/')}}/client/" + id + "/update",
+                data        : formData,
+                processData : false,
+                contentType : false,
+                success     : function (resp) {
                     resp = JSON.parse(resp);
                     displayMessages(resp.message);
                     $("#updateClientModal").modal("hide");
                     location.reload();
-                },
+                }
             });
-        }
+        };
 
-        const deleteClient = (id) => {
+        const deleteClient        = (id) => {
             $("#confirmDeleteModal #confirmDeleteBtn").val(id);
             $("#confirmDeleteModal").modal("show");
-        }
+        };
         const confirmDeleteClient = (id) => {
             $.ajax({
-                type: "DELETE",
-                url: "{{ url('/') }}/client/" + id + "/delete",
-                data: {
-                    _token: "{{ csrf_token() }}"
+                type     : "DELETE",
+                url      : "{{ url('/') }}/client/" + id + "/delete",
+                data     : {
+                    _token : "{{ csrf_token() }}"
                 },
-                dataType: 'json',
-                success: function (resp) {
+                dataType : "json",
+                success  : function (resp) {
                     $("#confirmDeleteModal").modal("hide");
-                    displayMessages(resp.message)
+                    displayMessages(resp.message);
                     location.reload();
-                },
+                }
             });
-        }
+        };
 
         //
         // $(document).ready(function () {

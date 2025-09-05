@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * @property int                                                                                      $id
  * @property int|null                                                                                 $traveler_id
+ * @property int|null                                                                                 $service_type_id
  * @property int|null                                                                                 $travel_id
  * @property string                                                                                   $name
  * @property string|null                                                                              $gender
@@ -29,7 +30,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null                                                                              $tour_visa
  * @property string|null                                                                              $resident_visa
  * @property float|null                                                                               $total_payment
- * @property float|null                                                                               $due_payment
  * @property int|null                                                                                 $paid
  * @property string|null                                                                              $md
  * @property string|null                                                                              $st
@@ -61,6 +61,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property-read int|null                                                                            $permissions_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Role>       $roles
  * @property-read int|null                                                                            $roles_count
+ * @property-read \App\Models\ServiceType|null                                                        $serviceType
  * @property-read \App\Models\TravelAgency                                                            $travelAgency
  * @property-read \App\Models\Traveler|null                                                           $traveler
  * @property-read \App\Models\User                                                                    $user
@@ -100,6 +101,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @method static Builder|Client whereResidentVisa($value)
  * @method static Builder|Client whereResidentVisaDate($value)
  * @method static Builder|Client whereSalesPersonId($value)
+ * @method static Builder|Client whereServiceTypeId($value)
  * @method static Builder|Client whereSt($value)
  * @method static Builder|Client whereStDate($value)
  * @method static Builder|Client whereTotalPayment($value)
@@ -115,6 +117,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @method static Builder|Client whereVisaStampingDate($value)
  * @method static Builder|Client withoutPermission($permissions)
  * @method static Builder|Client withoutRole($roles, $guard = null)
+ * @method static forServiceType(array|string|null $serviceTypeId)
+ * @mixin \Eloquent
  */
 class Client extends BaseModel
 {
@@ -136,7 +140,8 @@ class Client extends BaseModel
         'company_id',
         'passport',
         'passport_file',
-        'traveler_id'
+        'traveler_id',
+        'service_type_id',
     ];
 
     /**
@@ -183,6 +188,33 @@ class Client extends BaseModel
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);
+    }
+
+    /**
+     * Function serviceType
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function serviceType(): BelongsTo
+    {
+        return $this->belongsTo(ServiceType::class);
+    }
+
+    /**
+     * Function scopeForServiceType
+     *
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @param int|null                              $serviceTypeId
+     *
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeForServiceType(Builder $query, ?int $serviceTypeId): Builder
+    {
+        if ($serviceTypeId) {
+            $query->where('service_type_id', $serviceTypeId);
+        }
+
+        return $query;
     }
 
     /**

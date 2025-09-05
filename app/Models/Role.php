@@ -7,26 +7,26 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Spatie\Permission\Models\Role as SpatieRole;
 
 /**
- * @property mixed                                                                $permissions
- * @property int                                                                  $id
- * @property string                                                               $name
- * @property string                                                               $guard_name
- * @property string|null                                                          $created_at
- * @property string|null                                                          $updated_at
- * @property-read int|null                                                        $permissions_count
+ * @property int $id
+ * @property string $name
+ * @property string $guard_name
+ * @property string|null $created_at
+ * @property string|null $updated_at
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Permission> $permissions
+ * @property-read int|null $permissions_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\User> $users
- * @property-read int|null                                                        $users_count
+ * @property-read int|null $users_count
  * @method static Builder|Role newModelQuery()
  * @method static Builder|Role newQuery()
- * @method static Builder|Role permission($permissions, $without = false)
+ * @method static \Illuminate\Database\Eloquent\Builder|Role permission($permissions, $without = false)
  * @method static Builder|Role query()
  * @method static Builder|Role whereCreatedAt($value)
  * @method static Builder|Role whereGuardName($value)
  * @method static Builder|Role whereId($value)
  * @method static Builder|Role whereName($value)
  * @method static Builder|Role whereUpdatedAt($value)
- * @method static Builder|Role withoutPermission($permissions)
- * @method static orderBy(string $column, string $order)
+ * @method static \Illuminate\Database\Eloquent\Builder|Role withoutPermission($permissions)
+ * @mixin \Eloquent
  */
 class Role extends SpatieRole
 {

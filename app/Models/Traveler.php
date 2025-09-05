@@ -9,32 +9,27 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * Class Traveler
  *
- * @package   App\Models
- * @property int                                                                     $id
- * @property string                                                                  $name
- * @property string                                                                  $email
- * @property string|null                                                             $logo
- * @property string|null                                                             $signature
- * @property string|null                                                             $stamp
- * @property string                                                                  $address
- * @property string                                                                  $contact_no
- * @property string|null                                                             $website
- * @property \Illuminate\Support\Carbon|null                                         $created_at
- * @property \Illuminate\Support\Carbon|null                                         $updated_at
- * @author    Faisal Shah <faisalshah4004@gmail.com>
- * @copyright Paper Maker
- * @version   1.0
- * @method static create(array $data)
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Client>  $clients
- * @property-read int|null                                                           $clients_count
+ * @property int $id
+ * @property string $name
+ * @property string $email
+ * @property string|null $logo
+ * @property string|null $signature
+ * @property string|null $stamp
+ * @property string $address
+ * @property string $contact_no
+ * @property string|null $website
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Client> $clients
+ * @property-read int|null $clients_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Company> $companies
- * @property-read int|null                                                           $companies_count
+ * @property-read int|null $companies_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Invoice> $invoices
- * @property-read int|null                                                           $invoices_count
+ * @property-read int|null $invoices_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Payment> $payments
- * @property-read int|null                                                           $payments_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\User>    $users
- * @property-read int|null                                                           $users_count
+ * @property-read int|null $payments_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\User> $users
+ * @property-read int|null $users_count
  * @method static Builder|Traveler newModelQuery()
  * @method static Builder|Traveler newQuery()
  * @method static Builder|Traveler query()
@@ -49,6 +44,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @method static Builder|Traveler whereStamp($value)
  * @method static Builder|Traveler whereUpdatedAt($value)
  * @method static Builder|Traveler whereWebsite($value)
+ * @mixin \Eloquent
  */
 class Traveler extends BaseModel
 {

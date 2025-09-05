@@ -44,6 +44,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @method static Builder|Invoice whereUpdatedAt($value)
  * @method static Builder|Invoice withoutPermission($permissions)
  * @method static Builder|Invoice withoutRole($roles, $guard = null)
+ * @method static forServiceType(array|string|null $serviceTypeId)
+ * @mixin \Eloquent
  */
 class Invoice extends BaseModel
 {
@@ -113,5 +115,24 @@ class Invoice extends BaseModel
     public function traveler(): BelongsTo
     {
         return $this->belongsTo(Traveler::class);
+    }
+
+    /**
+     * Function scopeForServiceType
+     *
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @param int|null                              $serviceTypeId
+     *
+     * @return mixed
+     */
+    public function scopeForServiceType(Builder $query, ?int $serviceTypeId): Builder
+    {
+        if ($serviceTypeId) {
+            $query->whereHas('client', function (Builder $q) use ($serviceTypeId) {
+                $q->where('service_type_id', $serviceTypeId);
+            });
+        }
+
+        return $query;
     }
 }

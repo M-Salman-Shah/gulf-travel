@@ -8,15 +8,26 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 /**
  * Class PaymentHistory
  *
- * @package   App\Models
- *
- * @author    Faisal Shah <faisalshah4004@gmail.com>
- *
- * @copyright 2025 CodeFlexTech.com
- * @version   1.0
+ * @property int $id
+ * @property int $invoice_id
+ * @property float $amount
+ * @property int $payment_mode_id
+ * @property string|null $transaction_id
+ * @property int $created_by
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  * @method static Builder|PaymentHistory newModelQuery()
  * @method static Builder|PaymentHistory newQuery()
  * @method static Builder|PaymentHistory query()
+ * @method static Builder|PaymentHistory whereAmount($value)
+ * @method static Builder|PaymentHistory whereCreatedAt($value)
+ * @method static Builder|PaymentHistory whereCreatedBy($value)
+ * @method static Builder|PaymentHistory whereId($value)
+ * @method static Builder|PaymentHistory whereInvoiceId($value)
+ * @method static Builder|PaymentHistory wherePaymentModeId($value)
+ * @method static Builder|PaymentHistory whereTransactionId($value)
+ * @method static Builder|PaymentHistory whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class PaymentHistory extends BaseModel
 {
