@@ -7,7 +7,11 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">
-                    <input id="id" type="hidden" name="id" class="form-control" value="{{$receivedAmount->id?? ''}}" >
+{{--                    <input id="id" type="hidden" name="id" class="form-control" value="{{$receivedAmount->id?? ''}}" >--}}
+                    <input id="id" type="hidden" name="id"
+                           class="form-control"
+                           value="{{ $receivedAmount->id ?? 0 }}">
+
                     <label for="amount" >Amount:</label>
                     <input id="amount" type="number" name="amount" class="form-control" value="{{$receivedAmount->amount?? ''}}" required>
                     <label for="date" >Date:</label>

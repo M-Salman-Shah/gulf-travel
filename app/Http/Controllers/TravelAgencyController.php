@@ -61,3 +61,27 @@ class TravelAgencyController extends Controller
     }
 
 }
+//    public function destroy($id)
+//    {
+//        try {
+//            $deleted = TravelAgency::destroy($id);
+//
+//            if (!$deleted) {
+//                return response()->json([
+//                    'status' => false,
+//                    'message' => 'Travel agency not found or could not be deleted.'
+//                ], 404);
+//            }
+//
+//            return response()->json([
+//                'status' => true,
+//                'message' => 'Travel agency deleted successfully!'
+//            ]);
+//        } catch (\Exception $e) {
+//            return response()->json([
+//                'status' => false,
+//                'message' => $e->getMessage()
+//            ], 500);
+//        }
+//    }
+//

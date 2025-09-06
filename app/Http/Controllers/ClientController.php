@@ -40,6 +40,11 @@ class ClientController extends Controller
         return view('client.index', ['clients' => $clients]);
     }
 
+    public function clientListing() {
+        $clients = Client::all();
+        return( view( 'client.listing', ['clients' => $clients] ) );
+    }
+
     /**
      * @param Request $request
      *

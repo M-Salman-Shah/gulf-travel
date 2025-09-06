@@ -24,8 +24,9 @@
         <div class="col-sm-6">
             <div class="card mt-3 p-3">
                 <h2>Add New Agency</h2>
-                <form action="/agency/store" method="POST">
-                    @csrf
+                <form id="addTravelAgencyForm" action="/travel-agency/store" method="POST">
+
+                @csrf
                     <div class="form-group">
                         <label>Name</label>
                         <input type="text" name="name" class="form-control" value="{{ old('name') }}" required>

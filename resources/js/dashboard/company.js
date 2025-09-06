@@ -1,5 +1,6 @@
 import $ from "jquery";
 
+
 const getListing = () => {
     $.ajax({
         type    : "GET",
@@ -51,17 +52,16 @@ const updateCompany = (id) => {
     });
 };
 
-const deleteCompany        = (id) => {
-    $("#confirmDeleteModal #confirmDeleteBtn").val(id);
+const deleteCompany = (id) => {
+    $("#confirmDeleteBtn").val(id);
     $("#confirmDeleteModal").modal("show");
 };
+
 const confirmDeletePartner = (id) => {
     $.ajax({
         type     : "DELETE",
-        url      : "{{ url('/') }}/company/" + id + "/delete",
-        data     : {
-            _token : "{{ csrf_token() }}"
-        },
+        url      : window.baseUrl + "/company/" + id + "/delete",
+        headers  : { "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content") },
         dataType : "json",
         success  : function (resp) {
             $("#confirmDeleteModal").modal("hide");
@@ -70,6 +70,13 @@ const confirmDeletePartner = (id) => {
         }
     });
 };
+
+// trigger
+$(document).on("click", "#confirmDeleteBtn", function () {
+    const id = $(this).val();
+    confirmDeletePartner(id);
+});
+
 
 $(document).ready(function () {
     getListing();
@@ -115,3 +122,41 @@ $(document).on("click", ".delete-company-btn", function () {
     const id = $(this).data("id");
     deleteCompany(id);
 });
+$(document).on("click", "#add-new-company-button", function () {
+    editCompany(0)
+});
+// handle form submit for add/update
+$(document).on("submit", "#updateCompanyForm", function (e) {
+    e.preventDefault(); // form کو reload سے روکنے کے لیے
+
+    let id = $("#updateCompanyForm").find("input[name='id']").val() || 0;
+    updateCompany(id);
+});
+ $('#updateCompanyModal').on('hidden.bs.modal', function () {
+    // Force blur anything inside modal
+    $(this).find(':focus').blur();
+});
+// Delete کو call کریں
+window.deleteAgency = (id) => {
+    $("#confirmDeleteBtn").data("id", id); // Agency ID store کریں
+    $("#confirmDeleteModal").modal("show");
+};
+
+// Confirm Delete
+
+// $(document).on("click", ".delete-company-btn", function () {
+//     const id = $(this).data("id");
+//     deleteCompany(id);
+// });
+$(document).on("click","#confirmDeleteBtn",function () {
+    confirmDeletePartner(0);
+});
+
+
+
+
+// ---------------- Document Ready ----------------
+
+
+
+

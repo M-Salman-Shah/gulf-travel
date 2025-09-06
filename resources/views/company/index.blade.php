@@ -5,7 +5,7 @@
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h5 class="mb-0">Companies</h5>
-                <button onclick="editCompany(0)" class="btn btn-primary">
+                <button id="add-new-company-button" class="btn btn-primary">
                     Add New Company
                 </button>
             </div>
@@ -22,7 +22,7 @@
                         <th>Action</th>
                     </tr>
                     </thead>
-                    <tbody id="listing" url="{{ route('companyListing') }}">>
+                    <tbody id="listing" url="{{ route('companyListing') }}">
 
                     </tbody>
                 </table>
@@ -30,6 +30,8 @@
         </div>
     </div>
     <!-- Modal -->
+
+
     <div class="modal fade" id="updateCompanyModal" tabindex="-1" role="dialog"
          aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
@@ -50,7 +52,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger" onclick="confirmDeletePartner(this.value)" value="" id="confirmDeleteBtn">Delete</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
                 </div>
             </div>
         </div>
@@ -58,3 +60,4 @@
 
 @endsection
 @vite(['resources/js/dashboard/company.js'])
+

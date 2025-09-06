@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.web-master')
 
 @section('content')
 <div class="container-fluid">
@@ -27,4 +27,4 @@
         </div>
     </div>
 </div>
-@endsection 
+@endsection

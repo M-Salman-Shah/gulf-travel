@@ -1,6 +1,6 @@
 import $ from "jquery";
 
-const displayMessages = (message, type) => {
+window.displayMessages = (message, type) => {
     let backgroundColor;
     let closeButtonColor;
     switch (type) {
@@ -45,13 +45,13 @@ const displayMessages = (message, type) => {
     document.getElementById("toastContainer").appendChild(toast);
 
     // Show the toast
-    const bootstrapToast = new bootstrap.Toast(toast);
-    bootstrapToast.show();
-
-    // Remove the toast after it is hidden
-    toast.addEventListener("hidden.bs.toast", function () {
-        document.getElementById("toastContainer").removeChild(toast);
-    });
+    // const bootstrapToast = new bootstrap.Toast(toast);
+    // bootstrapToast.show();
+    //
+    // // Remove the toast after it is hidden
+    // toast.addEventListener("hidden.bs.toast", function () {
+    //     document.getElementById("toastContainer").removeChild(toast);
+    // });
 };
 
 $(document).ready(function () {
