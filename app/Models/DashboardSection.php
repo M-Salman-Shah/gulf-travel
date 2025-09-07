@@ -1,0 +1,49 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+/**
+ * Class DashboardSection
+ *
+ * @package   App\Models
+ *
+ * @author    Faisal Shah <faisalshah4004@gmail.com>
+ *
+ * @copyright 2025 CodeFlexTech.com
+ * @version   1.0
+ */
+class DashboardSection extends BaseModel
+{
+    use HasFactory;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'name',
+        'service_type_id',
+        'traveler_id',
+    ];
+
+    /**
+     * Relationship with ServiceType.
+     */
+    public function serviceType(): BelongsTo
+    {
+        return $this->belongsTo(ServiceType::class);
+    }
+
+    /**
+     * Relationship with Traveler.
+     */
+    public function traveler(): BelongsTo
+    {
+        return $this->belongsTo(Traveler::class);
+    }
+}

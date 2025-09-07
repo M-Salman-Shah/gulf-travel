@@ -1,10 +1,19 @@
 <?php
-
+declare(strict_types = 1);
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+/**
+ * Class DatabaseSeeder
+ *
+ * @package   Database\Seeders
+ *
+ * @author    Faisal Shah <faisalshah4004@gmail.com>
+ *
+ * @copyright 2025 CodeFlexTech.com
+ * @version   1.0
+ */
 class DatabaseSeeder extends Seeder
 {
     /**
@@ -12,17 +21,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
-
         $this->call([
-            AdminUserSeeder::class,
-            RoleSeeder::class,
-            ServiceTypeSeeder::class
-        ]);
+                        AdminUserSeeder::class,
+                        RoleSeeder::class,
+                        DefaultSectionSeeder::class,
+                        ServiceTypeSeeder::class
+                    ]);
     }
 }

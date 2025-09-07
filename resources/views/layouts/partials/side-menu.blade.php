@@ -29,6 +29,7 @@
                 ['route' => 'partner', 'is' => 'partner*', 'img' => '/theme/9.svg', 'label' => 'Partner'],
                 ['route' => 'payment.history','is' => 'payment-history*','img' => '/theme/14.svg','label' => 'Payment History',],
                 ['route' => 'receivedAmounts','is' => 'receivedAmounts*','img' => '/theme/22.svg','label' => 'Received Amount',],
+                ['route' => 'required-documents.index','is' => 'required-documents*','img' => '/theme/22.svg','label' => 'Required Documents',],
                 ['route' => 'compare', 'is' => 'compare*', 'img' => '/theme/15.svg', 'label' => 'Compare'],
                 ['route' => 'travelers.index','is' => 'travelers*','img' => '/theme/13.svg','label' => 'Travelers',],
                 ['route' => 'service-types.index','is' => 'service-types*','img' => '/theme/13.svg','label' => 'Service Types',],

@@ -13,6 +13,7 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompareController;
+use App\Http\Controllers\DashboardSectionController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PartnerController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\PaymentHistoryController;
 use App\Http\Controllers\PermissionsController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReceivedAmountsController;
+use App\Http\Controllers\RequiredDocumentController;
 use App\Http\Controllers\RolesController;
 use App\Http\Controllers\ServiceTypeController;
 use App\Http\Controllers\TravelAgencyController;
@@ -153,6 +155,9 @@ Route::group(['middleware' => ['auth', 'permission']], function () {
         Route::get('/traveler-profile', [TravelerController::class, 'profile'])->name('traveler.profile');
         Route::put('/traveler-profile', [TravelerController::class, 'updateProfile'])->name('traveler.profile.update');
     });
+    Route::resource('required-documents', RequiredDocumentController::class);
+    Route::post('/dashboard-sections', [DashboardSectionController::class, 'store'])->name('dashboard-sections.store');
+    Route::delete('/dashboard-sections/{dashboardSection}', [DashboardSectionController::class, 'destroy'])->name('dashboard-sections.destroy');
 });
 
 
