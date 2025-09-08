@@ -13,6 +13,7 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CompareController;
+use App\Http\Controllers\DefaultDocumentsController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PartnerController;
@@ -68,6 +69,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/partner/{id}/edit', [PartnerController::class, 'edit'])->name('partner.edit');
     Route::put('partner/{id}/update', [PartnerController::class, 'update'])->name('partner.update');
     Route::delete('/partner/{id}/delete', [PartnerController::class, 'destroy'])->name('partner.destroy');
+
     Route::get('/travel-agency', [TravelAgencyController::class, 'index'])->name('travel-agency');
     Route::get('/travel-agency/create', [TravelAgencyController::class, 'create'])->name('travel-agency.create');
     Route::post('/travel-agency/store', [TravelAgencyController::class, 'store'])->name('travel-agency.store');
@@ -75,6 +77,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/travel-agency/{id}/edit', [TravelAgencyController::class, 'edit'])->name('travel-agency.edit');
     Route::put('/travel-agency/{id}/update', [TravelAgencyController::class, 'update'])->name('travel-agency.update');
     Route::delete('/travel-agency/{id}/delete', [TravelAgencyController::class, 'destroy'])->name('travel-agency.destroy');
+    // Default Documents Route
+    Route::get('/default-documents', [DefaultDocumentsController::class, 'index'])->name('default-documents');
+    Route::get('/default-documents/create', [DefaultDocumentsController::class, 'create'])->name('default-documents.create');
+    Route::post('/default-documents/store', [DefaultDocumentsController::class, 'store'])->name('default-documents.store');
+    Route::get('/default-documents/listing', [DefaultDocumentsController::class, 'listing'])->name('default-documents.listing');
+    Route::get('/default-documents/{id}/edit', [DefaultDocumentsController::class, 'edit'])->name('default-documents.edit');
+    Route::put('/default-documents/{id}/update', [DefaultDocumentsController::class, 'update'])->name('default-documents.update');
+    Route::delete('/default-documents/{id}', [DefaultDocumentsController::class, 'destroy'])->name('default-documents.destroy');
+
     Route::get('/company', [CompanyController::class, 'index'])->name('company');
     Route::get('/company/listing', [CompanyController::class, 'companyListing'])->name('companyListing');
     Route::get('/company/{id}/edit', [CompanyController::class, 'edit'])->name('company.edit');

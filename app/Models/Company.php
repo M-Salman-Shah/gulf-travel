@@ -3,10 +3,13 @@ declare(strict_types = 1);
 namespace App\Models;
 
 use App\Traits\BelongsToTraveler;
+use Eloquent;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -16,8 +19,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @property string|null $email
  * @property string|null $license
  * @property string|null $establishment_card
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  * @property string|null $EJARI
  * @property string|null $MEMORANDUM
  * @property string|null $Local_Passport
@@ -26,13 +29,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @property string|null $Partner_ID
  * @property string|null $Partner_Passport_2
  * @property string|null $Partner_ID_2
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Partner> $partners
+ * @property-read Collection<int, Partner> $partners
  * @property-read int|null $partners_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Permission> $permissions
+ * @property-read Collection<int, \Spatie\Permission\Models\Permission> $permissions
  * @property-read int|null $permissions_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Role> $roles
+ * @property-read Collection<int, \Spatie\Permission\Models\Role> $roles
  * @property-read int|null $roles_count
- * @property-read \App\Models\Traveler|null $traveler
+ * @property-read Traveler|null $traveler
  * @method static Builder|Company newModelQuery()
  * @method static Builder|Company newQuery()
  * @method static Builder|Company permission($permissions, $without = false)
@@ -57,7 +60,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @method static Builder|Company whereUpdatedAt($value)
  * @method static Builder|Company withoutPermission($permissions)
  * @method static Builder|Company withoutRole($roles, $guard = null)
- * @mixin \Eloquent
+ * @mixin Eloquent
  */
 class Company extends BaseModel
 {
@@ -82,7 +85,7 @@ class Company extends BaseModel
     /**
      * Function partners
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     * @return BelongsToMany
      */
     public function partners(): BelongsToMany
     {
@@ -92,7 +95,7 @@ class Company extends BaseModel
     /**
      * Function traveler
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return BelongsTo
      */
     public function traveler(): BelongsTo
     {

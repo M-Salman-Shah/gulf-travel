@@ -10,42 +10,6 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::table('clients', function (Blueprint $table) {
-            $table->dropForeign(['service_provider_id']);
-            $table->dropColumn('service_provider_id');
-        });
-        Schema::table('companies', function (Blueprint $table) {
-            $table->dropForeign(['service_provider_id']);
-            $table->dropColumn('service_provider_id');
-        });
-        Schema::table('invoices', function (Blueprint $table) {
-            $table->dropForeign(['service_provider_id']);
-            $table->dropColumn('service_provider_id');
-        });
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropForeign(['service_provider_id']);
-            $table->dropColumn('service_provider_id');
-        });
-        Schema::table('payments', function (Blueprint $table) {
-            $table->dropForeign(['service_provider_id']);
-            $table->dropColumn('service_provider_id');
-        });
-        Schema::table('partners', function (Blueprint $table) {
-            $table->dropForeign(['service_provider_id']);
-            $table->dropColumn('service_provider_id');
-        });
-        Schema::table('travel_agencies', function (Blueprint $table) {
-            $table->dropForeign(['service_provider_id']);
-            $table->dropColumn('service_provider_id');
-        });
-        Schema::table('roles', function (Blueprint $table) {
-            $table->dropForeign(['service_provider_id']);
-            $table->dropColumn('service_provider_id');
-        });
-        Schema::table('received_amounts', function (Blueprint $table) {
-            $table->dropForeign(['service_provider_id']);
-            $table->dropColumn('service_provider_id');
-        });
         Schema::dropIfExists('service_types');
         Schema::dropIfExists('service_providers');
         Schema::create('travelers', function (Blueprint $table) {

@@ -71,7 +71,7 @@ class PermissionsController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request): Response
+    public function store(Request $request): Response|RedirectResponse
     {
         // Get all valid route names
         $validRoutes = collect(Route::getRoutes())->filter(function ($route) {
@@ -97,9 +97,9 @@ class PermissionsController extends Controller
      *
      * @param Permission $permission
      *
-     * @return \Illuminate\Http\Response
+     * @return Response|RedirectResponse
      */
-    public function destroy(Permission $permission): Response
+    public function destroy(Permission $permission): Response|RedirectResponse
     {
         $permission->delete();
 
