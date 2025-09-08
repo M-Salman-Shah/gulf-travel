@@ -61,12 +61,15 @@ body::-webkit-scrollbar {
     display         : flex;
     justify-content : space-between;
     align-items     : center;
+    color: #000;                 /* make text black */
+    text-decoration: none;       /* remove underline */
 }
 
 .side-bar .side-menu ul .menu-link {
     display         : flex;
     justify-content : space-between;
     align-items     : center;
+    text-decoration: none;       /* remove underline */
 }
 
 .side-bar .side-menu ul li .menu-link:hover {

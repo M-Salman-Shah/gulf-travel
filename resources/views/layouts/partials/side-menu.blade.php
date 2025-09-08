@@ -44,13 +44,12 @@
                                 $hasAccess = auth()->user()->can($item['route']);
                                 // dd($hasAccess);
                                 $isActive = Request::is($item['is']) ? 'bg-success text-white' : '';
-                                $customClass = $item['class'] ?? '';
                                 $url = route($item['route']);
             @endphp
             @if ($hasAccess)
                 <li>
                     <a href="{{ $url }}"
-                       class="menu-link text-decoration-none text-black {{ $customClass }} {{ $isActive }}">
+                       class="menu-link text-decoration-none text-black {{ $isActive }}">
                         <div class="s-logo px-3">
                             <img src="{{ $item['img'] }}" alt="">
                             <div class="s-title">
