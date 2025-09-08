@@ -1,5 +1,6 @@
 <?php
-declare(strict_types = 1);
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Models\TravelAgency;
@@ -21,7 +22,7 @@ class TravelAgencyController extends Controller
     /**
      * Function index
      *
-     * @return \Illuminate\Contracts\View\View
+     * @return View
      */
     public function index(): View
     {
@@ -31,7 +32,7 @@ class TravelAgencyController extends Controller
     /**
      * Function create
      *
-     * @return \Illuminate\Contracts\View\View
+     * @return View
      */
     public function create(): View
     {
@@ -41,17 +42,17 @@ class TravelAgencyController extends Controller
     /**
      * Function store
      *
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      *
      * @return false|string
      */
-    public function store(Request $request): bool | string
+    public function store(Request $request): bool|string
     {
         $request->validate([
-                               'name' => 'required',
-                           ]);
-        $p              = new TravelAgency();
-        $p->name        = $request->get('name');
+            'name' => 'required',
+        ]);
+        $p = new TravelAgency();
+        $p->name = $request->get('name');
         $p->traveler_id = auth()->user()->traveler_id;
         $p->save();
 
@@ -61,7 +62,7 @@ class TravelAgencyController extends Controller
     /**
      * Function listing
      *
-     * @return \Illuminate\Contracts\View\View
+     * @return View
      */
     public function listing(): View
     {
@@ -75,7 +76,7 @@ class TravelAgencyController extends Controller
      *
      * @param $id
      *
-     * @return \Illuminate\Contracts\View\View
+     * @return View
      */
     public function edit($id): View
     {
@@ -87,18 +88,18 @@ class TravelAgencyController extends Controller
     /**
      * Function update
      *
-     * @param \Illuminate\Http\Request $request
+     * @param Request $request
      * @param                          $id
      *
      * @return false|string
      */
-    public function update(Request $request, $id): bool | string
+    public function update(Request $request, $id): bool|string
     {
         $request->validate([
-                               'name' => 'required',
-                           ]);
-        $travelAgency              = TravelAgency::where('id', $id)->first();
-        $travelAgency->name        = $request->name;
+            'name' => 'required',
+        ]);
+        $travelAgency = TravelAgency::where('id', $id)->first();
+        $travelAgency->name = $request->name;
         $travelAgency->traveler_id = auth()->user()->traveler_id;
         $travelAgency->save();
 

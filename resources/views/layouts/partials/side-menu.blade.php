@@ -32,6 +32,7 @@
                 ['route' => 'required-documents.index','is' => 'required-documents*','img' => '/theme/22.svg','label' => 'Required Documents',],
                 ['route' => 'compare', 'is' => 'compare*', 'img' => '/theme/15.svg', 'label' => 'Compare'],
                 ['route' => 'travelers.index','is' => 'travelers*','img' => '/theme/13.svg','label' => 'Travelers',],
+                ['route' => 'default-documents','is' => 'default-documents*','img' => '/theme/16.svg','label' => 'Default Documents'],
                 ['route' => 'service-types.index','is' => 'service-types*','img' => '/theme/13.svg','label' => 'Service Types',],
                 ['route' => 'profile.edit','is' => 'profile*','img' => '/theme/7.svg','label' => 'Profile',],
                 ['route' => 'traveler.profile','is' => 'traveler-profile','img' => '/theme/15.svg','label' => 'My Travelers',],
@@ -40,10 +41,11 @@
 
         @foreach ($menuItems as $item)
             @php
-                $hasAccess = auth()->user()->can($item['route']);
-                $isActive = Request::is($item['is']) ? 'bg-success text-white' : '';
-                $customClass = $item['class'] ?? '';
-                $url = route($item['route']);
+                                $hasAccess = auth()->user()->can($item['route']);
+                                // dd($hasAccess);
+                                $isActive = Request::is($item['is']) ? 'bg-success text-white' : '';
+                                $customClass = $item['class'] ?? '';
+                                $url = route($item['route']);
             @endphp
             @if ($hasAccess)
                 <li>
