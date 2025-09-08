@@ -40,7 +40,6 @@ class InvoiceController extends Controller
     {
         $invoices = Invoice::with(['client', 'travelAgency', 'payments.paymentMode'])->orderByDesc('id')->paginate(20);
         $prefix   = Invoice::PREFIX;
-
         return view('invoice.index', compact('invoices', 'prefix'));
     }
 
@@ -95,6 +94,7 @@ class InvoiceController extends Controller
         $travelAgencies = TravelAgency::all();
         $client         = Client::find($clint_id);
         $paymentModes   = PaymentMode::all();
+
 
         return view('invoice.create', compact('travelAgencies', 'client', 'paymentModes'));
     }

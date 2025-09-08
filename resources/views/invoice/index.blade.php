@@ -130,13 +130,14 @@
                                 <a href="{{route("downloadInvoice",["invoice_id"=>$invoice->id])}}"
                                    class="btn btn-info btn-sm p-1  m-1">Download </a>
                                 @can("invoice.edit")
-                                    <button onclick="editInvoice({{$invoice->id}})"
-                                            class="btn btn-primary btn-sm p-1  m-1">Edit
+                                    <button class="btn btn-primary btn-sm p-1 m-1 edit-invoice" data-id="{{ $invoice->id }}">
+                                        Edit
                                     </button>
+
                                 @endcan
                                 @can("invoice.delete")
-                                    <button onclick="deleteInvoice({{$invoice->id}})"
-                                            class="btn btn-danger btn-sm p-1 m-1">Delete
+                                    <button class="btn btn-danger btn-sm p-1 m-1 delete-invoice" data-id="{{ $invoice->id }}">
+                                        Delete
                                     </button>
                                 @endcan
                                 <a href="{{route("payments",["invoice_id"=>$invoice->id])}}"
@@ -181,124 +182,13 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger" onclick="confirmDeletePartner(this.value)" value=""
-                            id="confirmDeleteBtn">Delete
-                    </button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn" >Delete</button>
+
+
                 </div>
             </div>
         </div>
     </div>
 
 @endsection
-@section('scripts')
-
-    <script>
-        $(function () {
-
-            var start = moment().subtract(29, "days");
-            var end   = moment();
-
-            function cb(start, end) {
-                $("#invoiceDateRange span").html(start.format("MMMM D, YYYY") + " - " + end.format("MMMM D, YYYY"));
-                $("#invoiceDate").val(start.format("MMMM D, YYYY") + " - " + end.format("MMMM D, YYYY"));
-            }
-
-            $("#invoiceDateRange").daterangepicker({
-                startDate : start,
-                endDate   : end,
-                ranges    : {
-                    "Today"        : [moment(), moment()],
-                    "Yesterday"    : [moment().subtract(1, "days"), moment().subtract(1, "days")],
-                    "Last 7 Days"  : [moment().subtract(6, "days"), moment()],
-                    "Last 30 Days" : [moment().subtract(29, "days"), moment()],
-                    "This Month"   : [moment().startOf("month"), moment().endOf("month")],
-                    "Last Month"   : [moment().subtract(1, "month").startOf("month"), moment().subtract(1, "month").endOf("month")]
-                }
-            }, cb);
-
-            cb(start, end);
-
-        });
-
-        $(function () {
-
-            var start = moment().subtract(29, "days");
-            var end   = moment();
-
-            function cb(start, end) {
-                $("#createdDateRange span").html(start.format("MMMM D, YYYY") + " - " + end.format("MMMM D, YYYY"));
-                $("#createdDate").val(start.format("MMMM D, YYYY") + " - " + end.format("MMMM D, YYYY"));
-            }
-
-            $("#createdDateRange").daterangepicker({
-                startDate : start,
-                endDate   : end,
-                ranges    : {
-                    "Today"        : [moment(), moment()],
-                    "Yesterday"    : [moment().subtract(1, "days"), moment().subtract(1, "days")],
-                    "Last 7 Days"  : [moment().subtract(6, "days"), moment()],
-                    "Last 30 Days" : [moment().subtract(29, "days"), moment()],
-                    "This Month"   : [moment().startOf("month"), moment().endOf("month")],
-                    "Last Month"   : [moment().subtract(1, "month").startOf("month"), moment().subtract(1, "month").endOf("month")]
-                }
-            }, cb);
-
-            cb(start, end);
-
-        });
-
-        const editInvoice = (id) => {
-            $.ajax({
-                type    : "GET",
-                url     : "{{ url('/')}}/invoice/" + id + "/edit",
-                success : function (resp) {
-                    $("#updateInvoiceModal .modal-content").html(resp);
-                    $("#updateInvoiceModal").modal("show");
-                }
-            });
-        };
-
-        const updateInvoice = (id) => {
-            let form     = $("#updateInvoiceForm");
-            let formData = new FormData(form[0]);
-            $.ajax({
-                type        : "post",
-                url         : "{{ url('/')}}/invoice/" + id + "/update",
-                data        : formData,
-                processData : false,
-                contentType : false,
-                success     : function (resp) {
-                    resp = JSON.parse(resp);
-                    displayMessages(resp.message);
-                    $("#updateInvoiceModal").modal("hide");
-                    // getListing();
-                }
-            });
-        };
-
-        const deleteInvoice        = (id) => {
-            $("#confirmDeleteModal #confirmDeleteBtn").val(id);
-            $("#confirmDeleteModal").modal("show");
-        };
-        const confirmDeletePartner = (id) => {
-            $.ajax({
-                type     : "DELETE",
-                url      : "{{ url('/') }}/invoice/" + id + "/delete",
-                data     : {
-                    _token : "{{ csrf_token() }}"
-                },
-                dataType : "json",
-                success  : function (resp) {
-                    $("#confirmDeleteModal").modal("hide");
-                    displayMessages(resp.message);
-                    // Refresh the page after deletion
-                    window.location.reload();
-                }
-            });
-        };
-
-        $(document).ready(function () {
-            getListing();
-        });
-    </script>
-@endsection
+@vite(['resources/js/dashboard/invoice.js'])

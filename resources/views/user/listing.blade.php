@@ -16,13 +16,13 @@
             @endif
             <td>
                 @can("user.edit")
-                    <button onclick="editUser({{$user->id}})" class="btn btn-primary btn-sm m-1 rounded-pill">Edit</button>
+                    <button class="btn btn-primary btn-sm m-1 rounded-pill edit-user-btn" data-id="{{ $user->id }}">Edit</button>
                 @endcan
                 @can("user.details")
                     <a href="{{route("user.details",["id"=>$user->id])}}" class="btn btn-info btn-sm m-1 rounded-pill">Details</a>
                 @endcan
                 @can("user.destroy")
-                    <button onclick="deleteUser({{$user->id}})" class="btn btn-danger btn-sm rounded-pill">Delete</button>
+                    <button class="btn btn-danger btn-sm rounded-pill delete-user-btn" data-id="{{ $user->id }}">Delete</button>
                 @endcan
             </td>
         </tr>

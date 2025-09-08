@@ -10,35 +10,31 @@
             Manage your permissions here.
         </div>
 
-        <div class="mt-2">
-            @include('layouts.partials.messages')
-        </div>
-
         <table class="table table-striped">
             <thead>
-                <tr>
-                    <th scope="col" width="15%">Name</th>
-                    <th scope="col">Guard</th>
-                    <th scope="col" width="1%"></th>
-                </tr>
+            <tr>
+                <th scope="col" width="15%">Name</th>
+                <th scope="col">Guard</th>
+                <th scope="col" width="1%"></th>
+            </tr>
             </thead>
             <tbody>
-                @foreach ($permissions as $permission)
-                    <tr>
-                        <td>{{ $permission->name }}</td>
-                        <td>{{ $permission->guard_name }}</td>
-                        <td>
-                            <form action="{{ route('permissions.destroy', $permission->id) }}" method="POST" style="display:inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm"
-                                        onclick="return confirm('Delete this permission?')">
-                                    Delete
-                                </button>
-                            </form>
-                        </td>
-                    </tr>
-                @endforeach
+            @foreach ($permissions as $permission)
+                <tr>
+                    <td>{{ $permission->name }}</td>
+                    <td>{{ $permission->guard_name }}</td>
+                    <td>
+                        <form action="{{ route('permissions.destroy', $permission->id) }}" method="POST" style="display:inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Delete this permission?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            @endforeach
             </tbody>
         </table>
     </div>

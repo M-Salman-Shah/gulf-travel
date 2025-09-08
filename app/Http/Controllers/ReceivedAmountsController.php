@@ -26,6 +26,20 @@ class ReceivedAmountsController extends Controller
     {
         $receivedAmounts = ReceivedAmounts::paginate(20);
 
+        return view("receivedAmounts.index", ['receivedAmounts' => $receivedAmounts]);
+    } /**
+ * Show the form for creating a new resource.
+ */
+    //    public function create() : View
+    //    {
+    //        //
+    //    }
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
         return view('receivedAmounts.index', ['receivedAmounts' => $receivedAmounts]);
     }
 

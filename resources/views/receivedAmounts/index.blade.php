@@ -1,12 +1,14 @@
 @extends('layouts.web-master')
 @section('title','Received Amounts')
 @section('content')
+
+
     <div class="content">
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h5 class="mb-0">Received Amount</h5>
                 @can('receivedAmount.edit')
-                    <button onclick="editReceivedAmount(0,'/edit')" class="btn btn-primary">
+                    <button id="add-new-received-amount-button" class="btn btn-primary">
                         Add New Received Amounts
                     </button>
                 @endcan
@@ -52,13 +54,18 @@
                             <td>{{$receivedAmount->date}}</td>
                             <td>
                                 @can("receivedAmount.edit")
-                                    <button onclick="editReceivedAmount({{$receivedAmount->id}},'/edit')" class="btn btn-primary btn-sm m-1 rounded-pill">Edit
+                                    <button class="btn btn-warning  rounded-pill  edit-received-amount"
+                                            data-id="{{ $receivedAmount->id }}">
+                                        Edit
                                     </button>
                                 @endcan
                                 @can("receivedAmount.destroy")
-                                    <button onclick="deleteReceivedAmount({{$receivedAmount->id}})" class="btn btn-danger btn-sm rounded-pill">Delete
+                                    <button class="btn btn-danger btn-sm rounded-pill delete-received-amount"
+                                            data-id="{{ $receivedAmount->id }}">
+                                        Delete
                                     </button>
                                 @endcan
+
                             </td>
                         </tr>
                     @endforeach
@@ -97,7 +104,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger" onclick="confirmDeleteReceivedAmount(this.value)" value=""
+                    <button type="button" class="btn btn-danger" value=""
                             id="confirmDeleteBtn">Delete
                     </button>
                 </div>
@@ -106,81 +113,6 @@
     </div>
 @endsection
 
-@section('scripts')
-    <script>
-        $(function () {
-            var start = moment().subtract(29, 'days');
-            var end = moment();
-            function cb(start, end) {
-                $('#receivedAmountsDateRange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
-                $('#receivedAmountsDate').val(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
-            }
-            $('#receivedAmountsDateRange').daterangepicker({
-                startDate: start,
-                endDate: end,
-                ranges: {
-                    'Today': [moment(), moment()],
-                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-                    'This Month': [moment().startOf('month'), moment().endOf('month')],
-                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
-                }
-            }, cb);
-            cb(start, end);
-        });
-
-        const editReceivedAmount = (id,action) => {
-            $.ajax({
-                type: "GET",
-                url: "{{ url('/')}}/receivedAmount/" + id + action,
-                success: function (resp) {
-                    $("#updateReceivedAmountsModal .modal-content").html(resp);
-                    $("#updateReceivedAmountsModal").modal("show");
-                },
-            });
-        }
-
-        const updateReceivedAmount = (id) => {
-            let form = $("#updateReceivedAmountsForm");
-            let formData = new FormData(form[0]);
-            $.ajax({
-                type: "post",
-                data: formData,
-                processData: false,
-                contentType: false,
-                url: "{{ url('/')}}/receivedAmount/" + id + "/update",
-                success: function (resp) {
-                    resp = JSON.parse(resp);
-                    displayMessages(resp.message);
-                    $("#updateReceivedAmountsModal").modal("hide");
-                    location.reload();
-                },
-            });
-        }
-
-        const deleteReceivedAmount = (id) => {
-            $("#confirmDeleteModal #confirmDeleteBtn").val(id);
-            $("#confirmDeleteModal").modal("show");
-        }
-        const confirmDeleteReceivedAmount = (id) => {
-            $.ajax({
-                type: "DELETE",
-                url: "{{ url('/') }}/receivedAmount/" + id + "/destroy",
-                data: {
-                    _token: "{{ csrf_token() }}"
-                },
-                dataType: 'json',
-                success: function (resp) {
-                    $("#confirmDeleteModal").modal("hide");
-                    displayMessages(resp.message)
-                    location.reload();
-                },
-            });
-        }
-    </script>
-@endsection
-
-
+@vite(['resources/js/dashboard/receivedAmounts.js'])
 
 

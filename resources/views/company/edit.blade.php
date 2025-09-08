@@ -1,4 +1,4 @@
-<form action="javascript:void(0)" onsubmit="updateCompany({{$company->id??0}})" id="updateCompanyForm" method="POST">
+<form action="javascript:void(0)"  id="updateCompanyForm" method="POST">
     <div class="modal-header">
         <h5 class="modal-title" id="exampleModalLongTitle">{{$id?'Update':'Add'}} Company</h5>
     </div>
@@ -7,6 +7,7 @@
         @csrf
         <div class="row">
             <div class="col-md-6 col-sm-12">
+
                 <div class="form-group">
                     <label for="name">Name</label>
                     <input type="text" name="name" id="name" class="form-control" value="{{ $company->name??'' }}" required>

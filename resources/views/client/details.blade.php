@@ -68,7 +68,14 @@
                                     @endif
                                 </div>
                                 <div class="card-footer bg-secondary">
-                                    <button onclick="showForm('{{$document['column']}}', '{{$document['title']}}')" class="btn btn-warning" title="Edit"><i class="fas fa-edit"></i></button>
+                                    <button id="edit-btn-{{$document['column']}}"
+                                            data-column="{{$document['column']}}"
+                                            data-label="{{$document['title']}}"
+                                            class="btn btn-warning edit-btn"
+                                            title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+
                                 </div>
                             </div>
                         </div>
@@ -124,32 +131,4 @@
     </div>
 
 @endsection
-@section('scripts')
-    <script>
-        function showForm(column, label) {
-            // column-name
-            document.getElementById("column-name").setAttribute("value", column);
-            // label
-            document.getElementById("file-label").innerText = label;
-            // Show the modal
-            $("#updateDocumentModal").modal("show");
-        }
-
-        const uploadFile = (id) => {
-            let form     = document.getElementById("uploadFileForm");
-            // let form = $("#uploadFileForm");
-            let formData = new FormData(form);
-            $.ajax({
-                type        : "post",
-                url         : "{{ url('/')}}/client/" + id + "/file-upload",
-                data        : formData,
-                processData : false,
-                contentType : false,
-                success     : function (resp) {
-                    resp = JSON.parse(resp);
-                    displayMessages(resp.message);
-                }
-            });
-        };
-    </script>
-@endsection
+@vite(['resources/js/dashboard/client.js'])

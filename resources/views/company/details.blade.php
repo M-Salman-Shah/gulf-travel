@@ -100,29 +100,5 @@
     </div>
 </div>
 <script>
-    function showForm(column, label) {
-        // column-name
-        document.getElementById("column-name").setAttribute("value", column);
-        // label
-        document.getElementById("file-label").innerText = label;
-        // Show the modal
-        $("#updateDocumentModal").modal("show");
-    }
 
-    const uploadFile = (id) => {
-        let form     = document.getElementById("uploadFileForm");
-        // let form = $("#uploadFileForm");
-        let formData = new FormData(form);
-        $.ajax({
-            type        : "post",
-            url         : "{{ url('/')}}/client/" + id + "/file-upload",
-            data        : formData,
-            processData : false,
-            contentType : false,
-            success     : function (resp) {
-                resp = JSON.parse(resp);
-                displayMessages(resp.message);
-            }
-        });
-    };
 </script>

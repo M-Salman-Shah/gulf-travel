@@ -6,9 +6,11 @@
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h5 class="mb-0">Partner</h5>
-                <button class="btn btn-primary" onclick="showModal('#addPartnerModal')">
+
+                <button class="btn btn-primary" id="open-add-partner">
                     Add Partner
                 </button>
+
             </div>
             <div class="card-body">
                 <table class="table table-hover table-bordered  ">
@@ -35,7 +37,7 @@
          aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
-                <form action="javascript:void(0)" onsubmit="addPartner()" id="addPartnerForm" method="POST">
+                <form action="javascript:void(0)" id="addPartnerForm" method="POST">
                     <div class="modal-header">
                         <h5 class="modal-title" id="exampleModalLongTitle">Add Partner</h5>
                     </div>
@@ -62,8 +64,8 @@
 
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary" id="submit-btn" disabled>Add Partner</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary"  id="add-new-partner-button" disabled>Add new Partner</button>
                     </div>
                 </form>
             </div>
@@ -92,133 +94,11 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger" onclick="confirmDeletePartner(this.value)" value="" id="confirmDeleteBtn">Delete</button>
+                    <button type="button" class="btn btn-danger" value="" id="confirmDeleteBtn">Delete</button>
                 </div>
             </div>
         </div>
     </div>
 
 @endsection
-@section('scripts')
-    <script>
-        const showModal = (selector) => {    // here  "selector" is a variable stores id of the Model.
-            $(selector).modal("show");
-        }
-        const getListing = () => {
-
-            $.ajax({
-                type: "GET",
-                url: "{{ route('partnerListing') }}",
-                data: {},
-                success: function (resp) {
-                    $("#listing").html(resp);
-                },
-                error: function (data) {
-                    alert("Ajax Fail request")
-                }
-            });
-        }
-
-        const deletePartner = (id) => {
-            $("#confirmDeleteModal #confirmDeleteBtn").val(id);
-            $("#confirmDeleteModal").modal("show");
-        }
-        const confirmDeletePartner = (id) => {
-            $.ajax({
-                type: "DELETE",
-                url: "{{ url('/') }}/partner/" + id + "/delete",
-                data: {
-                    _token: "{{ csrf_token() }}"
-                },
-                dataType: 'json',
-                success: function (resp) {
-                    $("#confirmDeleteModal").modal("hide");
-                    // resp = JSON.parse(resp);
-                    displayMessages(resp.message)
-                    getListing();
-                },
-            });
-        }
-
-        const addPartner = () => {
-            let form = $("#addPartnerForm");
-            let formData = new FormData(form[0]);
-            $.ajax({
-                type: "post",
-                url: "{{ url('/partner/store') }}",
-                data: formData,
-                processData: false,
-                contentType: false,
-                success: function (resp) {
-                    resp = JSON.parse(resp);
-                    $("#addPartnerModal").modal("hide");
-                    $("#addPartnerForm")[0].reset();
-                    displayMessages(resp.message);
-                    getListing();
-                },
-            });
-
-        }
-
-        const editPartner = (id) => {
-            $.ajax({
-                type: "GET",
-                url: "{{ url('/') }}/partner/" + id + "/edit",
-                data: {},
-                success: function (resp) {
-                    $("#updatePartnerModal .modal-content").html(resp);
-                    $("#updatePartnerModal").modal("show");
-                },
-            });
-        }
-
-        const updatePartner = (id) => {
-            let form = $("#updatePartnerForm");
-            let formData = new FormData(form[0]);
-            $.ajax({
-                type: "post",
-                url: "{{ url('/') }}/partner/" + id + "/update",
-                data: formData,
-                processData: false,
-                contentType: false,
-                success: function (resp) {
-                    resp = JSON.parse(resp);
-                    $("#updatePartnerModal").modal("hide");
-                    getListing();
-                    displayMessages(resp.message);
-                },
-            });
-        }
-
-        $(document).ready(function () {
-            getListing();
-        });
-
-        $(document).ready(function() {
-            $('#email').focusout(function() {
-                let email = $(this).val();
-
-                $.ajax({
-                    url: '{{route('checkPartnerEmail')}}',
-                    method: 'POST',
-                    data: {
-                        email: email,
-                        _token: $('meta[name="csrf-token"]').attr('content')
-                    },
-                    success: function(response) {
-                        if(response.exists) {
-                            $('#email-error').show();  // Show error message
-                            $('#submit-btn').prop('disabled', true);  // Disable submit button
-                        } else {
-                            $('#email-error').hide();  // Hide error message
-                            $('#submit-btn').prop('disabled', false); // Enable submit button
-                        }
-                    }
-                });
-            });
-        });
-
-
-    </script>
-@endsection
-
+@vite(['resources/js/dashboard/partner.js'])

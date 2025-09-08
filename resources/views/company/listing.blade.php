@@ -14,14 +14,23 @@
                 <a href="{{asset(STORAGE . $company->license)}}" class="text-info text-decoration-none" title="License" target="_blank">License</a> <br>
             @endif
             @if($company->establishment_card)
-                <a href="{{asset(STORAGE . $company->establishment_card)}}"  class="text-info text-decoration-none" target="_blank" title="Est_Card">Establishment Card</a> <br>
+                <a href="{{asset(STORAGE . $company->establishment_card)}}" class="text-info text-decoration-none" target="_blank" title="Est_Card">Establishment Card</a> <br>
             @endif
         </td>
 
         <td>
-            <button onclick="companyDocuments({{$company->id}})" class="btn btn-secondary btn-sm m-1">Documents</button>
-            <button onclick="editCompany({{$company->id}})" class="btn btn-primary btn-sm m-1">Edit</button>
-            <button onclick="deleteCompany({{$company->id}})" class="btn btn-danger btn-sm">Delete</button>
+            <button class="btn btn-secondary btn-sm m-1 company-documents-btn" data-id="{{ $company->id }}">
+                Documents
+            </button>
+
+            <button class="btn btn-primary btn-sm m-1 edit-company-btn" data-id="{{ $company->id }}">
+                Edit
+            </button>
+
+            <button class="btn btn-danger btn-sm delete-company-btn" data-id="{{ $company->id }}">
+                Delete
+            </button>
+
         </td>
     </tr>
 @endforeach
