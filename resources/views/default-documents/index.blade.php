@@ -183,10 +183,19 @@
                 processData: false,
                 contentType: false,
                 success: function (resp) {
-                    resp = JSON.parse(resp);
-                    $("#addDefaultDocumentsForm").modal("hide");
+                    let data = resp;
+
+                    if (typeof resp === "string") {
+                        let jsonStart = resp.indexOf("{");
+                        if (jsonStart !== -1) {
+                            data = JSON.parse(resp.substring(jsonStart));
+                        }
+                    }
+
+                    $("#addDefaultDocuments").modal("hide");
                     $("#addDefaultDocumentsForm")[0].reset();
-                    displayMessages(resp.message);
+
+                    displayMessages(data.message);
                     getListing();
                 },
             });
