@@ -61,6 +61,7 @@ class RequiredDocumentController extends Controller
                                'name'                 => 'required|string|max:255',
                                'service_type_id'      => 'nullable|exists:service_types,id',
                                'dashboard_section_id' => 'nullable|exists:dashboard_sections,id',
+                               'sort_order'           => 'nullable|integer',
                            ]);
         $requestData                = $request->all();
         $requestData['traveler_id'] = auth()->user()->traveler_id; // 🔐 Ensure tenant separation
@@ -98,8 +99,8 @@ class RequiredDocumentController extends Controller
         $request->validate([
                                'name'                 => 'required|string|max:255',
                                'service_type_id'      => 'nullable|exists:service_types,id',
-                               'traveler_id'          => 'nullable|exists:travelers,id',
                                'dashboard_section_id' => 'nullable|exists:dashboard_sections,id',
+                               'sort_order'           => 'nullable|integer',
                            ]);
         $requiredDocument->update($request->all());
 

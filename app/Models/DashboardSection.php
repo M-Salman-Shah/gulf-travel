@@ -1,8 +1,8 @@
 <?php
-declare(strict_types=1);
-
+declare(strict_types = 1);
 namespace App\Models;
 
+use App\Traits\BelongsToTraveler;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class DashboardSection extends BaseModel
 {
     use HasFactory;
+    use BelongsToTraveler;
 
     /**
      * The attributes that are mass assignable.
@@ -29,6 +30,7 @@ class DashboardSection extends BaseModel
         'name',
         'service_type_id',
         'traveler_id',
+        'sort_order',
     ];
 
     /**

@@ -10,7 +10,6 @@
             <form action="{{ route('required-documents.store') }}" method="POST">
                 @csrf
                 @include('required-documents._form')
-                <button type="submit" class="btn btn-primary mt-4">Save</button>
             </form>
         </div>
     </div>

@@ -27,8 +27,12 @@ class DashboardSectionController extends Controller
      */
     public function store(Request $request): JsonResponse
     {
-        $request->validate(['name' => 'required|string|max:255']);
-        $section = DashboardSection::create(['name' => $request->name]);
+        $request->validate(['name' => 'required|string|max:255', 'sort_order' => 'nullable|integer',]);
+        $section = DashboardSection::create([
+                                                'name'        => $request->name,
+                                                'sort_order'  => $request->sort_order,
+                                                'traveler_id' => auth()->user()->traveler_id // 🔐 Ensure tenant separation
+                                            ]);
 
         return response()->json(['section' => $section]);
     }
