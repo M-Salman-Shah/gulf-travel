@@ -6,8 +6,10 @@ use App\Models\BaseModel;
 use App\Models\ServiceType;
 use App\Models\Traveler;
 use App\Traits\BelongsToTraveler;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Class DashboardSection
@@ -50,5 +52,32 @@ class DashboardSection extends BaseModel
     public function traveler(): BelongsTo
     {
         return $this->belongsTo(Traveler::class);
+    }
+
+    /**
+     * Function requiredDocuments
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function requiredDocuments(): HasMany
+    {
+        return $this->hasMany(RequiredDocument::class);
+    }
+
+    /**
+     * Function scopeForServiceType
+     *
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @param int|null                              $serviceTypeId
+     *
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeForServiceType(Builder $query, ?int $serviceTypeId): Builder
+    {
+        if ($serviceTypeId) {
+            $query->where('service_type_id', $serviceTypeId);
+        }
+
+        return $query;
     }
 }

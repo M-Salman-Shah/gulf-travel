@@ -132,28 +132,6 @@ class ClientController extends Controller
         return view('client.details', compact('client', 'id', 'documents'));
     }
 
-    public function detailsOLD($id): View
-    {
-        $client    = Client::find($id);
-        $documents = [
-            ['title' => 'ID Card', 'column' => 'id_card_file', 'file' => $client->id_card_file],
-            ['title' => 'Photo', 'column' => 'image', 'file' => $client->image],
-            ['title' => 'Tour Visa', 'column' => 'tour_visa', 'file' => $client->tour_visa],
-            ['title' => 'Passport', 'column' => 'passport_file', 'file' => $client->passport_file],
-            ['title' => 'Resident Visa', 'column' => 'resident_visa', 'file' => $client->resident_visa],
-            ['title' => 'MD', 'column' => 'md', 'file' => $client->md],
-            ['title' => 'ST', 'column' => 'st', 'file' => $client->st],
-            ['title' => 'Labour Card', 'column' => 'labour_card', 'file' => $client->labour_card],
-            ['title' => 'Medical ID', 'column' => 'medical_id', 'file' => $client->medical_id],
-            ['title' => 'Emirates ID', 'column' => 'emirates_id', 'file' => $client->emirates_id],
-            ['title' => 'Degree', 'column' => 'degree', 'file' => $client->degree],
-            ['title' => 'Visa Stamping', 'column' => 'visa_stamping', 'file' => $client->visa_stamping],
-            ['title' => 'Visa Change Status', 'column' => 'visa_change_status', 'file' => $client->visa_change_status],
-        ];
-
-        return view('client.details', ['id' => $id, 'client' => $client, 'documents' => $documents]);
-    }
-
     /**
      * Function update
      *
