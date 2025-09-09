@@ -2,8 +2,8 @@
 declare(strict_types = 1);
 namespace App\Http\Controllers;
 
-use App\Models\DashboardSection;
-use App\Models\RequiredDocument;
+use App\Models\Documents\DashboardSection;
+use App\Models\Documents\RequiredDocument;
 use App\Models\ServiceType;
 use App\Models\Traveler;
 use Illuminate\Contracts\View\View;
@@ -73,7 +73,7 @@ class RequiredDocumentController extends Controller
     /**
      * Function edit
      *
-     * @param \App\Models\RequiredDocument $requiredDocument
+     * @param \App\Models\Documents\RequiredDocument $requiredDocument
      *
      * @return \Illuminate\Contracts\View\View
      */
@@ -89,8 +89,8 @@ class RequiredDocumentController extends Controller
     /**
      * Function update
      *
-     * @param \Illuminate\Http\Request     $request
-     * @param \App\Models\RequiredDocument $requiredDocument
+     * @param \Illuminate\Http\Request               $request
+     * @param \App\Models\Documents\RequiredDocument $requiredDocument
      *
      * @return \Illuminate\Http\RedirectResponse
      */
@@ -110,7 +110,7 @@ class RequiredDocumentController extends Controller
     /**
      * Function destroy
      *
-     * @param \App\Models\RequiredDocument $requiredDocument
+     * @param \App\Models\Documents\RequiredDocument $requiredDocument
      *
      * @return \Illuminate\Http\RedirectResponse
      */

@@ -2,11 +2,13 @@
 declare(strict_types = 1);
 namespace App\Models;
 
+use App\Models\Documents\Document;
 use App\Traits\BelongsToTraveler;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 /**
  * @property int                                                                                      $id
@@ -215,6 +217,16 @@ class Client extends BaseModel
         }
 
         return $query;
+    }
+
+    /**
+     * Function documents
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     */
+    public function documents(): MorphMany
+    {
+        return $this->morphMany(Document::class, 'documentable');
     }
 
     /**

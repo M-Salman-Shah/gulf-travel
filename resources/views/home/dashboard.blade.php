@@ -12,10 +12,10 @@
                 <h5 class="mb-0">Welcome Home</h5>
                 <div>
                     <div class="dropdown d-inline">
-                        <button class="btn btn-light btn-sm dropdown-toggle fw-bolder dashboard-menu-color" type="button" id="serviceTypeDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <button class="btn btn-light btn-sm dropdown-toggle fw-bolder dashboard-menu-color mr-2" type="button" id="serviceTypeDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                             Service Type
                         </button>
-                        <ul class="dropdown-menu" aria-labelledby="serviceTypeDropdown">
+                        <ul class="dropdown-menu " aria-labelledby="serviceTypeDropdown">
                             @foreach($serviceTypes as $serviceType)
                                 <li>
                                     <a class="dropdown-item fw-bolder dashboard-menu-color  {{ $serviceTypeId == $serviceType->id ? 'bg-info' : '' }}"
@@ -26,7 +26,7 @@
                             @endforeach
                         </ul>
                     </div>
-                    <a href="{{ route('profile.edit') }}" class="btn btn-light btn-sm ms-3 fw-bolder dashboard-menu-color">Profile</a>
+                    <a href="{{ route('profile.edit') }}" class="btn btn-light btn-sm mr-5 fw-bolder dashboard-menu-color">Profile</a>
                 </div>
             </div>
             <div class="card-body p-0">

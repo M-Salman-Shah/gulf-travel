@@ -1,9 +1,10 @@
-<form action="javascript:void(0)" id="updateClientForm" method="POST">
+<form action="javascript:void(0)"  id="updateClientForm" method="POST">
     <div class="modal-header">
         <h5 class="modal-title" id="exampleModalLongTitle">{{$id?'Update':'Add'}} Client</h5>
     </div>
     <div class="modal-body">
         @csrf
+        <input type="hidden" id="client_id" value="{{$client->id??0}}" >
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="form-group">

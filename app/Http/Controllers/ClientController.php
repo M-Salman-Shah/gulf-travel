@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use App\Models\Company;
+use App\Models\Documents\Document;
+use App\Models\Documents\RequiredDocument;
 use App\Models\ServiceType;
 use App\Models\TravelAgency;
 use Carbon\Carbon;
@@ -44,9 +46,16 @@ class ClientController extends Controller
         return view('client.index', ['clients' => $clients]);
     }
 
-    public function clientListing() {
+    /**
+     * Function clientListing
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function clientListing(): View
+    {
         $clients = Client::all();
-        return( view( 'client.listing', ['clients' => $clients] ) );
+
+        return view('client.listing', ['clients' => $clients]);
     }
 
     /**
@@ -100,6 +109,30 @@ class ClientController extends Controller
      * @return \Illuminate\Contracts\View\View
      */
     public function details($id): View
+    {
+        $client            = Client::with('documents')->find($id);
+        $documents         = [];
+        $requiredDocuments = RequiredDocument::all();
+        foreach ($requiredDocuments as $reqDoc) {
+            $document = [
+                'id'                   => null,
+                'title'                => $reqDoc->name,
+                'file'                 => '',
+                'required_document_id' => $reqDoc->id,
+            ];
+            foreach ($client->documents as $cd) {
+                if ($cd->required_document_id == $reqDoc->id) {
+                    $document['id']   = $cd->id;
+                    $document['file'] = $cd->file_path;
+                }
+            }
+            $documents[] = $document;
+        }
+
+        return view('client.details', compact('client', 'id', 'documents'));
+    }
+
+    public function detailsOLD($id): View
     {
         $client    = Client::find($id);
         $documents = [
@@ -167,17 +200,30 @@ class ClientController extends Controller
      */
     public function fileUpload(Request $request, int $id): Application | Redirector | RedirectResponse
     {
-        $client = Client::find($id);
+        $request->validate([
+                               'file'                 => 'required|file',
+                               'document_id'          => 'nullable|exists:documents,id',
+                               'required_document_id' => 'nullable|exists:required_documents,id',
+                           ]);
+        $client = Client::findOrFail($id);
         if ($request->hasFile('file')) {
-            $column      = $request->input('column_name');
-            $oldFilePath = $client->{$column};
-            $newFilePath = uploadFile(
-                $request->file('file'),
-                $oldFilePath
-            );
-            $client->setAttribute($column, $newFilePath);
-            $client->save();
-            $message = $id ? 'File updated successfully!' : 'File added successfully!';
+            $documentId = $request->input('document_id');
+            if ($documentId) {
+                $document    = Document::findOrFail($documentId);
+                $oldFilePath = $document->file_path ?? '';
+                $newFilePath = uploadFile($request->file('file'), $oldFilePath);
+                $document->update([
+                                      'file_path' => $newFilePath,
+                                  ]);
+                $message = 'File updated successfully!';
+            } else {
+                $newFilePath = uploadFile($request->file('file'));
+                $client->documents()->create([
+                                                 'file_path'            => $newFilePath,
+                                                 'required_document_id' => $request->required_document_id,
+                                             ]);
+                $message = 'File added successfully!';
+            }
         } else {
             $message = 'File is not uploaded';
         }

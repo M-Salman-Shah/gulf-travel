@@ -1,7 +1,10 @@
 <?php
 declare(strict_types = 1);
-namespace App\Models;
+namespace App\Models\Documents;
 
+use App\Models\BaseModel;
+use App\Models\ServiceType;
+use App\Models\Traveler;
 use App\Traits\BelongsToTraveler;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
