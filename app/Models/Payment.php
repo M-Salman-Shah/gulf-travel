@@ -107,15 +107,19 @@ class Payment extends BaseModel
      * Function scopeForServiceType
      *
      * @param \Illuminate\Database\Eloquent\Builder $query
-     * @param int|null                              $serviceTypeId
+     * @param                                       $serviceTypeIds
      *
      * @return mixed
      */
-    public function scopeForServiceType(Builder $query, ?int $serviceTypeId): Builder
+    public function scopeForServiceType(Builder $query, $serviceTypeIds): Builder
     {
-        if ($serviceTypeId) {
-            $query->whereHas('invoice.client', function (Builder $q) use ($serviceTypeId) {
-                $q->where('service_type_id', $serviceTypeId);
+        if ($serviceTypeIds) {
+            $query->whereHas('invoice.client', function (Builder $q) use ($serviceTypeIds) {
+                if (is_array($serviceTypeIds) && count($serviceTypeIds) > 0) {
+                    $q->whereIn('service_type_id', $serviceTypeIds);
+                } elseif ($serviceTypeIds) {
+                    $q->where('service_type_id', $serviceTypeIds);
+                }
             });
         }
 

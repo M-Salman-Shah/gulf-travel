@@ -112,16 +112,19 @@ class HomeController extends Controller
             $showWelcomeMessage = false;
         }
         // Read service type from query or cookie
-        $serviceTypeId = $request->query('service_type_id', Cookie::get('service_type_id'));
+        $serviceTypeIds = $request->query('service_type_id', Cookie::get('service_type_id'));
         if ($request->has('service_type_id')) {
-            Cookie::queue('service_type_id', $serviceTypeId, 60 * 24 * 30); // 30 days
+            $serviceTypeIds = (array)$request->query('service_type_id');
+            Cookie::queue('service_type_id', json_encode($serviceTypeIds), 60 * 24 * 30);
+        } else {
+            $serviceTypeIds = $serviceTypeIds ? json_decode($serviceTypeIds, true) : [];
         }
         // ===== CLIENT STATS =====
-        $clientQuery  = Client::forServiceType($serviceTypeId);
+        $clientQuery  = Client::forServiceType($serviceTypeIds);
         $totalClients = (clone $clientQuery)->count();
         // ===== PAYMENTS =====
-        $totalPayments = Invoice::forServiceType($serviceTypeId)->sum('total_amount');
-        $totalReceived = Payment::forServiceType($serviceTypeId)->sum('amount');
+        $totalPayments = Invoice::forServiceType($serviceTypeIds)->sum('total_amount');
+        $totalReceived = Payment::forServiceType($serviceTypeIds)->sum('amount');
         $totalDue      = $totalPayments - $totalReceived;
         // ===== VISA EXPIRY =====
         $currentDate         = Carbon::now();
@@ -129,11 +132,12 @@ class HomeController extends Controller
         $expiringClientsVisa = (clone $clientQuery)->whereBetween('visa_expiry_date', [$currentDate->toDateString(), $sevenDaysLater->toDateString()])->count();
         $expiredClientsVisa  = (clone $clientQuery)->where('visa_expiry_date', '<', $currentDate->toDateString())->count();
         // ===== REQUIRED DOCUMENTS GROUPED BY SECTIONS =====
-        $sections   = DashboardSection::forServiceType($serviceTypeId)->with([
-                                                                                 'requiredDocuments' => function ($query) use ($serviceTypeId) {
-                                                                                     $query->orderBy('sort_order');
-                                                                                 }
-                                                                             ])->orderBy('sort_order')->get();
+        //        $sections   = DashboardSection::forServiceType($serviceTypeIds)->with([
+        //                                                                                 'requiredDocuments' => function ($query){
+        //                                                                                     $query->orderBy('sort_order');
+        //                                                                                 }
+        //                                                                             ])->orderBy('sort_order')->get();
+        $sections   = DashboardSection::forServiceType($serviceTypeIds)->with('requiredDocuments')->orderBy('sort_order')->get();
         $colors     = [
             '#ffadad',
             '#ffd6a5',
@@ -183,7 +187,7 @@ class HomeController extends Controller
                 'showWelcomeMessage',
                 'cards',
                 'serviceTypes',
-                'serviceTypeId'
+                'serviceTypeIds'
             )
         );
     }

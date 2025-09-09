@@ -206,14 +206,16 @@ class Client extends BaseModel
      * Function scopeForServiceType
      *
      * @param \Illuminate\Database\Eloquent\Builder $query
-     * @param int|null                              $serviceTypeId
+     * @param                                       $serviceTypeIds
      *
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function scopeForServiceType(Builder $query, ?int $serviceTypeId): Builder
+    public function scopeForServiceType(Builder $query, $serviceTypeIds): Builder
     {
-        if ($serviceTypeId) {
-            $query->where('service_type_id', $serviceTypeId);
+        if (is_array($serviceTypeIds) && count($serviceTypeIds) > 0) {
+            $query->whereIn('service_type_id', $serviceTypeIds);
+        } elseif ($serviceTypeIds) {
+            $query->where('service_type_id', $serviceTypeIds);
         }
 
         return $query;
