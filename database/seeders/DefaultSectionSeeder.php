@@ -23,16 +23,12 @@ class DefaultSectionSeeder extends Seeder
     public function run(): void
     {
         DB::table('default_sections')->insert([
-                                                  ['name' => 'Overview', 'service_type_id' => 1, 'created_at' => now(), 'updated_at' => now()],
                                                   ['name' => 'Required Documents', 'service_type_id' => 1, 'created_at' => now(), 'updated_at' => now()],
                                                   ['name' => 'Status Overview (pending)', 'service_type_id' => 1, 'created_at' => now(), 'updated_at' => now()],
-                                                  ['name' => 'Overview', 'service_type_id' => 2, 'created_at' => now(), 'updated_at' => now()],
                                                   ['name' => 'Required Documents', 'service_type_id' => 2, 'created_at' => now(), 'updated_at' => now()],
                                                   ['name' => 'Status Overview (pending)', 'service_type_id' => 2, 'created_at' => now(), 'updated_at' => now()],
-                                                  ['name' => 'Overview', 'service_type_id' => 3, 'created_at' => now(), 'updated_at' => now()],
                                                   ['name' => 'Required Documents', 'service_type_id' => 3, 'created_at' => now(), 'updated_at' => now()],
                                                   ['name' => 'Status Overview (pending)', 'service_type_id' => 3, 'created_at' => now(), 'updated_at' => now()],
-                                                  ['name' => 'Overview', 'service_type_id' => 4, 'created_at' => now(), 'updated_at' => now()],
                                                   ['name' => 'Required Documents', 'service_type_id' => 4, 'created_at' => now(), 'updated_at' => now()],
                                                   ['name' => 'Status Overview (pending)', 'service_type_id' => 4, 'created_at' => now(), 'updated_at' => now()],
                                               ]);
