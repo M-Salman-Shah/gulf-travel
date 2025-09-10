@@ -18,13 +18,12 @@
                         </button>
                         <ul class="dropdown-menu p-2" aria-labelledby="serviceTypeDropdown">
                             <form action="{{ route('dashboard') }}" method="GET">
+                                <input type="hidden" name="filters_submitted" value="1">
                                 @foreach($serviceTypes as $serviceType)
                                     <li class="form-check">
-                                        <input class="form-check-input" type="checkbox"
-                                               name="service_type_id[]"
-                                               value="{{ $serviceType->id }}"
-                                            {{ in_array($serviceType->id, $serviceTypeIds ?? []) ? 'checked' : '' }}>
-                                        <label class="form-check-label fw-bolder dashboard-menu-color">
+                                        <input class="form-check-input" type="checkbox" name="service_type_id[]" value="{{ $serviceType->id }}"
+                                            {{ in_array($serviceType->id, $serviceTypeIds ?? []) ? 'checked' : '' }} id="serviceType{{ $serviceType->id }}">
+                                        <label class="form-check-label fw-bolder dashboard-menu-color" for="serviceType{{ $serviceType->id }}">
                                             {{ $serviceType->name }}
                                         </label>
                                     </li>
@@ -70,4 +69,12 @@
             @endforeach
         </div>
     </div>
+    <script>
+        document.querySelectorAll('.dropdown-menu form').forEach((form) => {
+            form.addEventListener('click', function (e) {
+                e.stopPropagation();
+            });
+        });
+    </script>
 @endsection
+

@@ -37,6 +37,25 @@ class DashboardSection extends BaseModel
         'traveler_id',
         'sort_order',
     ];
+    /** @var string[] $colors */
+    public const  COLORS = [
+        '#ffadad',
+        '#ffdbad',
+        '#ffd6a5',
+        '#fdffb6',
+        '#caffbf',
+        '#a0c4ff',
+        '#bdb2ff',
+        '#ffc6ff',
+        '#9bf6ff',
+        '#fdfd96',
+        '#dcedc1',
+        '#ffb6b9',
+        '#f8e1b4',
+        '#ffe4b3',
+        '#fff3e0',
+        '#fce1a7'
+    ];
 
     /**
      * Relationship with ServiceType.

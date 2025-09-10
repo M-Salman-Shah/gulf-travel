@@ -112,12 +112,12 @@ class HomeController extends Controller
             $showWelcomeMessage = false;
         }
         // Read service type from query or cookie
-        $serviceTypeIds = $request->query('service_type_id', Cookie::get('service_type_id'));
-        if ($request->has('service_type_id')) {
-            $serviceTypeIds = (array)$request->query('service_type_id');
+        if ($request->has('filters_submitted')) {
+            $serviceTypeIds = (array)$request->query('service_type_id', []);
             Cookie::queue('service_type_id', json_encode($serviceTypeIds), 60 * 24 * 30);
         } else {
-            $serviceTypeIds = $serviceTypeIds ? json_decode($serviceTypeIds, true) : [];
+            $cookieValue    = Cookie::get('service_type_id');
+            $serviceTypeIds = $cookieValue ? json_decode($cookieValue, true) : [];
         }
         // ===== CLIENT STATS =====
         $clientQuery  = Client::forServiceType($serviceTypeIds);
@@ -132,29 +132,9 @@ class HomeController extends Controller
         $expiringClientsVisa = (clone $clientQuery)->whereBetween('visa_expiry_date', [$currentDate->toDateString(), $sevenDaysLater->toDateString()])->count();
         $expiredClientsVisa  = (clone $clientQuery)->where('visa_expiry_date', '<', $currentDate->toDateString())->count();
         // ===== REQUIRED DOCUMENTS GROUPED BY SECTIONS =====
-        //        $sections   = DashboardSection::forServiceType($serviceTypeIds)->with([
-        //                                                                                 'requiredDocuments' => function ($query){
-        //                                                                                     $query->orderBy('sort_order');
-        //                                                                                 }
-        //                                                                             ])->orderBy('sort_order')->get();
         $sections   = DashboardSection::forServiceType($serviceTypeIds)->with('requiredDocuments')->orderBy('sort_order')->get();
-        $colors     = [
-            '#ffadad',
-            '#ffd6a5',
-            '#fdffb6',
-            '#caffbf',
-            '#a0c4ff',
-            '#bdb2ff',
-            '#ffc6ff',
-            '#9bf6ff',
-            '#fdfd96',
-            '#dcedc1',
-            '#ffb6b9',
-            '#f8e1b4',
-            '#ffe4b3',
-            '#fff3e0',
-            '#fce1a7'
-        ];
+
+        $colors     = DashboardSection::COLORS;
         $cards      = [
             ['title' => 'Overview', 'count' => 'line'],
             ['title' => 'Clients', 'count' => $totalClients, 'bgColor' => '#f8e1b4'],
