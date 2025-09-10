@@ -2,8 +2,8 @@
 declare(strict_types = 1);
 namespace App\Http\Controllers;
 
-use App\Models\DashboardSection;
-use App\Models\RequiredDocument;
+use App\Models\Documents\DashboardSection;
+use App\Models\Documents\RequiredDocument;
 use App\Models\ServiceType;
 use App\Models\Traveler;
 use Illuminate\Contracts\View\View;
@@ -29,9 +29,10 @@ class RequiredDocumentController extends Controller
      */
     public function index(): View
     {
+        $dashboardSections = DashboardSection::with('serviceTypes')->get();
         $requiredDocuments = RequiredDocument::with(['serviceType', 'traveler', 'dashboardSection'])->get();
 
-        return view('required-documents.index', compact('requiredDocuments'));
+        return view('required-documents.index', compact('requiredDocuments', 'dashboardSections'));
     }
 
     /**
@@ -59,7 +60,6 @@ class RequiredDocumentController extends Controller
     {
         $request->validate([
                                'name'                 => 'required|string|max:255',
-                               'service_type_id'      => 'nullable|exists:service_types,id',
                                'dashboard_section_id' => 'nullable|exists:dashboard_sections,id',
                                'sort_order'           => 'nullable|integer',
                            ]);
@@ -73,7 +73,7 @@ class RequiredDocumentController extends Controller
     /**
      * Function edit
      *
-     * @param \App\Models\RequiredDocument $requiredDocument
+     * @param \App\Models\Documents\RequiredDocument $requiredDocument
      *
      * @return \Illuminate\Contracts\View\View
      */
@@ -89,8 +89,8 @@ class RequiredDocumentController extends Controller
     /**
      * Function update
      *
-     * @param \Illuminate\Http\Request     $request
-     * @param \App\Models\RequiredDocument $requiredDocument
+     * @param \Illuminate\Http\Request               $request
+     * @param \App\Models\Documents\RequiredDocument $requiredDocument
      *
      * @return \Illuminate\Http\RedirectResponse
      */
@@ -98,7 +98,6 @@ class RequiredDocumentController extends Controller
     {
         $request->validate([
                                'name'                 => 'required|string|max:255',
-                               'service_type_id'      => 'nullable|exists:service_types,id',
                                'dashboard_section_id' => 'nullable|exists:dashboard_sections,id',
                                'sort_order'           => 'nullable|integer',
                            ]);
@@ -110,7 +109,7 @@ class RequiredDocumentController extends Controller
     /**
      * Function destroy
      *
-     * @param \App\Models\RequiredDocument $requiredDocument
+     * @param \App\Models\Documents\RequiredDocument $requiredDocument
      *
      * @return \Illuminate\Http\RedirectResponse
      */

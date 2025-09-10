@@ -1,8 +1,6 @@
 @foreach ($clients as $client)
     <tr>
         <td>{{$loop->index+1}}</td>
-
-                Client
         <td>
             <b>Name: </b>
             {{$client->name}} <br>
@@ -17,11 +15,11 @@
             {{$client->gender}} <br>
 
             <b>D.O.B: </b>
-            {{$client->dob}}
+            {{$client->dob}} <br>
+
+            <b>Service Type:</b>
+            {{ $client->serviceType?->name ?? '' }}
         </td>
-
-
-                Details
         <td>
             <b>Passport: </b>
             {{$client->passport}} <br>
@@ -46,13 +44,12 @@
             <b>Travel Agency: </b>
             {{$client->travelAgency?->name}} <br>
 
-            <b>Payment Summary: </b><br>
-            Total Invoice: {{number_format($client->invoices->sum('total_amount'), 2)}} AED<br>
-            Total
-            Paid: {{number_format($client->invoices->sum(function($invoice) { return $invoice->payments->sum('amount'); }), 2)}}
-            AED<br>
-            Due Payment: {{number_format($client->due_payment, 2)}} AED
+            <b class="text-danger">Payment Summary: </b><br>
+            <b>Total Invoice:</b> {{number_format($client->invoices->sum('total_amount'), 2)}} AED<br>
+            <b>Total Paid:</b> {{number_format($client->invoices->sum(function($invoice) { return $invoice->payments->sum('amount'); }), 2)}}AED<br>
+            <b>Due Payment:</b> {{number_format($client->due_payment, 2)}} AED
         </td>
+
         <td>
                                         <div class="container">
                                             <div class="row">
@@ -77,7 +74,7 @@
                                                         Delete
                                                     </button>
                                                 </div>
-                                                
+
 {{--                                                     4th item--}}
                                                     <div class="col">
                                                     <a href="{{route("clientDetails",["id"=>$client->id])}}"

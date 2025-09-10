@@ -68,8 +68,9 @@
                                     @endif
                                 </div>
                                 <div class="card-footer bg-secondary">
-                                    <button id="edit-btn-{{$document['column']}}"
-                                            data-column="{{$document['column']}}"
+                                    <button id="edit-btn-{{$document['required_document_id']}}"
+                                            data-id="{{$document['id']}}"
+                                            data-required_document_id="{{$document['required_document_id']}}"
                                             data-label="{{$document['title']}}"
                                             class="btn btn-warning edit-btn"
                                             title="Edit">
@@ -91,7 +92,8 @@
             <div class="modal-content">
                 <form action="/client/{{$client->id}}/file-upload" id="uploadFileForm" method="POST" enctype="multipart/form-data">
                     @csrf
-                    <input type="hidden" id="column-name" name="column_name" value="">
+                    <input type="hidden" id="document_id" name="document_id" value="">
+                    <input type="hidden" id="required_document_id" name="required_document_id" value="">
                     <div id="data" class="row p-5">
                         <div class="col-md-4 col-sm-12 form-group my-1 text-end">
                             <label id="file-label" for="file-input" class="">Label Name</label>

@@ -141,12 +141,6 @@ $(document).on("click", ".delete-client-btn", function() {
     deleteClient(id);
 });
 
-// ---------------- File Upload ----------------
-function showForm(column, label) {
-    document.getElementById("column-name").setAttribute("value", column);
-    document.getElementById("file-label").innerText = label;
-    $("#updateDocumentModal").modal("show");
-}
 
 const uploadFile = (id) => {
     let form = document.getElementById("uploadFileForm");
@@ -170,9 +164,13 @@ const uploadFile = (id) => {
 
 document.querySelectorAll(".edit-btn").forEach(button => {
     button.addEventListener("click", function() {
-        let column = this.getAttribute("data-column");
+        let id = this.getAttribute("data-id");
         let label = this.getAttribute("data-label");
-        showForm(column, label);
+        let required_document_id = this.getAttribute("data-required_document_id");
+        document.getElementById("document_id").setAttribute("value", id);
+        document.getElementById("required_document_id").setAttribute("value", required_document_id);
+        document.getElementById("file-label").innerText = label;
+        $("#updateDocumentModal").modal("show");
     });
 });
 
