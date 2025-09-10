@@ -181,9 +181,7 @@ class TravelerController extends Controller
     {
         $users      = [];
         $traveler   = auth()->user()->traveler;
-        $formAction = route('traveler.profile.update');
-
-        return view('travelers.form', compact('traveler', 'users', 'formAction'));
+        return view('travelers.form', compact('traveler', 'users'));
     }
 
     /**

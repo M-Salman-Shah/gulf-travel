@@ -35,7 +35,6 @@
                 ['route' => 'default-documents','is' => 'default-documents*','img' => '/theme/16.svg','label' => 'Default Documents'],
                 ['route' => 'service-types.index','is' => 'service-types*','img' => '/theme/13.svg','label' => 'Service Types',],
                 ['route' => 'profile.edit','is' => 'profile*','img' => '/theme/7.svg','label' => 'Profile',],
-                ['route' => 'traveler.profile','is' => 'traveler-profile','img' => '/theme/15.svg','label' => 'My Travelers',],
             ];
         @endphp
 
