@@ -14,14 +14,12 @@ return new class extends Migration {
         Schema::create('default_sections', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->foreignId('service_type_id')->nullable()->constrained('service_types')->onDelete('restrict');
             $table->integer('sort_order')->default(0);
             $table->timestamps();
         });
         Schema::create('dashboard_sections', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->foreignId('service_type_id')->nullable()->constrained('service_types')->onDelete('restrict');
             $table->foreignId('traveler_id')->nullable()->constrained('travelers')->onDelete('restrict');
             $table->integer('sort_order')->default(0);
             $table->timestamps();
@@ -29,7 +27,6 @@ return new class extends Migration {
         Schema::create('required_documents', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->foreignId('service_type_id')->nullable()->constrained('service_types')->onDelete('restrict');
             $table->foreignId('traveler_id')->nullable()->constrained('travelers')->onDelete('restrict');
             $table->foreignId('dashboard_section_id')->nullable()->constrained('dashboard_sections')->onDelete('restrict');
             $table->integer('sort_order')->default(0);

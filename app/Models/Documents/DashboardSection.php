@@ -9,17 +9,42 @@ use App\Traits\BelongsToTraveler;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Class DashboardSection
  *
- * @package   App\Models
- *
- * @author    Faisal Shah <faisalshah4004@gmail.com>
- *
- * @copyright 2025 CodeFlexTech.com
- * @version   1.0
+ * @property int                                                                                        $id
+ * @property string                                                                                     $name
+ * @property int|null                                                                                   $traveler_id
+ * @property int                                                                                        $sort_order
+ * @property \Illuminate\Support\Carbon|null                                                            $created_at
+ * @property \Illuminate\Support\Carbon|null                                                            $updated_at
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Permission>   $permissions
+ * @property-read int|null                                                                              $permissions_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Documents\RequiredDocument> $requiredDocuments
+ * @property-read int|null                                                                              $required_documents_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Role>         $roles
+ * @property-read int|null                                                                              $roles_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, ServiceType>                            $serviceTypes
+ * @property-read int|null                                                                              $service_types_count
+ * @property-read Traveler|null                                                                         $traveler
+ * @method static Builder|DashboardSection forServiceType($serviceTypeIds)
+ * @method static Builder|DashboardSection newModelQuery()
+ * @method static Builder|DashboardSection newQuery()
+ * @method static Builder|DashboardSection permission($permissions, $without = false)
+ * @method static Builder|DashboardSection query()
+ * @method static Builder|DashboardSection role($roles, $guard = null, $without = false)
+ * @method static Builder|DashboardSection whereCreatedAt($value)
+ * @method static Builder|DashboardSection whereId($value)
+ * @method static Builder|DashboardSection whereName($value)
+ * @method static Builder|DashboardSection whereSortOrder($value)
+ * @method static Builder|DashboardSection whereTravelerId($value)
+ * @method static Builder|DashboardSection whereUpdatedAt($value)
+ * @method static Builder|DashboardSection withoutPermission($permissions)
+ * @method static Builder|DashboardSection withoutRole($roles, $guard = null)
+ * @mixin \Eloquent
  */
 class DashboardSection extends BaseModel
 {
@@ -58,11 +83,13 @@ class DashboardSection extends BaseModel
     ];
 
     /**
-     * Relationship with ServiceType.
+     * Function serviceTypes
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
-    public function serviceType(): BelongsTo
+    public function serviceTypes(): BelongsToMany
     {
-        return $this->belongsTo(ServiceType::class);
+        return $this->belongsToMany(ServiceType::class, 'dashboard_section_service_type')->withTimestamps();
     }
 
     /**

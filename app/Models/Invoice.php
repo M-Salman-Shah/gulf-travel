@@ -28,6 +28,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property-read \App\Models\TravelAgency                                                            $travelAgency
  * @property-read \App\Models\Traveler|null                                                           $traveler
  * @property-read \App\Models\User                                                                    $user
+ * @method static Builder|Invoice forServiceType($serviceTypeIds)
  * @method static Builder|Invoice newModelQuery()
  * @method static Builder|Invoice newQuery()
  * @method static Builder|Invoice permission($permissions, $without = false)
@@ -44,7 +45,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @method static Builder|Invoice whereUpdatedAt($value)
  * @method static Builder|Invoice withoutPermission($permissions)
  * @method static Builder|Invoice withoutRole($roles, $guard = null)
- * @method static forServiceType(array|string|null $serviceTypeId)
  * @mixin \Eloquent
  */
 class Invoice extends BaseModel
@@ -125,7 +125,7 @@ class Invoice extends BaseModel
      *
      * @return mixed
      */
-    public function scopeForServiceType(Builder $query,  $serviceTypeIds): Builder
+    public function scopeForServiceType(Builder $query, $serviceTypeIds): Builder
     {
         if ($serviceTypeIds) {
             $query->whereHas('client', function (Builder $q) use ($serviceTypeIds) {

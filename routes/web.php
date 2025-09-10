@@ -156,8 +156,7 @@ Route::group(['middleware' => ['auth', 'permission']], function () {
         Route::put('/traveler-profile', [TravelerController::class, 'updateProfile'])->name('traveler.profile.update');
     });
     Route::resource('required-documents', RequiredDocumentController::class);
-    Route::post('/dashboard-sections', [DashboardSectionController::class, 'store'])->name('dashboard-sections.store');
-    Route::delete('/dashboard-sections/{dashboardSection}', [DashboardSectionController::class, 'destroy'])->name('dashboard-sections.destroy');
+    Route::resource('dashboard-sections', DashboardSectionController::class);
 });
 
 

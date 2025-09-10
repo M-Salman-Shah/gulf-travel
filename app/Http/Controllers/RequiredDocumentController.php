@@ -29,9 +29,10 @@ class RequiredDocumentController extends Controller
      */
     public function index(): View
     {
+        $dashboardSections = DashboardSection::with('serviceTypes')->get();
         $requiredDocuments = RequiredDocument::with(['serviceType', 'traveler', 'dashboardSection'])->get();
 
-        return view('required-documents.index', compact('requiredDocuments'));
+        return view('required-documents.index', compact('requiredDocuments', 'dashboardSections'));
     }
 
     /**
@@ -59,7 +60,6 @@ class RequiredDocumentController extends Controller
     {
         $request->validate([
                                'name'                 => 'required|string|max:255',
-                               'service_type_id'      => 'nullable|exists:service_types,id',
                                'dashboard_section_id' => 'nullable|exists:dashboard_sections,id',
                                'sort_order'           => 'nullable|integer',
                            ]);
@@ -98,7 +98,6 @@ class RequiredDocumentController extends Controller
     {
         $request->validate([
                                'name'                 => 'required|string|max:255',
-                               'service_type_id'      => 'nullable|exists:service_types,id',
                                'dashboard_section_id' => 'nullable|exists:dashboard_sections,id',
                                'sort_order'           => 'nullable|integer',
                            ]);

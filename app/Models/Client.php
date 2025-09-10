@@ -57,6 +57,8 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
  * @property int                                                                                      $sales_person_id
  * @property int                                                                                      $travel_agency_id
  * @property-read \App\Models\Company|null                                                            $company
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, Document>                             $documents
+ * @property-read int|null                                                                            $documents_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Invoice>                  $invoices
  * @property-read int|null                                                                            $invoices_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Permission> $permissions
@@ -67,6 +69,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
  * @property-read \App\Models\TravelAgency                                                            $travelAgency
  * @property-read \App\Models\Traveler|null                                                           $traveler
  * @property-read \App\Models\User                                                                    $user
+ * @method static Builder|Client forServiceType($serviceTypeIds)
  * @method static Builder|Client newModelQuery()
  * @method static Builder|Client newQuery()
  * @method static Builder|Client permission($permissions, $without = false)
@@ -119,7 +122,6 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
  * @method static Builder|Client whereVisaStampingDate($value)
  * @method static Builder|Client withoutPermission($permissions)
  * @method static Builder|Client withoutRole($roles, $guard = null)
- * @method static forServiceType(array|string|null $serviceTypeId)
  * @mixin \Eloquent
  */
 class Client extends BaseModel

@@ -3,18 +3,33 @@ declare(strict_types = 1);
 namespace App\Models\Documents;
 
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * Class Document
  *
- * @package   App\Models\Documents
- *
- * @author    Faisal Shah <faisalshah4004@gmail.com>
- *
- * @copyright 2025 CodeFlexTech.com
- * @version   1.0
+ * @property int                                                $id
+ * @property string                                             $documentable_type
+ * @property int                                                $documentable_id
+ * @property string                                             $file_path
+ * @property int|null                                           $required_document_id
+ * @property \Illuminate\Support\Carbon|null                    $created_at
+ * @property \Illuminate\Support\Carbon|null                    $updated_at
+ * @property-read \Illuminate\Database\Eloquent\Model|\Eloquent $documentable
+ * @property-read \App\Models\Documents\RequiredDocument|null   $requiredDocument
+ * @method static Builder|Document newModelQuery()
+ * @method static Builder|Document newQuery()
+ * @method static Builder|Document query()
+ * @method static Builder|Document whereCreatedAt($value)
+ * @method static Builder|Document whereDocumentableId($value)
+ * @method static Builder|Document whereDocumentableType($value)
+ * @method static Builder|Document whereFilePath($value)
+ * @method static Builder|Document whereId($value)
+ * @method static Builder|Document whereRequiredDocumentId($value)
+ * @method static Builder|Document whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class Document extends BaseModel
 {
