@@ -25,6 +25,7 @@ Thumbs.db
 /.vscode
 /storage/*
 !/storage/**/.gitkeep
+/public/hot
 /public/uploads/*
 !/public/uploads/.gitkeep
 !/public/uploads/**/.gitkeep
