@@ -6,10 +6,7 @@
             {{ Request::is('/') ? 'bg-success text-white' : '' }}">
                 <div class="test">
                     <div class="s-logo px-3">
-                        <img src="/theme/1.svg" alt="">
-                        <div class="s-title">
-                            <div>Home</div>
-                        </div>
+                        <i data-lucide="home"></i>
                     </div>
                 </div>
                 <div class="icon d-none">

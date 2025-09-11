@@ -20,10 +20,11 @@ import "./main.js";
 
 import Alpine from "alpinejs";
 
+import { createIcons } from 'lucide';
+
+createIcons();
 
 select2();
 
 window.Alpine = Alpine;
 Alpine.start();
-
-
