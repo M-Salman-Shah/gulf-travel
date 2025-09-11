@@ -1,4 +1,4 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 @import "select2/dist/css/select2.min.css";
 @import "./web.css";
-
+@import "daterangepicker/daterangepicker.css";
