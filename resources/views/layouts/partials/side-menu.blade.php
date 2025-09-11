@@ -28,6 +28,11 @@
         @endphp
         @foreach ($menuItems as $item)
             @if(isset($item['children']))
+                @php
+                    $childRoutes = collect($item['children'])->pluck('route')->filter()->toArray();
+                @endphp
+
+                @canany($childRoutes)
                     <li>
                         <button onclick="toggleMenu('{{ Str::slug($item['label']) }}')"
                                 class="menu-link text-decoration-none text-black w-100 d-flex justify-content-between align-items-center px-3 py-2 ">
@@ -55,7 +60,8 @@
                                 @endcan
                             @endforeach
                         </ul>
-                </li>
+                    </li>
+                @endcan
                 @else
                     @can ($item['route'])
                         <li>
