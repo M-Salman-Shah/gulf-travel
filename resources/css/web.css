@@ -286,3 +286,7 @@ body::-webkit-scrollbar {
 .select2-container.select2-container--default {
     z-index : 2222
 }
+.rotated {
+    transform: rotate(180deg);
+    transition: transform 0.3s ease;
+}
