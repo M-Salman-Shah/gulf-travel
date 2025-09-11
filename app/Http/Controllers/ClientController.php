@@ -8,7 +8,7 @@ use App\Models\Documents\Document;
 use App\Models\Documents\RequiredDocument;
 use App\Models\ServiceType;
 use App\Models\TravelAgency;
-use Carbon\Carbon;
+use App\Queries\ClientQuery;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\RedirectResponse;
@@ -65,21 +65,7 @@ class ClientController extends Controller
      */
     public function search(Request $request): View
     {
-        $query = Client::query();
-        if ($request->filled('client_name')) {
-            $query->where('name', 'like', '%' . $request->input('client_name') . '%');
-        }
-        if ($request->filled('dateRange')) {
-            $dateRange = $request->input('dateRange');
-            $dates     = explode(' - ', $dateRange);
-            $startDate = Carbon::parse(trim($dates[0]));
-            $endDate   = Carbon::parse(trim($dates[1]))->endOfDay(); // Set to end of day
-            $query->where('created_at', '>=', $startDate)->where('created_at', '<=', $endDate);
-        }
-        if ($request->filled('service_type_id')) {
-            $query->where('service_type_id', $request->input('service_type_id'));
-        }
-        $clients = $query->with('company')->paginate(30);
+       $clients = ClientQuery::apply($request->all())->paginate(30);
 
         return view('client.index', ['clients' => $clients]);
     }
