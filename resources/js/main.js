@@ -2,9 +2,9 @@ import $ from "jquery";
 
 window.displayMessages = (message) => {
     $("#toastMessage").text(message);
-    let toast = new bootstrap.Toast(document.getElementById('liveToast'));
+    let toast = new bootstrap.Toast(document.getElementById("liveToast"));
     toast.show();
-}
+};
 
 $(document).ready(function () {
     $("#toggle_bars").on("click", function () {

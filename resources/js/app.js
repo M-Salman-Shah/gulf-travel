@@ -1,28 +1,25 @@
 import $       from "jquery";
+import moment  from "moment";
+import "select2";
+import select2 from "select2";
+
+import "bootstrap/dist/js/bootstrap.bundle.min.js";
+
+import "daterangepicker/daterangepicker.js";
+
+import Alpine                 from "alpinejs";
+import { createIcons, icons } from "lucide";
+import "./main.js";
+
 window.$      = $;
 window.jQuery = $;
 
-import moment from "moment";
-window.moment = moment;
-
-import "select2";
-import select2 from "select2";
-// import "bootstrap";
-import "bootstrap/dist/js/bootstrap.bundle.min.js";
-
-
-import "daterangepicker";        // import JS plugin
-
-import "./main.js";
-
-import Alpine from "alpinejs";
+window.moment = moment.default || moment;
 
 select2();
 
 window.Alpine = Alpine;
 Alpine.start();
-
-import { createIcons, icons } from 'lucide';
 
 createIcons({ icons });
 
