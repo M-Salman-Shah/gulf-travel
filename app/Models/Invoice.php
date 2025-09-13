@@ -9,25 +9,25 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * @property int                                                                                      $id
- * @property int|null                                                                                 $traveler_id
- * @property int                                                                                      $client_id
- * @property int                                                                                      $travel_agency_id
- * @property float                                                                                    $total_amount
- * @property string                                                                                   $invoice_date
- * @property int                                                                                      $created_by
- * @property \Illuminate\Support\Carbon|null                                                          $created_at
- * @property \Illuminate\Support\Carbon|null                                                          $updated_at
- * @property-read \App\Models\Client                                                                  $client
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Payment>                  $payments
- * @property-read int|null                                                                            $payments_count
+ * @property int $id
+ * @property int|null $traveler_id
+ * @property int $client_id
+ * @property int $travel_agency_id
+ * @property float $total_amount
+ * @property string $invoice_date
+ * @property int $created_by
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read \App\Models\Client $client
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Payment> $payments
+ * @property-read int|null $payments_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Permission> $permissions
- * @property-read int|null                                                                            $permissions_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Role>       $roles
- * @property-read int|null                                                                            $roles_count
- * @property-read \App\Models\TravelAgency                                                            $travelAgency
- * @property-read \App\Models\Traveler|null                                                           $traveler
- * @property-read \App\Models\User                                                                    $user
+ * @property-read int|null $permissions_count
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Permission\Models\Role> $roles
+ * @property-read int|null $roles_count
+ * @property-read \App\Models\TravelAgency $travelAgency
+ * @property-read \App\Models\Traveler|null $traveler
+ * @property-read \App\Models\User $user
  * @method static Builder|Invoice forServiceType($serviceTypeIds)
  * @method static Builder|Invoice newModelQuery()
  * @method static Builder|Invoice newQuery()

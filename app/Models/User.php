@@ -48,6 +48,8 @@ use Spatie\Permission\Traits\HasRoles;
  * @method static Builder|User whereUpdatedAt($value)
  * @method static Builder|User withoutPermission($permissions)
  * @method static Builder|User withoutRole($roles, $guard = null)
+ * @method static firstOrCreate(string[] $array, array $array1)
+ * @method static create(array $array)
  * @mixin \Eloquent
  */
 class User extends Authentication

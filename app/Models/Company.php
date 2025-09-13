@@ -29,13 +29,13 @@ use Illuminate\Support\Carbon;
  * @property string|null $Partner_ID
  * @property string|null $Partner_Passport_2
  * @property string|null $Partner_ID_2
- * @property-read Collection<int, Partner> $partners
+ * @property-read Collection<int, \App\Models\Partner> $partners
  * @property-read int|null $partners_count
  * @property-read Collection<int, \Spatie\Permission\Models\Permission> $permissions
  * @property-read int|null $permissions_count
  * @property-read Collection<int, \Spatie\Permission\Models\Role> $roles
  * @property-read int|null $roles_count
- * @property-read Traveler|null $traveler
+ * @property-read \App\Models\Traveler|null $traveler
  * @method static Builder|Company newModelQuery()
  * @method static Builder|Company newQuery()
  * @method static Builder|Company permission($permissions, $without = false)

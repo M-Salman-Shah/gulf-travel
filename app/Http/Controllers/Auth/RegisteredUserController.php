@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\UserRegistrationService;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -33,21 +34,15 @@ class RegisteredUserController extends Controller
     /**
      * Handle an incoming registration request.
      *
-     * @throws \Illuminate\Validation\ValidationException
      */
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, UserRegistrationService $userRegistrationService): RedirectResponse
     {
         $request->validate([
                                'name'     => 'required|string|max:255',
                                'email'    => 'required|email|unique:users',
                                'password' => 'required|confirmed|min:6',
                            ]);
-        $user = User::create([
-                                 'name'          => $request->name,
-                                 'email'         => $request->email,
-                                 'password'      => Hash::make($request->password),
-                                 'trial_ends_at' => now()->addDays(14),
-                             ]);
+        $user = $userRegistrationService->register($request->all());
         event(new Registered($user));
         auth()->login($user);
 

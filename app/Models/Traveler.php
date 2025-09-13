@@ -2,6 +2,7 @@
 declare(strict_types = 1);
 namespace App\Models;
 
+use App\Models\Documents\DashboardSection;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -114,6 +115,16 @@ class Traveler extends BaseModel
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
+    }
+
+    /**
+     * Function dashboardSections
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function dashboardSections(): HasMany
+    {
+        return $this->hasMany(DashboardSection::class);
     }
 
     /**
